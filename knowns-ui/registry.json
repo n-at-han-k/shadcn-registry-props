@@ -1338,6 +1338,29 @@
       ]
     },
     {
+      "name": "funnel-chart",
+      "type": "registry:block",
+      "title": "Funnel chart",
+      "description": "Steps from the first touch to the last as bars on one scale: the count of each step, its share of the first or the share that moved on from the step before, the people lost, and the step with the largest drop marked. Stacked rows for a narrow card, one row per step in a wide one.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/badge.json",
+        "https://ui.knowns.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/analytics/funnel-chart.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/analytics/funnel-chart.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/analytics/funnel-chart-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/analytics/funnel-chart-utils.ts"
+        }
+      ]
+    },
+    {
       "name": "goal-rings",
       "type": "registry:block",
       "title": "Goal rings",
@@ -1484,6 +1507,23 @@
       ]
     },
     {
+      "name": "ascii-field",
+      "type": "registry:block",
+      "title": "ASCII Field",
+      "description": "A field of monospace characters that gather toward the pointer, turn to denser glyphs and brighten around it, then drift back as it moves on. Without a pointer (touch, keyboard) an idle focus wanders the field. Canvas with a baked glyph atlas, capped at 30 frames a second.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/backgrounds-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/ascii-field.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/backgrounds/ascii-field.tsx"
+        }
+      ]
+    },
+    {
       "name": "aurora",
       "type": "registry:block",
       "title": "Aurora",
@@ -1524,6 +1564,33 @@
           "path": "registry/knowns/ui/knowns/blocks/backgrounds/bg-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/blocks/backgrounds/bg-utils.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/field-canvas.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/blocks/backgrounds/field-canvas.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/field-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/blocks/backgrounds/field-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "contours",
+      "type": "registry:block",
+      "title": "Contours",
+      "description": "Topographic height lines over a slow terrain that rises and sinks in place, every fifth line a little stronger like an index contour on a map. Canvas, marching squares on a coarse grid, capped at 30 frames a second.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/backgrounds-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/contours.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/backgrounds/contours.tsx"
         }
       ]
     },
@@ -1563,6 +1630,46 @@
           "path": "registry/knowns/ui/knowns/blocks/backgrounds/dither-field-utils.ts",
           "type": "registry:component",
           "target": "components/ui/knowns/blocks/backgrounds/dither-field-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "dither-wave",
+      "type": "registry:block",
+      "title": "Dither Wave",
+      "description": "A band of ordered-dither cells whose edge is a soft wave that drifts slowly, fading from solid colour to sparse dots. It rises from the bottom or hangs from the top, and a pointer passing over it leaves a small ripple in the cells. Canvas, paused offscreen and still under reduced motion.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/backgrounds-core.json",
+        "https://ui.knowns.dev/r/dither-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/dither-wave.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/backgrounds/dither-wave.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/dither-wave-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/backgrounds/dither-wave-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "dot-ripple",
+      "type": "registry:block",
+      "title": "Dot Ripple",
+      "description": "A dot grid stirred by two slow ripples that cross and interfere, each dot sized and lit by the summed wave. The pointer can add a third ripple. Canvas, capped at 30 frames a second.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/backgrounds-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/dot-ripple.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/backgrounds/dot-ripple.tsx"
         }
       ]
     },
@@ -1632,6 +1739,23 @@
           "path": "registry/knowns/ui/knowns/blocks/backgrounds/grid-pattern.tsx",
           "type": "registry:component",
           "target": "components/ui/knowns/blocks/backgrounds/grid-pattern.tsx"
+        }
+      ]
+    },
+    {
+      "name": "halftone-drift",
+      "type": "registry:block",
+      "title": "Halftone Drift",
+      "description": "A rotated halftone screen whose dots grow and shrink with a slow drift of light and shade, like a printed photo of passing clouds. Pairs with Dither Field. Canvas, one fill a frame, capped at 30 frames a second.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/backgrounds-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/halftone-drift.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/backgrounds/halftone-drift.tsx"
         }
       ]
     },
@@ -1758,6 +1882,92 @@
           "path": "registry/knowns/ui/knowns/blocks/chat/conversation-list-utils.ts",
           "type": "registry:component",
           "target": "components/ui/knowns/blocks/chat/conversation-list-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "order-summary",
+      "type": "registry:block",
+      "title": "Order summary",
+      "description": "What the person is about to pay for: line items with quantity, an offer code field and what it takes off, the tax line and the total due, with a note on what renews.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/input.json",
+        "https://ui.knowns.dev/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/checkout/order-summary.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/checkout/order-summary.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/checkout/checkout-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/checkout/checkout-utils.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/card-input/card-input-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/card-input/card-input-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "payment-form",
+      "type": "registry:block",
+      "title": "Payment form",
+      "description": "The pay step of a checkout: email for the receipt, card number with brand detection, expiry and security code, a slot for wallet buttons, a pay button with the total, a processing state and a declined payment with a retry that keeps what was typed.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/alert.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/card-input.json",
+        "https://ui.knowns.dev/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/checkout/payment-form.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/checkout/payment-form.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/checkout/checkout-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/checkout/checkout-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "receipt-card",
+      "type": "registry:block",
+      "title": "Receipt card",
+      "description": "The bill after a payment: the amount paid, receipt number, date and the card or method that paid, the line items with any code taken off, tax and total, and actions to download the PDF or email it.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/checkout/receipt-card.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/checkout/receipt-card.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/card-input/card-brand-glyph.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/card-input/card-brand-glyph.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/checkout/checkout-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/checkout/checkout-utils.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/card-input/card-input-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/card-input/card-input-utils.ts"
         }
       ]
     },
@@ -3052,8 +3262,10 @@
       "description": "Site footer with brand and blurb, 3 to 5 link columns (accordions on phones), a newsletter mini-form with a callback, social links, a status line, a theme switch and the legal row.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/backgrounds-core.json",
         "https://ui.knowns.dev/r/accordion.json",
         "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/dither-wave.json",
         "https://ui.knowns.dev/r/home-link.json",
         "https://ui.knowns.dev/r/input.json",
         "https://ui.knowns.dev/r/segmented-control.json",
@@ -3290,6 +3502,34 @@
       ]
     },
     {
+      "name": "card-input",
+      "type": "registry:ui",
+      "title": "Card input",
+      "description": "A card field for number, expiry and security code: the number groups as it is typed for its brand with the caret kept, a neutral brand glyph, Luhn and expiry checks with per-field errors, autofill names, and a split or a one-row inline layout where expiry and code fold in after a valid number.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/input.json",
+        "https://ui.knowns.dev/r/knowns-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/card-input/card-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/card-input/card-input.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/card-input/card-brand-glyph.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/card-input/card-brand-glyph.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/card-input/card-input-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/card-input/card-input-utils.ts"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -3430,6 +3670,29 @@
           "path": "registry/knowns/ui/knowns/citation-fly/citation-fly-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/citation-fly/citation-fly-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "clarify-choice",
+      "type": "registry:ui",
+      "title": "Clarify choice",
+      "description": "The agent asks one short question when a request matches more than one thing (two customers called Northgate, three open contracts) and you pick the one you meant. Cards with a detail line, number keys, an optional \"Something else\" field, then it locks on your pick and says what was picked.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/clarify-choice/clarify-choice.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/clarify-choice/clarify-choice.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/clarify-choice/clarify-choice-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/clarify-choice/clarify-choice-utils.ts"
         }
       ]
     },
@@ -3817,6 +4080,29 @@
           "path": "registry/knowns/ui/knowns/file-drop-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/file-drop-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "file-result",
+      "type": "registry:ui",
+      "title": "File result",
+      "description": "The file an agent made, as a card in the chat: a tile with the file's kind, the name, size, pages and where it was saved, a thin bar while it is still being written, an error with Try again, and Open and Download.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/progress.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/file-result/file-result.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/file-result/file-result.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/file-result/file-result-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/file-result/file-result-utils.ts"
         }
       ]
     },
@@ -4528,6 +4814,28 @@
           "path": "registry/knowns/ui/knowns/password-strength.tsx",
           "type": "registry:ui",
           "target": "components/ui/knowns/password-strength.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pixel-wave",
+      "type": "registry:ui",
+      "title": "Pixel Wave",
+      "description": "Changes one view into the next through a wave of coloured dots that starts where the person pressed. Wrap any card, give it a view key, and the old state breaks up into dots as the new one forms behind them. Reduced motion crossfades.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/pixel-wave/pixel-wave.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/pixel-wave/pixel-wave.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/pixel-wave/pixel-wave-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/pixel-wave/pixel-wave-utils.ts"
         }
       ]
     },
@@ -5338,7 +5646,7 @@
       "name": "uptime-bar",
       "type": "registry:ui",
       "title": "Uptime bar",
-      "description": "One row of day bars for one service: up, degraded, down or no data, with the uptime percent, a tooltip on hover or focus, one tab stop with Left, Right, Home and End to inspect days, Enter to select one, and a screen reader summary worked out from the data. Bars thin out on a narrow container, never a horizontal scroll.",
+      "description": "One row of day bars for one service: up, degraded, down or no data, with the uptime percent, a tooltip on hover or focus, one tab stop with Left, Right, Home and End to inspect days, Enter to select one, and a screen reader summary worked out from the data. Bars thin out on a narrow container, never a horizontal scroll. A day that changes status fades to its new colour.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json"
       ],
