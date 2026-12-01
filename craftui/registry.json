@@ -1403,11 +1403,17 @@
     {
       "name": "feature-section-03",
       "type": "registry:block",
-      "title": "Isometric feature grid",
-      "description": "A big headline and lead beside a 2 × 2 grid of features, each with a detailed isometric drawing on a warm paper tile, framed by crop marks.",
+      "title": "Commerce feature bento",
+      "description": "A bento grid of commerce features: a wide tile where coins split three ways on arcs, four tiles with line isometrics, and a headline with two buttons.",
       "categories": [
-        "marketing",
-        "ecommerce"
+        "ecommerce",
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
       ],
       "meta": {
         "id": "SEC-0011",
@@ -1416,34 +1422,214 @@
           "features"
         ],
         "styles": [
-          "minimal"
+          "motion",
+          "minimal",
+          "dark-mode"
         ],
-        "publishedAt": "2026-10-29",
+        "publishedAt": "2026-11-30",
         "useCases": [
-          "E-commerce and logistics landing pages",
-          "Fulfillment, shipping and Shopify app websites",
-          "Product pages with illustrated feature grids"
+          "E-commerce platform and Shopify app landing pages",
+          "Marketplace payouts and payment-split features",
+          "Checkout, shipping and returns feature overviews"
         ],
         "a11y": {
-          "reducedMotion": "It doesn't animate, so nothing changes.",
-          "keyboard": [],
+          "reducedMotion": "Nothing moves: every drawing shows its finished pose (the coins already split, each object at rest), and hovering a tile does nothing.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the two buttons, “Start selling” and “Talk to sales”."
+            },
+            {
+              "keys": "Enter",
+              "action": "Follows the focused button's link."
+            }
+          ],
           "notes": [
-            "The headline is an h2 by default (headingLevel sets 1–3), and each feature title takes the next level down, so the four titles are h3s.",
-            "The features are a real list (ul/li), each with its title and description as text.",
-            "Every drawing, the parcel badge in the headline and the crop marks are aria-hidden, so the words on the truck and flag (“Parcel”, “Tue 14”) aren't read; the titles carry the meaning.",
-            "The dashed guide lines are decorative separators that screen readers skip; the small numbers “01”–“04” are plain text read just before each title."
+            "The headline is an h2 by default (headingLevel sets 1–3), and each tile title takes the next level, so the five titles are h3s.",
+            "The tiles are a real list (ul/li), each with its title and description as text.",
+            "Every drawing is decorative and hidden from screen readers (`aria-hidden`); each tile's title and description carry its meaning.",
+            "The two buttons are links (`a` elements) styled as buttons, named by their words; the arrow icon is hidden."
           ],
           "gaps": []
         }
       },
-      "registryDependencies": [
-        "separator"
-      ],
       "files": [
         {
-          "path": "registry/sections/feature-section-03.tsx",
+          "path": "registry/sections/feature-section-03/feature-section-03.tsx",
           "type": "registry:block",
-          "target": "components/blocks/feature-section-03.tsx"
+          "target": "components/sections/feature-section-03/feature-section-03.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-03/bento-tile.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/bento-tile.tsx"
+        },
+        {
+          "path": "registry/isometric/split-hops.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/split-hops.tsx"
+        },
+        {
+          "path": "registry/isometric/credit-card.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/credit-card.tsx"
+        },
+        {
+          "path": "registry/isometric/delivery-truck.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/delivery-truck.tsx"
+        },
+        {
+          "path": "registry/isometric/receipt.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/receipt.tsx"
+        },
+        {
+          "path": "registry/isometric/price-tag.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/price-tag.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/iso-arc.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-line.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/iso-line.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-core.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-03/iso-core.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-03/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/feature-section-03/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "feature-section-06",
+      "type": "registry:block",
+      "title": "Developer feature bento",
+      "description": "A bento grid of developer-platform features: a tall tile where a refused packet retries and lands, with three figures, beside four line-isometric tiles.",
+      "categories": [
+        "developer",
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "meta": {
+        "id": "SEC-9W6Q62",
+        "library": "templates",
+        "types": [
+          "features"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-30",
+        "useCases": [
+          "Developer tool and API landing pages",
+          "Webhooks, events and messaging infrastructure",
+          "Reliability, observability and uptime feature sections"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: every drawing shows its finished pose (the packet already seated after its retry, each object at rest), and hovering a tile does nothing.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the two buttons, “Get an API key” and “Read the docs”."
+            },
+            {
+              "keys": "Enter",
+              "action": "Follows the focused button's link."
+            }
+          ],
+          "notes": [
+            "The headline is an h2 by default (headingLevel sets 1–3), and each tile title takes the next level, so the five titles are h3s.",
+            "The tiles are a real list (ul/li), each with its title and description as text.",
+            "The three figures are a description list: each label (`dt`) comes before its figure (`dd`) in reading order, though the figure shows on top.",
+            "Every drawing is decorative and hidden from screen readers (`aria-hidden`); each tile's title and description carry its meaning.",
+            "The two buttons are links (`a` elements) styled as buttons, named by their words; the arrow icon is hidden."
+          ],
+          "gaps": []
+        }
+      },
+      "files": [
+        {
+          "path": "registry/sections/feature-section-06/feature-section-06.tsx",
+          "type": "registry:block",
+          "target": "components/sections/feature-section-06/feature-section-06.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-06/bento-tile.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/bento-tile.tsx"
+        },
+        {
+          "path": "registry/isometric/retry-boomerang.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/retry-boomerang.tsx"
+        },
+        {
+          "path": "registry/isometric/terminal.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/terminal.tsx"
+        },
+        {
+          "path": "registry/isometric/shield.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/shield.tsx"
+        },
+        {
+          "path": "registry/isometric/gauge.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/gauge.tsx"
+        },
+        {
+          "path": "registry/isometric/database.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/database.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/iso-arc.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-line.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/iso-line.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-core.tsx",
+          "type": "registry:component",
+          "target": "components/sections/feature-section-06/iso-core.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-06/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/feature-section-06/DESIGN.md"
         }
       ]
     },
@@ -3217,10 +3403,10 @@
       ]
     },
     {
-      "name": "gallery-section",
+      "name": "integrations-section",
       "type": "registry:block",
-      "title": "Dock gallery",
-      "description": "A headline over a drifting rail of photos that swell like a dock under the pointer and open large on click, with a cursor that becomes a View and Close disc.",
+      "title": "Integrations dock",
+      "description": "A headline over a drifting dock of app logos that swell like the macOS dock under the pointer and open into a card saying what each app keeps in sync.",
       "categories": [
         "marketing"
       ],
@@ -3228,56 +3414,77 @@
         "id": "SEC-0014",
         "library": "templates",
         "types": [
-          "features",
-          "gallery"
+          "integrations",
+          "features"
         ],
         "styles": [
           "motion",
           "minimal",
           "dark-mode"
         ],
-        "publishedAt": "2026-10-30",
+        "publishedAt": "2026-11-30",
         "useCases": [
-          "Furniture, product and lifestyle brand websites",
-          "Campaign and lookbook pages",
-          "Studio and portfolio home pages"
+          "SaaS integrations and app marketplace pages",
+          "Works-with-your-stack bands on home pages",
+          "Partner and connector directories",
+          "Developer platform and API product pages"
         ],
         "a11y": {
-          "reducedMotion": "The rail stops drifting, and opening, closing, the dock swell and the custom cursor jump straight to their end state instead of easing. Focusing a photo still shifts the rail, instantly.",
+          "reducedMotion": "The dock stops drifting, and opening, closing, the dock swell and the custom cursor jump straight to their end state instead of easing. Focusing an app still pulls the dock, instantly.",
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves through the nine photos; the rail shifts to keep the focused one in view"
+              "action": "Moves through the apps; the dock shifts to keep the focused one in view, and it swells as it would under the pointer"
             },
             {
               "keys": "← / →",
-              "action": "Moves focus to the previous or next photo, wrapping at the ends"
+              "action": "Moves focus to the previous or next app, wrapping at the ends"
             },
             {
               "keys": "Enter / Space",
-              "action": "Opens the focused photo large, or closes it again"
+              "action": "Opens the focused app’s card, or closes it again"
             },
             {
               "keys": "Esc",
-              "action": "Closes the open photo"
+              "action": "Closes the open card"
             }
           ],
           "notes": [
             "The headline is an h2 by default (headingLevel sets 1 to 3).",
-            "Each photo is a button named by its alt text, like “A pale wooden bar stool against a soft blue wall”, with aria-expanded showing whether it is open; the image inside has empty alt.",
-            "The rail repeats the photos so it can loop, but only one set is focusable and exposed; the copies are aria-hidden and out of the Tab order.",
-            "The “View” / “Close” cursor disc is aria-hidden and only appears for a mouse or trackpad."
+            "Each app is a button named by its name and category, like “Slack, Team chat”, with aria-expanded showing whether its card is open; the logo inside is aria-hidden.",
+            "The dock repeats the apps so it can loop, but only one set is focusable and exposed; the copies are aria-hidden and out of the Tab order.",
+            "The “Open” / “Close” cursor pill is aria-hidden and only appears for a mouse or trackpad; touch keeps the system's behaviour."
           ],
           "gaps": [
-            "With normal motion the rail drifts sideways without end and stops only while hovered, focused or open; there is no visible pause control, though `speed={0}` holds it still (WCAG 2.2.2 Pause, Stop, Hide)."
+            "With normal motion the dock drifts sideways without end and stops only while hovered, focused or open; there is no visible pause control, though `speed={0}` holds it still (WCAG 2.2.2 Pause, Stop, Hide)."
           ]
         }
       },
       "files": [
         {
-          "path": "registry/sections/gallery-section.tsx",
+          "path": "registry/sections/integrations-section/integrations-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/gallery-section.tsx"
+          "target": "components/sections/integrations-section/integrations-section.tsx"
+        },
+        {
+          "path": "registry/sections/integrations-section/integrations-dock.tsx",
+          "type": "registry:component",
+          "target": "components/sections/integrations-section/integrations-dock.tsx"
+        },
+        {
+          "path": "registry/sections/integrations-section/dock-motion.ts",
+          "type": "registry:lib",
+          "target": "components/sections/integrations-section/dock-motion.ts"
+        },
+        {
+          "path": "registry/sections/integrations-section/integration-items.ts",
+          "type": "registry:lib",
+          "target": "components/sections/integrations-section/integration-items.ts"
+        },
+        {
+          "path": "registry/sections/integrations-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/integrations-section/DESIGN.md"
         }
       ]
     },
@@ -3646,6 +3853,733 @@
           "path": "registry/isometric/iso-core.tsx",
           "type": "registry:lib",
           "target": "components/isometric/iso-core.tsx"
+        }
+      ]
+    },
+    {
+      "name": "request-stack",
+      "type": "registry:block",
+      "title": "Request stack",
+      "description": "In isometric line: a request drops through route, firewall and cache layers to the origin, stopping where it's served. Loops in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-ZQXG1K",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "CDN and edge network sites",
+          "API gateway and firewall features",
+          "Performance and caching feature sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/request-stack.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/request-stack.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-canvas.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "event-fan-out",
+      "type": "registry:block",
+      "title": "Event fan-out",
+      "description": "In isometric line: one event leaves a producer, splits at a hub and lands on three listeners, each lighting up. Loops in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-5R6TZY",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Webhook and event platform sites",
+          "Message queue and pub/sub features",
+          "Integration and automation sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/event-fan-out.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/event-fan-out.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-canvas.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ai-inference",
+      "type": "registry:block",
+      "title": "AI inference",
+      "description": "In isometric line: a prompt drops into an accelerator stack, its slabs light in turn and tokens stream out onto a tray. Loops in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-N4GZRV",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "AI model API and inference platforms",
+          "AI product hero sections",
+          "GPU cloud and hosting sites"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/ai-inference.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/ai-inference.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-canvas.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "payments-ledger",
+      "type": "registry:block",
+      "title": "Payments ledger",
+      "description": "In isometric line: a card taps a terminal, a coin arcs to the ledger and a new entry draws in. Loops in your theme.",
+      "categories": [
+        "commerce"
+      ],
+      "meta": {
+        "id": "ISO-7ZKZJD",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Payment and checkout platforms",
+          "Billing and invoicing feature sections",
+          "Fintech and ledger product sites"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/payments-ledger.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/payments-ledger.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-canvas.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "server-health",
+      "type": "registry:block",
+      "title": "Server health",
+      "description": "In isometric line: a server's light flips and the monitor's latency line spikes past the alert line, then both recover. Loops in your theme.",
+      "categories": [
+        "status"
+      ],
+      "meta": {
+        "id": "ISO-D6GVZK",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Monitoring and observability tools",
+          "Uptime and incident alerting features",
+          "Status page and SRE product sites"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/server-health.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/server-health.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-canvas.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "data-pipeline",
+      "type": "registry:block",
+      "title": "Data pipeline",
+      "description": "In isometric line: raw records leave a database, come out of a transform as new blocks and fill warehouse cells. Loops in your theme.",
+      "categories": [
+        "files-storage"
+      ],
+      "meta": {
+        "id": "ISO-RXGR94",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "ETL and data integration platforms",
+          "Data warehouse and analytics sites",
+          "Sync and import feature sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/data-pipeline.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/data-pipeline.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-canvas.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "exploded-layers",
+      "type": "registry:block",
+      "title": "Exploded layers",
+      "description": "In isometric line: four platform layers spring open and a request runs down them to the cache, which stays lit. Plays once in view, in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-M26YQV",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Platform architecture feature sections",
+          "Infrastructure and edge heroes",
+          "Security in depth bento tiles"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/exploded-layers.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/exploded-layers.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        }
+      ]
+    },
+    {
+      "name": "queue-deck",
+      "type": "registry:block",
+      "title": "Queue deck",
+      "description": "In isometric line: the top card of a job queue fills its progress bar and gets a check; hover takes the next job. Plays once in view, in your theme.",
+      "categories": [
+        "work"
+      ],
+      "meta": {
+        "id": "ISO-7KT9CZ",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Background jobs and workers",
+          "Inbox, ticket and review queues",
+          "Email and notification delivery"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/queue-deck.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/queue-deck.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        }
+      ]
+    },
+    {
+      "name": "version-stairs",
+      "type": "registry:block",
+      "title": "Version stairs",
+      "description": "In isometric line: deploys lie in a staircase and a new one drops in front, ringing through the rest. Plays once in view, in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-P88TRV",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Deploys and releases",
+          "Version history and backups",
+          "Changelog sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/version-stairs.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/version-stairs.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        }
+      ]
+    },
+    {
+      "name": "block-fill",
+      "type": "registry:block",
+      "title": "Block fill",
+      "description": "In isometric line: cubes drop onto a plate and grow into a bar chart, each column springing as they land. Plays once in view, in your theme.",
+      "categories": [
+        "files-storage"
+      ],
+      "meta": {
+        "id": "ISO-AVSKQN",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Usage, storage and quota features",
+          "Analytics and growth sections",
+          "Composable building-block sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/block-fill.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/block-fill.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        }
+      ]
+    },
+    {
+      "name": "elastic-tower",
+      "type": "registry:block",
+      "title": "Elastic tower",
+      "description": "In isometric line: a tower of slabs on springs leans, sways under the pointer and springs back. Rests until hovered, in your theme.",
+      "categories": [
+        "status"
+      ],
+      "meta": {
+        "id": "ISO-6C7898",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Scaling and resilience heroes",
+          "Flexible pricing and plans",
+          "Playful 404 and empty states"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/elastic-tower.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/elastic-tower.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        }
+      ]
+    },
+    {
+      "name": "handoff-hop",
+      "type": "registry:block",
+      "title": "Handoff hop",
+      "description": "In isometric line: a file card leaves a laptop, flies an arc over a dashed bridge and lands on a server's stack. Plays once in view, in your theme.",
+      "categories": [
+        "files-storage"
+      ],
+      "meta": {
+        "id": "ISO-5M7XXB",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "File sync and backups",
+          "Migrations and transfers",
+          "Device-to-cloud feature sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/handoff-hop.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/handoff-hop.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-arc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "orbit-dock",
+      "type": "registry:block",
+      "title": "Orbit dock",
+      "description": "In isometric line: integration tiles ride an orbit round a hub; it turns and one tile arcs in and docks. Plays once in view, in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-B9RKAT",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Integrations and plugin sections",
+          "Connector and API features",
+          "App marketplace heroes"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/orbit-dock.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/orbit-dock.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-arc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "score-dial",
+      "type": "registry:block",
+      "title": "Score dial",
+      "description": "In isometric line: a gauge on a puck sweeps its needle up to a score, overshoots and settles as the ticks light. Plays once in view, in your theme.",
+      "categories": [
+        "status"
+      ],
+      "meta": {
+        "id": "ISO-ZJCGZT",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Performance and health scores",
+          "Credit or risk score features",
+          "Usage limit and quota tiles"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/score-dial.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/score-dial.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-arc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "split-hops",
+      "type": "registry:block",
+      "title": "Split hops",
+      "description": "In isometric line: a stack of coins splits three ways, each round of coins arcing to its pile until the shares are paid. Plays once in view, in your theme.",
+      "categories": [
+        "commerce"
+      ],
+      "meta": {
+        "id": "ISO-THFFTE",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Payment splits and payouts",
+          "Revenue share and marketplaces",
+          "Budget allocation sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/split-hops.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/split-hops.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-arc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "retry-boomerang",
+      "type": "registry:block",
+      "title": "Retry boomerang",
+      "description": "In isometric line: a packet arcs to a server, is refused and bounces back, then retries and seats in the port. Plays once in view, in your theme.",
+      "categories": [
+        "developer"
+      ],
+      "meta": {
+        "id": "ISO-MCRCDA",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Webhooks with retries",
+          "Reliable delivery and queues",
+          "Uptime and resilience sections"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/retry-boomerang.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/retry-boomerang.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-arc.tsx"
+        }
+      ]
+    },
+    {
+      "name": "tier-rings",
+      "type": "registry:block",
+      "title": "Tier rings",
+      "description": "In isometric line: progress rings close tier by tier round a stepped stack, three of four done. Plays once in view, in your theme.",
+      "categories": [
+        "work"
+      ],
+      "meta": {
+        "id": "ISO-1NT7T8",
+        "library": "isometrics",
+        "types": [
+          "scenes"
+        ],
+        "styles": [
+          "line",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-29",
+        "useCases": [
+          "Onboarding steps and checklists",
+          "Goals and milestones",
+          "Savings and progress features"
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/isometric/tier-rings.tsx",
+          "type": "registry:block",
+          "target": "components/isometric/tier-rings.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-svg.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-svg.tsx"
+        },
+        {
+          "path": "registry/isometric/iso-arc.tsx",
+          "type": "registry:lib",
+          "target": "components/isometric/iso-arc.tsx"
         }
       ]
     },

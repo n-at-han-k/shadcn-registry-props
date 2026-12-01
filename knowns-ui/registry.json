@@ -92,6 +92,20 @@
       ]
     },
     {
+      "name": "permissions",
+      "type": "registry:lib",
+      "title": "Permission model",
+      "description": "Shared types for roles and permissions (Permission, PermissionGroup, Role) and pure helpers: applyToggle follows dependencies both ways, diffPermissions gives what was added and removed, summarizePermissions writes a one-line summary. Used by Role Picker and Permission Matrix, and safe to run on a server.",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/knowns/lib/knowns/permissions.ts",
+          "type": "registry:lib",
+          "target": "lib/knowns/permissions.ts"
+        }
+      ]
+    },
+    {
       "name": "quiz-glyphs",
       "type": "registry:lib",
       "title": "Quiz glyphs",
@@ -310,6 +324,27 @@
           }
         }
       }
+    },
+    {
+      "name": "scroll-stage",
+      "type": "registry:lib",
+      "title": "Scroll stage",
+      "description": "useScrollStage maps the scroll through a section to a progress from 0 to 1 and hands it to a render function that writes transforms and opacity. One animation frame loop per scroll source, offscreen stages skipped, all reads before all writes, beats as eased progress windows on the motion tokens, a scroll container or an outside scroll source, and the final state at once under reduced motion.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/lib/knowns/scroll-stage.ts",
+          "type": "registry:lib",
+          "target": "lib/knowns/scroll-stage.ts"
+        },
+        {
+          "path": "registry/knowns/lib/knowns/scroll-stage-utils.ts",
+          "type": "registry:lib",
+          "target": "lib/knowns/scroll-stage-utils.ts"
+        }
+      ]
     },
     {
       "name": "social",
@@ -1566,6 +1601,11 @@
           "target": "components/ui/knowns/blocks/backgrounds/bg-utils.ts"
         },
         {
+          "path": "registry/knowns/ui/knowns/blocks/backgrounds/dither-cells.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/blocks/backgrounds/dither-cells.ts"
+        },
+        {
           "path": "registry/knowns/ui/knowns/blocks/backgrounds/field-canvas.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/blocks/backgrounds/field-canvas.ts"
@@ -2759,6 +2799,31 @@
       ]
     },
     {
+      "name": "release-path",
+      "type": "registry:block",
+      "title": "Release path",
+      "description": "A year of releases on one fine line that draws itself as the page scrolls: mile markers for every month, each release on its date, and the release the line has reached shown as what actually shipped (a small diff, the shipped UI piece or a before and after number) at a readable size. Pick a version on the line to jump to it. A vertical line with every artefact inline on phones and under reduced motion.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/changelog-feed.json",
+        "https://ui.knowns.dev/r/content-core.json",
+        "https://ui.knowns.dev/r/motion.json",
+        "https://ui.knowns.dev/r/scroll-stage.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/release-path.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/release-path.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/release-path-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/release-path-utils.ts"
+        }
+      ]
+    },
+    {
       "name": "marketing-core",
       "type": "registry:ui",
       "title": "Marketing core",
@@ -3168,12 +3233,11 @@
       "description": "An app sidebar: a nav tree with full keyboard, an icon rail or a fully hidden mode that remembers its state with Cmd or Ctrl+B, flyouts for branches, search, a workspace switcher, and a modal sheet on mobile.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
-        "https://ui.knowns.dev/r/avatar.json",
         "https://ui.knowns.dev/r/kbd.json",
-        "https://ui.knowns.dev/r/menu.json",
         "https://ui.knowns.dev/r/motion.json",
         "https://ui.knowns.dev/r/popover.json",
         "https://ui.knowns.dev/r/sheet.json",
+        "https://ui.knowns.dev/r/team-switcher.json",
         "https://ui.knowns.dev/r/tooltip.json"
       ],
       "files": [
@@ -3549,7 +3613,7 @@
       "name": "carousel",
       "type": "registry:ui",
       "title": "Carousel",
-      "description": "Slides in a row that snap into place: native scroll for touch and trackpad, arrow buttons, arrow keys, dots, one to four slides per view, instant with reduced motion.",
+      "description": "Slides in a row that snap into place: native scroll for touch and trackpad, arrow buttons, arrow keys, dots, one to four slides per view, an optional autoplay with a pause button, instant with reduced motion.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/motion.json"
@@ -3610,6 +3674,7 @@
         "https://ui.knowns.dev/r/knowns-icons.json",
         "https://ui.knowns.dev/r/avatar.json",
         "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/emoji-picker.json",
         "https://ui.knowns.dev/r/menu.json",
         "https://ui.knowns.dev/r/motion.json",
         "https://ui.knowns.dev/r/tooltip.json"
@@ -3774,6 +3839,7 @@
         "https://ui.knowns.dev/r/knowns-floating.json",
         "https://ui.knowns.dev/r/avatar.json",
         "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/emoji-picker.json",
         "https://ui.knowns.dev/r/empty.json",
         "https://ui.knowns.dev/r/menu.json",
         "https://ui.knowns.dev/r/motion.json",
@@ -4028,6 +4094,35 @@
       ]
     },
     {
+      "name": "emoji-picker",
+      "type": "registry:ui",
+      "title": "Emoji picker",
+      "description": "Native emoji picker: search by name, keyword or shortcode, category tabs with sticky headers, recently used, skin tones, a preview row and a keyboard grid. The emoji list loads on demand. Inline or in a popover.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/popover.json",
+        "https://ui.knowns.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/emoji-picker/emoji-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/emoji-picker/emoji-picker.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/emoji-picker/emoji-data.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/emoji-picker/emoji-data.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/emoji-picker/emoji-picker-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/emoji-picker/emoji-picker-utils.ts"
+        }
+      ]
+    },
+    {
       "name": "empty",
       "type": "registry:ui",
       "title": "Empty",
@@ -4110,7 +4205,7 @@
       "name": "filter-chips",
       "type": "registry:ui",
       "title": "Filter Chips",
-      "description": "A standalone, fully controlled filter bar: a chip per field with a multi-select menu (search, avatars), a value summary, clear buttons and Clear all. It filters nothing itself, so the value can live in the URL or on the server.",
+      "description": "A standalone, fully controlled filter bar: a chip per field showing field, operator and values, an operator menu on the chip, inputs by type (options, numbers, dates, last N days), match all or match any, and a shareable query string. It filters nothing itself, so the value can live in the URL or on the server.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/avatar.json",
@@ -4125,6 +4220,11 @@
           "path": "registry/knowns/ui/knowns/filter-chips.tsx",
           "type": "registry:ui",
           "target": "components/ui/knowns/filter-chips.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/filter-chips-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/filter-chips-utils.ts"
         }
       ]
     },
@@ -4529,6 +4629,23 @@
       ]
     },
     {
+      "name": "issue-chip",
+      "type": "registry:ui",
+      "title": "Issue Chip",
+      "description": "An issue as a small chip: status glyph, id and title, truncated to fit. Empty, it is a Create issue action that shows on hover or focus of its row.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/kbd.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/issue-chip.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/issue-chip.tsx"
+        }
+      ]
+    },
+    {
       "name": "json-inspector",
       "type": "registry:ui",
       "title": "JSON inspector",
@@ -4818,6 +4935,31 @@
       ]
     },
     {
+      "name": "pill-picker",
+      "type": "registry:ui",
+      "title": "Pill Picker",
+      "description": "A compact property pill that opens a searchable picker: status, priority, assignee, labels or a date. Single or multiple choice, create from the search, quick date picks.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/calendar.json",
+        "https://ui.knowns.dev/r/combobox.json",
+        "https://ui.knowns.dev/r/menu.json",
+        "https://ui.knowns.dev/r/popover.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/pill-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/pill-picker.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/pill-picker-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/pill-picker-utils.ts"
+        }
+      ]
+    },
+    {
       "name": "pixel-wave",
       "type": "registry:ui",
       "title": "Pixel Wave",
@@ -4945,6 +5087,24 @@
           "path": "registry/knowns/ui/knowns/resizable-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/resizable-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "role-picker",
+      "type": "registry:ui",
+      "title": "Role picker",
+      "description": "Pick one role from a list: built-in roles first, then custom ones, each with a one-line permission summary and member count, disabled roles with their reason, search from seven roles and an optional none entry.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/combobox.json",
+        "https://ui.knowns.dev/r/permissions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/role-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/role-picker.tsx"
         }
       ]
     },
@@ -5268,6 +5428,33 @@
           "path": "registry/knowns/ui/knowns/tag.tsx",
           "type": "registry:ui",
           "target": "components/ui/knowns/tag.tsx"
+        }
+      ]
+    },
+    {
+      "name": "team-switcher",
+      "type": "registry:ui",
+      "title": "Team switcher",
+      "description": "Switch between teams or workspaces: a trigger with the team mark, plan and member count, a menu with roles, a check on the current team, search for long lists, Cmd or Ctrl+1..9 shortcuts, pending invites with Accept and Create team. Folds to an icon for a rail.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/knowns-floating.json",
+        "https://ui.knowns.dev/r/avatar.json",
+        "https://ui.knowns.dev/r/menu.json",
+        "https://ui.knowns.dev/r/motion.json",
+        "https://ui.knowns.dev/r/spinner.json",
+        "https://ui.knowns.dev/r/tooltip.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/team-switcher/team-switcher.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/team-switcher/team-switcher.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/team-switcher/team-switcher-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/team-switcher/team-switcher-utils.ts"
         }
       ]
     },
@@ -5639,6 +5826,30 @@
           "path": "registry/knowns/ui/knowns/trace-waterfall/waterfall-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/trace-waterfall/waterfall-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "uploader",
+      "type": "registry:ui",
+      "title": "Uploader",
+      "description": "A managed multi-file drop: a drop area that counts the files held over it, then a row per file with a type badge, progress and time left, done, failed with Retry, or rejected with the reason, and a footer with the count and Clear.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/file-drop.json",
+        "https://ui.knowns.dev/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/uploader/uploader.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/uploader/uploader.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/uploader/uploader-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/uploader/uploader-utils.ts"
         }
       ]
     },
