@@ -4,6 +4,302 @@
   "homepage": "https://www.craftui.space",
   "items": [
     {
+      "name": "bloom-menu",
+      "type": "registry:component",
+      "title": "Bloom menu",
+      "description": "An account menu that grows out of your avatar: tap it and the avatar blooms into a card with your name, email and grouped links, then folds back into the avatar.",
+      "categories": [
+        "press"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/bloom-menu/bloom-menu.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/bloom-menu/bloom-menu.tsx"
+        },
+        {
+          "path": "registry/interactions/bloom-menu/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/bloom-menu/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-4MJ5FX",
+        "cardFrame": true,
+        "library": "interactions",
+        "types": [
+          "menus"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "Account menus in SaaS and dashboard headers",
+          "Profile menus in community and creator apps",
+          "Workspace switchers and settings shortcuts",
+          "Admin panels and internal tools"
+        ],
+        "a11y": {
+          "reducedMotion": "The card no longer grows out of the avatar and the press scale is dropped: the card appears in place, and its name, email and items still fade in from a light blur over 0.2 s.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the “Account menu” avatar button. Tabbing out of the open menu closes it."
+            },
+            {
+              "keys": "Enter / Space / ↓",
+              "action": "Opens the menu with focus on its first item."
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves between the items, wrapping round at the ends."
+            },
+            {
+              "keys": "Home / End",
+              "action": "Jumps to the first or last item."
+            },
+            {
+              "keys": "Enter",
+              "action": "Picks the focused item and closes the menu (Space also works on “Sign out”)."
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the menu and returns focus to the avatar."
+            }
+          ],
+          "notes": [
+            "The avatar is a button named “Account menu” (set by the label prop) with aria-haspopup=\"menu\" and aria-expanded; the photo inside it has alt=\"\".",
+            "The items sit in a role=\"menu\" named “Account menu”, as menuitem links and buttons in groups split by separators; the page you're on is marked aria-current=\"page\".",
+            "Item icons are aria-hidden; the Team row's plus badge reads “Invite” through screen-reader-only text, and the “PRO” badge is plain text.",
+            "The name and email sit above the menu as plain text, outside the menu role, so they're read when browsing the card, not while arrowing through items.",
+            "Opening from the keyboard focuses the first item; Esc, picking an item and the “Close account menu” avatar in the card all return focus to the trigger."
+          ],
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "theme-button",
+      "type": "registry:component",
+      "title": "Theme button",
+      "description": "A floating toolbar pill whose font and theme segments morph into a picker menu: choose a typeface or a colour theme, and it folds back.",
+      "categories": [
+        "press"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/theme-button/theme-button.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/theme-button/theme-button.tsx"
+        },
+        {
+          "path": "registry/interactions/theme-button/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/theme-button/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-8RS9T7",
+        "free": true,
+        "library": "interactions",
+        "types": [
+          "menus",
+          "buttons"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-30",
+        "useCases": [
+          "Theme and font pickers in AI site builders",
+          "Appearance controls in editors and design tools",
+          "Brand kit switchers in no-code builders",
+          "Floating toolbars in canvas and slide apps"
+        ],
+        "a11y": {
+          "reducedMotion": "The menu replaces the bar in place, with no morph and no fade, and the Process pulse holds still.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves between the Font and Theme triggers."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a trigger, opens its menu with focus on the current choice. On a row, picks it and closes the menu."
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves between the rows, wrapping round at the ends."
+            },
+            {
+              "keys": "Home / End",
+              "action": "Jumps to the first or last row."
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the menu and returns focus to its trigger."
+            }
+          ],
+          "notes": [
+            "The triggers are buttons named \"Font: Geist\" and \"Theme: Brand\", with `aria-haspopup=\"menu\"` and `aria-expanded`.",
+            "The open menu is a `role=\"menu\"` named \"Select a theme\" or \"Select a font\"; each row is a `menuitemradio` with `aria-checked`.",
+            "Colour dots, the font glyphs, the dividers and the pulse are aria-hidden; \"Process\" is plain text.",
+            "A click outside closes the menu and leaves focus where it went."
+          ],
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "subscribe-button",
+      "type": "registry:component",
+      "title": "Subscribe button",
+      "description": "A Subscribe pill that stretches into an email field, shows a spinner while \"Join\" grows to \"Joining\", throws ribbons and returns home.",
+      "categories": [
+        "press",
+        "state-change"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/subscribe-button/subscribe-button.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/subscribe-button/subscribe-button.tsx"
+        },
+        {
+          "path": "registry/interactions/subscribe-button/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/subscribe-button/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-VT6SEC",
+        "free": true,
+        "library": "interactions",
+        "types": [
+          "buttons",
+          "text-inputs"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-30",
+        "useCases": [
+          "Newsletter signups in blogs and site footers",
+          "Waitlists on product launch pages",
+          "Changelog and product update emails",
+          "Creator and indie maker mailing lists"
+        ],
+        "a11y": {
+          "reducedMotion": "The pill changes size in place instead of stretching, words just fade, the ribbons never appear and the spinner shows as a still ring. The shake doesn't move, but the error message still appears.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the Subscribe pill; once it's open, to the email field and Join."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On the Subscribe pill, opens the field and moves focus into it."
+            },
+            {
+              "keys": "Enter",
+              "action": "In the field, subscribes with the address."
+            },
+            {
+              "keys": "Esc",
+              "action": "In the field, closes it and returns focus to the pill."
+            }
+          ],
+          "notes": [
+            "The closed pill is a `role=\"button\"` named \"Subscribe to the newsletter\"; the field is a labelled `type=\"email\"` input inside a real form.",
+            "While the request runs, the field is read-only and Join is `aria-disabled`, so keyboard focus stays put.",
+            "A hidden status region reads \"Subscribing…\" and then \"You’re subscribed!\"; errors are a `role=\"alert\"` linked to the field with `aria-describedby`.",
+            "When the pill closes again, focus returns to it. The ribbons and icons are aria-hidden."
+          ],
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "feedback-switch",
+      "type": "registry:component",
+      "title": "Feedback switch",
+      "description": "Thumbs up or down for an answer: the pressed thumb stretches into \"Feedback Received!\" with an Undo button, and a thumbs up throws confetti.",
+      "categories": [
+        "press",
+        "state-change"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/feedback-switch/feedback-switch.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/feedback-switch/feedback-switch.tsx"
+        },
+        {
+          "path": "registry/interactions/feedback-switch/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/feedback-switch/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-36Y3MH",
+        "free": true,
+        "library": "interactions",
+        "types": [
+          "buttons"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-11-30",
+        "useCases": [
+          "Rating AI chat and assistant answers",
+          "Was this helpful? prompts on docs pages",
+          "Help center and support article feedback",
+          "Rating search results and recommendations"
+        ],
+        "a11y": {
+          "reducedMotion": "The pill changes size in place instead of stretching, and the sentence and Undo button just fade in. The confetti never appears.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the Good response and Bad response pills, or to Undo once you've voted."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a pill, votes, and moves focus to Undo. On Undo, takes the vote back and returns focus to the pill you picked."
+            }
+          ],
+          "notes": [
+            "Each idle pill is a `role=\"button\"` named \"Good response\" or \"Bad response\" (set with the `labels` prop); the thumb icons are aria-hidden.",
+            "Once you vote, the pill becomes a `role=\"status\"`, so \"Feedback Received!\" is announced as it appears.",
+            "The confetti is aria-hidden decoration."
+          ],
+          "gaps": []
+        }
+      }
+    },
+    {
       "name": "your-component",
       "type": "registry:ui",
       "title": "Your Component",
@@ -3202,81 +3498,6 @@
           "path": "registry/blocks/voice-membrane/voice-membrane-gl.ts",
           "type": "registry:lib",
           "target": "components/blocks/voice-membrane/voice-membrane-gl.ts"
-        }
-      ]
-    },
-    {
-      "name": "bloom-menu",
-      "type": "registry:ui",
-      "title": "Bloom menu",
-      "description": "An account menu that grows out of your avatar: tap it and the avatar blooms into a card with your name, email and grouped links, then folds back into the avatar.",
-      "categories": [
-        "navigation"
-      ],
-      "meta": {
-        "id": "CMP-KTF8E9",
-        "library": "components",
-        "types": [
-          "menus"
-        ],
-        "styles": [
-          "motion",
-          "minimal",
-          "dark-mode"
-        ],
-        "publishedAt": "2026-11-08",
-        "useCases": [
-          "Account menus in SaaS and dashboard headers",
-          "Profile menus in community and creator apps",
-          "Workspace switchers and settings shortcuts",
-          "Admin panels and internal tools"
-        ],
-        "a11y": {
-          "reducedMotion": "The card no longer grows out of the avatar and the press scale is dropped: the card appears in place, and its name, email and items still fade in from a light blur over 0.2 s.",
-          "keyboard": [
-            {
-              "keys": "Tab",
-              "action": "Moves to the “Account menu” avatar button. Tabbing out of the open menu closes it."
-            },
-            {
-              "keys": "Enter / Space / ↓",
-              "action": "Opens the menu with focus on its first item."
-            },
-            {
-              "keys": "↑ / ↓",
-              "action": "Moves between the items, wrapping round at the ends."
-            },
-            {
-              "keys": "Home / End",
-              "action": "Jumps to the first or last item."
-            },
-            {
-              "keys": "Enter",
-              "action": "Picks the focused item and closes the menu (Space also works on “Sign out”)."
-            },
-            {
-              "keys": "Esc",
-              "action": "Closes the menu and returns focus to the avatar."
-            }
-          ],
-          "notes": [
-            "The avatar is a button named “Account menu” (set by the label prop) with aria-haspopup=\"menu\" and aria-expanded; the photo inside it has alt=\"\".",
-            "The items sit in a role=\"menu\" named “Account menu”, as menuitem links and buttons in groups split by separators; the page you're on is marked aria-current=\"page\".",
-            "Item icons are aria-hidden; the Team row's plus badge reads “Invite” through screen-reader-only text, and the “PRO” badge is plain text.",
-            "The name and email sit above the menu as plain text, outside the menu role, so they're read when browsing the card, not while arrowing through items.",
-            "Opening from the keyboard focuses the first item; Esc, picking an item and the “Close account menu” avatar in the card all return focus to the trigger."
-          ],
-          "gaps": []
-        }
-      },
-      "dependencies": [
-        "motion"
-      ],
-      "files": [
-        {
-          "path": "registry/components/bloom-menu.tsx",
-          "type": "registry:ui",
-          "target": "components/ui/bloom-menu.tsx"
         }
       ]
     },
@@ -10049,6 +10270,629 @@
           "path": "registry/blocks/onboarding-form/DESIGN.md",
           "type": "registry:file",
           "target": "components/blocks/onboarding-form/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "flat-sidebar",
+      "type": "registry:block",
+      "title": "Flat sidebar",
+      "description": "An app sidebar on shadcn/ui: a workspace switcher, top links with counts, folding sections and the signed-in person. Change the icon size, row height, padding or gap in one place and everything stays lined up.",
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "id": "BLK-F1N622",
+        "library": "blocks",
+        "types": [
+          "sidebars"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "App sidebars for SaaS products and internal tools",
+          "Issue trackers and project tools with a workspace switcher",
+          "Dashboards with a sidebar that becomes a phone drawer",
+          "shadcn/ui Sidebar setups with exact alignment"
+        ],
+        "a11y": {
+          "reducedMotion": "The sidebar hides and shows at once instead of sliding, sections open and close at once instead of folding and fading, and their chevrons turn without animating; the phone drawer keeps its own slide.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the workspace switcher, search, new issue, every link and section label, settings, and the top bar's sidebar button"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Follows a link, opens or closes a section, or opens the workspace menu"
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves through the workspaces in the open menu"
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the workspace menu, or the sidebar drawer on phones"
+            },
+            {
+              "keys": "⌘ / Ctrl+B",
+              "action": "Hides or shows the sidebar"
+            }
+          ],
+          "notes": [
+            "The current page's link has `aria-current=\"page\"`, and the top bar's heading names it.",
+            "Section labels are buttons with `aria-expanded`; a closed section's links leave the Tab order.",
+            "Counts are read with their link (“Inbox, 3 new”); the visible number is hidden from screen readers so it isn't read twice.",
+            "Search, new issue and settings are icon buttons with names and tooltips; the workspace button says it switches workspace."
+          ],
+          "gaps": [
+            "The chevron on an open section shows only on hover or focus with a mouse, so a pointer user sees no cue that an open section can fold until they point at it. (WCAG 3.3.2 Labels or Instructions)"
+          ]
+        }
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "collapsible",
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/flat-sidebar/flat-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/flat-sidebar/flat-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/flat-sidebar/nav-rows.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/flat-sidebar/nav-rows.tsx"
+        },
+        {
+          "path": "registry/blocks/flat-sidebar/workspace-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/flat-sidebar/workspace-switcher.tsx"
+        },
+        {
+          "path": "registry/blocks/flat-sidebar/nav-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/flat-sidebar/nav-data.ts"
+        },
+        {
+          "path": "registry/blocks/flat-sidebar/sidebar-vars.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/flat-sidebar/sidebar-vars.ts"
+        },
+        {
+          "path": "registry/blocks/flat-sidebar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/flat-sidebar/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "tree-sidebar",
+      "type": "registry:block",
+      "title": "Tree sidebar",
+      "description": "An app sidebar on shadcn/ui with teams, folders and pages nested three levels deep. Each child lines up under its parent’s text, and changing the icon size, row height, padding or gap keeps every level in line.",
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "id": "BLK-05GVRZ",
+        "library": "blocks",
+        "types": [
+          "sidebars"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "Issue trackers with teams and projects",
+          "Docs and wikis with nested pages",
+          "File and folder navigation in SaaS apps",
+          "Workspaces with teams, areas and views"
+        ],
+        "a11y": {
+          "reducedMotion": "The sidebar hides and shows at once instead of sliding, rows open and close at once instead of folding and fading, and chevrons turn without animating; the phone drawer keeps its own slide.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the workspace switcher, new team, every link and folding row, settings, and the top bar’s sidebar button"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Follows a link, opens or closes a row with children, or opens the workspace menu"
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves through the workspaces in the open menu"
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the workspace menu, or the sidebar drawer on phones"
+            },
+            {
+              "keys": "⌘ / Ctrl+B",
+              "action": "Hides or shows the sidebar"
+            }
+          ],
+          "notes": [
+            "The tree is nested lists: each open row’s children are a list inside its list item, so screen readers announce the level and the count.",
+            "Rows with children are buttons with `aria-expanded`; a closed row’s children leave the Tab order. Only rows without children are links.",
+            "The current page’s link has `aria-current=\"page\"`, and the top bar’s heading reads its path (“Product / Issues / Active”).",
+            "New team and settings are icon buttons with names and tooltips; the workspace button says it switches workspace."
+          ],
+          "gaps": [
+            "The tree has no arrow-key navigation (the WAI-ARIA tree pattern); each row is its own Tab stop, so a long open tree takes many Tab presses. (WCAG 2.1.1 Keyboard)",
+            "The chevron on an open row shows only on hover or focus with a mouse, so a pointer user sees no cue that an open row can fold until they point at it. (WCAG 3.3.2 Labels or Instructions)"
+          ]
+        }
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "collapsible",
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/tree-sidebar/tree-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/tree-sidebar/tree-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/tree-sidebar/tree-rows.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/tree-sidebar/tree-rows.tsx"
+        },
+        {
+          "path": "registry/blocks/tree-sidebar/workspace-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/tree-sidebar/workspace-switcher.tsx"
+        },
+        {
+          "path": "registry/blocks/tree-sidebar/nav-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/tree-sidebar/nav-data.ts"
+        },
+        {
+          "path": "registry/blocks/tree-sidebar/sidebar-vars.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/tree-sidebar/sidebar-vars.ts"
+        },
+        {
+          "path": "registry/blocks/tree-sidebar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/tree-sidebar/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "rail-sidebar",
+      "type": "registry:block",
+      "title": "Rail sidebar",
+      "description": "An app sidebar on shadcn/ui with a narrow rail of areas beside a panel of that area’s links. The rail’s buttons, the panel’s icons and the top bar all line up, at any icon size, row height or padding.",
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "id": "BLK-G20JA6",
+        "library": "blocks",
+        "types": [
+          "sidebars"
+        ],
+        "styles": [
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "Apps with several areas, each with its own list",
+          "Mail, calendar and project tools in one app",
+          "Admin consoles with sections and sub-pages",
+          "Products moving from a flat sidebar to areas"
+        ],
+        "a11y": {
+          "reducedMotion": "The sidebar hides and shows at once instead of sliding; switching areas never animates. Tooltips, the workspace menu and the phone drawer keep their own short fades and slide.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the workspace switcher, each area button, help, the panel’s new button and links, and the top bar’s sidebar button"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Opens an area, follows a link, or opens the workspace menu"
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves through the workspaces in the open menu"
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the workspace menu, or the sidebar drawer on phones"
+            },
+            {
+              "keys": "⌘ / Ctrl+B",
+              "action": "Hides or shows the sidebar"
+            }
+          ],
+          "notes": [
+            "The rail is a `nav` named “Areas”; each icon-only area button has a name and a tooltip, and the open area is marked `aria-current`.",
+            "The panel’s title is a heading with the area’s name, and the top bar’s heading reads the path (“Projects / Mobile app”).",
+            "The current page’s link has `aria-current=\"page\"`; counts are read with their link (“Mobile app, 8 open”).",
+            "The rail and panel are told apart by surface colour, not a line; the open area also differs by background, never by colour alone."
+          ],
+          "gaps": [
+            "Area buttons are separate Tab stops rather than one arrow-key toolbar, so reaching the panel takes a Tab per area. (WCAG 2.1.1 Keyboard)",
+            "Tooltips on the rail show on hover and focus but not on touch, where the area name only appears as the panel’s title after opening it. (WCAG 3.3.2 Labels or Instructions)"
+          ]
+        }
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dropdown-menu",
+        "sidebar",
+        "tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/rail-sidebar/rail-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/rail-sidebar/rail-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/rail-sidebar/rail.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rail-sidebar/rail.tsx"
+        },
+        {
+          "path": "registry/blocks/rail-sidebar/panel.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/rail-sidebar/panel.tsx"
+        },
+        {
+          "path": "registry/blocks/rail-sidebar/nav-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/rail-sidebar/nav-data.ts"
+        },
+        {
+          "path": "registry/blocks/rail-sidebar/sidebar-vars.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/rail-sidebar/sidebar-vars.ts"
+        },
+        {
+          "path": "registry/blocks/rail-sidebar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/rail-sidebar/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "collapsible-sidebar",
+      "type": "registry:block",
+      "title": "Collapsible sidebar",
+      "description": "An app sidebar on shadcn/ui that collapses to icons without moving a single one. Names, counts and headings fade in place, counts become dots, names become tooltips, and every size can be changed in one place.",
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "id": "BLK-2RRQ1F",
+        "library": "blocks",
+        "types": [
+          "sidebars"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "Dense work apps that need room for the page",
+          "Dashboards with an icons-only sidebar",
+          "SaaS apps people switch to a compact sidebar",
+          "Editors and tools with a collapsible nav"
+        ],
+        "a11y": {
+          "reducedMotion": "The sidebar collapses and expands at once instead of narrowing, and names, counts and headings appear or disappear without fading.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the workspace switcher (when full), the collapse button, every link, and on phones the top bar’s sidebar button"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Follows a link, collapses or expands the sidebar, or opens the workspace menu"
+            },
+            {
+              "keys": "⌘ / Ctrl+B",
+              "action": "Collapses or expands the sidebar (opens or closes it on phones)"
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves through the workspaces in the open menu"
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the workspace menu, or the sidebar drawer on phones"
+            }
+          ],
+          "notes": [
+            "The collapse button says what it will do (“Collapse sidebar” / “Expand sidebar”) and has `aria-expanded`.",
+            "Collapsed, every link keeps its name for screen readers and shows it as a tooltip on hover or focus; counts are read with the link (“Inbox, 4 new”).",
+            "Collapsed, the hidden workspace switcher leaves the Tab order and the accessibility tree.",
+            "The current page’s link has `aria-current=\"page\"`, and the top bar’s heading names it."
+          ],
+          "gaps": [
+            "Collapsed, the count is a dot with no number on screen; the number is only in the tooltip and the link’s name. (WCAG 1.4.1 Use of Color)",
+            "Tooltips show on hover and focus but not on touch, though touch devices below md get the full sheet instead. (WCAG 3.3.2 Labels or Instructions)"
+          ]
+        }
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/collapsible-sidebar/collapsible-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/collapsible-sidebar/collapsible-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/collapsible-sidebar/nav-rows.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/collapsible-sidebar/nav-rows.tsx"
+        },
+        {
+          "path": "registry/blocks/collapsible-sidebar/workspace-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/collapsible-sidebar/workspace-switcher.tsx"
+        },
+        {
+          "path": "registry/blocks/collapsible-sidebar/nav-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/collapsible-sidebar/nav-data.ts"
+        },
+        {
+          "path": "registry/blocks/collapsible-sidebar/sidebar-vars.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/collapsible-sidebar/sidebar-vars.ts"
+        },
+        {
+          "path": "registry/blocks/collapsible-sidebar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/collapsible-sidebar/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "drill-sidebar",
+      "type": "registry:block",
+      "title": "Drill-in sidebar",
+      "description": "An app sidebar on shadcn/ui for deep settings and docs, where each level replaces the list and slides in iOS-style. Every level sits on the same lines, focus follows you in and back out, and the top bar shows the path.",
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "id": "BLK-Q015JH",
+        "library": "blocks",
+        "types": [
+          "sidebars"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "Settings pages with sections inside sections",
+          "Docs and help centres with deep navigation",
+          "Admin consoles with nested configuration",
+          "Mobile-first apps with a stacked sidebar"
+        ],
+        "a11y": {
+          "reducedMotion": "Levels cross-fade in place instead of sliding sideways, and the sidebar hides and shows at once.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the workspace switcher or back row, every row in the open level, and the top bar’s sidebar button"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Opens a deeper level, goes back a level, follows a link, or opens the workspace menu"
+            },
+            {
+              "keys": "⌘ / Ctrl+B",
+              "action": "Hides or shows the sidebar"
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves through the workspaces in the open menu"
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the workspace menu, or the sidebar drawer on phones"
+            }
+          ],
+          "notes": [
+            "Opening a level moves focus to its back row; going back returns focus to the row that opened the level you left.",
+            "A polite live region says the open level’s title; the back row is named “Back to …”.",
+            "Rows that open a level are buttons with a visible chevron; only page rows are links, and the current one has `aria-current=\"page\"`.",
+            "The top bar’s heading reads the path to the current page (“Settings / Account / Profile”)."
+          ],
+          "gaps": [
+            "Rows that open a level don’t say so to screen readers beyond the chevron, which is hidden from them; the new level’s title is announced after the move. (WCAG 4.1.2 Name, Role, Value)"
+          ]
+        }
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/drill-sidebar/drill-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/drill-sidebar/drill-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/drill-sidebar/drill-level.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/drill-sidebar/drill-level.tsx"
+        },
+        {
+          "path": "registry/blocks/drill-sidebar/workspace-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/drill-sidebar/workspace-switcher.tsx"
+        },
+        {
+          "path": "registry/blocks/drill-sidebar/nav-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/drill-sidebar/nav-data.ts"
+        },
+        {
+          "path": "registry/blocks/drill-sidebar/sidebar-vars.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/drill-sidebar/sidebar-vars.ts"
+        },
+        {
+          "path": "registry/blocks/drill-sidebar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/drill-sidebar/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "inset-sidebar",
+      "type": "registry:block",
+      "title": "Inset sidebar",
+      "description": "An app sidebar on shadcn/ui as a floating card on a tinted window: concentric corners, a shadow edge, a search that filters the links, and a top bar on the card header’s line, all from five numbers.",
+      "categories": [
+        "navigation"
+      ],
+      "meta": {
+        "id": "BLK-GP038E",
+        "library": "blocks",
+        "types": [
+          "sidebars"
+        ],
+        "styles": [
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-01",
+        "useCases": [
+          "Dashboards and analytics apps",
+          "SaaS admin panels with a floating sidebar",
+          "Apps with a sidebar search for pages",
+          "Products with a soft, card-style layout"
+        ],
+        "a11y": {
+          "reducedMotion": "The card hides and shows at once instead of sliding; filtering never animates.",
+          "keyboard": [
+            {
+              "keys": "/",
+              "action": "Jumps to the sidebar’s search from anywhere on the page (unless you’re typing)"
+            },
+            {
+              "keys": "Esc",
+              "action": "Clears the search, closes the workspace menu, or closes the sidebar drawer on phones"
+            },
+            {
+              "keys": "Tab",
+              "action": "Moves through the workspace switcher, the hide button, the search, every link, and the top bar’s sidebar button when it shows"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Follows a link, hides the card, or opens the workspace menu"
+            },
+            {
+              "keys": "⌘ / Ctrl+B",
+              "action": "Hides or shows the sidebar"
+            }
+          ],
+          "notes": [
+            "The search is a labelled search field (“Search the sidebar”) whose hint names its shortcuts; with no match, a status line says so.",
+            "The current page’s link has `aria-current=\"page\"`, and the top bar’s heading names it.",
+            "The hide button says what it does; while the card is hidden, a sidebar button appears in the top bar to bring it back.",
+            "The card’s edge is a shadow; in forced-colors mode it’s drawn with an outline instead."
+          ],
+          "gaps": [
+            "The “/” shortcut is a single printable key, which some speech-input users can trigger by accident; it can’t be turned off or remapped. (WCAG 2.1.4 Character Key Shortcuts)"
+          ]
+        }
+      },
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react"
+      ],
+      "registryDependencies": [
+        "avatar",
+        "dropdown-menu",
+        "sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/inset-sidebar/inset-sidebar.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/inset-sidebar/inset-sidebar.tsx"
+        },
+        {
+          "path": "registry/blocks/inset-sidebar/nav-rows.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inset-sidebar/nav-rows.tsx"
+        },
+        {
+          "path": "registry/blocks/inset-sidebar/workspace-switcher.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/inset-sidebar/workspace-switcher.tsx"
+        },
+        {
+          "path": "registry/blocks/inset-sidebar/nav-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/inset-sidebar/nav-data.ts"
+        },
+        {
+          "path": "registry/blocks/inset-sidebar/sidebar-vars.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/inset-sidebar/sidebar-vars.ts"
+        },
+        {
+          "path": "registry/blocks/inset-sidebar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/inset-sidebar/DESIGN.md"
         }
       ]
     }

@@ -189,7 +189,11 @@
           "--kn-dur": "180ms",
           "--kn-dur-slow": "280ms",
           "--kn-dur-travel": "420ms",
-          "--kn-dur-celebrate": "760ms"
+          "--kn-dur-celebrate": "760ms",
+          "--kn-ease-glide": "linear(0, 0.024, 0.084, 0.165, 0.257, 0.351, 0.443, 0.529, 0.607, 0.677, 0.738, 0.79, 0.834, 0.871, 0.901, 0.926, 0.945, 0.961, 0.973, 0.982, 0.989, 0.994, 0.998, 1, 1.002, 1.003, 1.003, 1.004, 1.004, 1.003, 1.003, 1.003, 1.003, 1.002, 1)",
+          "--kn-dur-glide": "410ms",
+          "--kn-ease-pop": "linear(0, 0.033, 0.122, 0.249, 0.4, 0.56, 0.718, 0.863, 0.988, 1.09, 1.167, 1.218, 1.245, 1.251, 1.24, 1.216, 1.182, 1.144, 1.104, 1.064, 1.029, 0.998, 0.974, 0.955, 0.944, 0.938, 0.937, 0.941, 0.947, 0.956, 0.966, 0.976, 0.985, 0.994, 1.002, 1.008, 1.012, 1.014, 1.016, 1.016, 1.015, 1.013, 1.011, 1.008, 1.006, 1.003, 1.001, 0.999, 0.998, 0.997, 0.996, 0.996, 0.996, 0.996, 0.997, 0.997, 1)",
+          "--kn-dur-pop": "670ms"
         },
         "@keyframes kn-breathe": {
           "0%, 100%": {
@@ -1208,6 +1212,7 @@
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/motion.json",
         "https://ui.knowns.dev/r/spinner.json",
         "https://ui.knowns.dev/r/tooltip.json"
       ],
@@ -2751,16 +2756,24 @@
       "name": "logo-cloud",
       "type": "registry:block",
       "title": "Logo cloud",
-      "description": "A grid of logos, grey until hover or focus, with light and dark variants and a wordmark fallback when there is no logo.",
+      "description": "A grid of logos, grey until hover or focus, with light and dark variants and a wordmark fallback when there is no logo. With cycle, more logos than cells take turns: one cell at a time dissolves into the next logo.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
-        "https://ui.knowns.dev/r/marketing-core.json"
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/marketing-core.json",
+        "https://ui.knowns.dev/r/marquee.json",
+        "https://ui.knowns.dev/r/pixel-wave.json"
       ],
       "files": [
         {
           "path": "registry/knowns/ui/knowns/blocks/marketing/logo-cloud.tsx",
           "type": "registry:component",
           "target": "components/ui/knowns/blocks/marketing/logo-cloud.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/logo-cloud-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/logo-cloud-utils.ts"
         }
       ]
     },
@@ -2820,6 +2833,31 @@
           "path": "registry/knowns/ui/knowns/blocks/marketing/release-path-utils.ts",
           "type": "registry:component",
           "target": "components/ui/knowns/blocks/marketing/release-path-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "reply-wall",
+      "type": "registry:block",
+      "title": "Reply Wall",
+      "description": "Real posts and replies people wrote about you, as a wall: columns of Social Post cards that drift up at different speeds behind faded edges, each card opening the original. Pauses on hover, focus, offscreen and with its Pause button; reduced motion shows every card still. One column on a phone. Free.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/marketing-2b-core.json",
+        "https://ui.knowns.dev/r/marketing-core.json",
+        "https://ui.knowns.dev/r/marquee.json",
+        "https://ui.knowns.dev/r/social-post.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/reply-wall.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/reply-wall.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/reply-wall-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/reply-wall-utils.ts"
         }
       ]
     },
@@ -2901,6 +2939,31 @@
           "path": "registry/knowns/ui/knowns/blocks/marketing/testimonials.tsx",
           "type": "registry:component",
           "target": "components/ui/knowns/blocks/marketing/testimonials.tsx"
+        }
+      ]
+    },
+    {
+      "name": "typed-search-demo",
+      "type": "registry:block",
+      "title": "Typed search demo",
+      "description": "A search field that types a list of sample queries in turn while the results under it change with each one. Focus or type and the demo stops: the field is real and filters every sample result. Pauses off screen, with a visible Pause button; reduced motion shows the first query still.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/illustrations-core.json",
+        "https://ui.knowns.dev/r/marquee.json",
+        "https://ui.knowns.dev/r/motion.json",
+        "https://ui.knowns.dev/r/typewriter.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/typed-search-demo.tsx",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/typed-search-demo.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/blocks/marketing/typed-search-demo-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/knowns/blocks/marketing/typed-search-demo-utils.ts"
         }
       ]
     },
@@ -5070,6 +5133,29 @@
       ]
     },
     {
+      "name": "related-links",
+      "type": "registry:ui",
+      "title": "Related Links",
+      "description": "Links between items in a side rail: groups such as Blocked by and Related, rows with a status, key and title on a thin guide line, Show N more, remove, and an add slot for a form of your own.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/button.json",
+        "https://ui.knowns.dev/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/related-links.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/related-links.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/related-links-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/related-links-utils.ts"
+        }
+      ]
+    },
+    {
       "name": "resizable",
       "type": "registry:ui",
       "title": "Resizable panels",
@@ -5087,6 +5173,23 @@
           "path": "registry/knowns/ui/knowns/resizable-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/resizable-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "resolve-entrance",
+      "type": "registry:ui",
+      "title": "Resolve Entrance",
+      "description": "A one-time entrance for the hero object of a page: it comes into focus from a soft, slightly small state, an outline draws itself around it, and one sheen crosses it. Plays on mount, in view or on cue; reduced motion shows the final state.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/resolve-entrance.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/resolve-entrance.tsx"
         }
       ]
     },
@@ -5302,6 +5405,29 @@
           "path": "registry/knowns/ui/knowns/social-button/social-utils.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/social-button/social-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "social-post",
+      "type": "registry:ui",
+      "title": "Social Post",
+      "description": "One post or reply from X, Threads or another network as a card: avatar or initials, name, verified mark, handle, the text word for word with its links and line breaks, optional media, the date and a source mark. The whole card opens the original in a new tab. Long text clamps with Show more; a compact size for walls. Free.",
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json",
+        "https://ui.knowns.dev/r/avatar.json",
+        "https://ui.knowns.dev/r/social.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/social-post.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/social-post.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/social-post-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/social-post-utils.ts"
         }
       ]
     },
