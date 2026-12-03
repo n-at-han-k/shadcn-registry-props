@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:item",
       "title": "Theme",
-      "description": "Kino's rules for a project's global CSS: the feels that time every motion role, the density tokens that size controls, rows and surfaces, the shape tokens that round their corners, the edge fades' variables, and the success and warning colours. The feels, density and shape are each set with data-feel, data-density or data-shape on the page or on any part of it.",
+      "description": "Kino's rules for a project's global CSS: the feels that time every motion role, the density tokens that size controls, rows and surfaces, the shape tokens that round their corners, the edge fades' variables, the print rules that print a block marked data-print-page alone, and the success and warning colours. The feels, density and shape are each set with data-feel, data-density or data-shape on the page or on any part of it.",
       "css": {
         ":root, [data-feel='crisp']": {
           "--motion-press-duration": "400ms",
@@ -150,6 +150,45 @@
         "@property --scroll-fade-end": {
           "syntax": "'*'",
           "inherits": "false"
+        },
+        "@media print": {
+          ":root:has([data-print-page]) body :not([data-print-page], [data-print-page] *, :has([data-print-page]))": {
+            "display": "none !important"
+          },
+          ":root:has([data-print-page]), :root:has([data-print-page]) :has([data-print-page])": {
+            "display": "block !important",
+            "position": "static !important",
+            "inset": "auto !important",
+            "width": "auto !important",
+            "max-width": "none !important",
+            "height": "auto !important",
+            "min-height": "0 !important",
+            "margin": "0 !important",
+            "padding": "0 !important",
+            "border": "0 !important",
+            "overflow": "visible !important",
+            "transform": "none !important",
+            "background": "none !important",
+            "box-shadow": "none !important"
+          },
+          "[data-print-page] [data-print-hide]": {
+            "display": "none !important"
+          },
+          "[data-print-page]": {
+            "background": "var(--background)",
+            "color": "var(--foreground)",
+            "print-color-adjust": "exact"
+          },
+          "[data-print-page] [data-slot='badge']": {
+            "background-color": "transparent !important",
+            "border-color": "currentColor !important"
+          },
+          "[data-print-page] thead": {
+            "display": "table-header-group"
+          },
+          "[data-print-page] tr, [data-print-page] [data-print-keep]": {
+            "break-inside": "avoid"
+          }
         }
       },
       "cssVars": {
@@ -392,6 +431,22 @@
       ]
     },
     {
+      "name": "print",
+      "type": "registry:lib",
+      "title": "Print",
+      "description": "Prints one block alone, such as an invoice, from its Print button: from the top of the page, in the light theme in dark mode, with only what the block marks for paper. The theme’s print rules lay it out.",
+      "registryDependencies": [
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/print.ts",
+          "type": "registry:lib",
+          "target": "@lib/print.ts"
+        }
+      ]
+    },
+    {
       "name": "table-data",
       "type": "registry:lib",
       "title": "Table data",
@@ -597,6 +652,26 @@
           "path": "registry/lib/keys.tsx",
           "type": "registry:lib",
           "target": "@lib/keys.tsx"
+        }
+      ]
+    },
+    {
+      "name": "field-shortcut",
+      "type": "registry:lib",
+      "title": "Field shortcut",
+      "description": "Keys that focus a text field from anywhere on the page, as the Search field and the Autocomplete take them: said as `aria-keyshortcuts`, and shown at the field’s end while it is empty and not focused.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/input-group.json",
+        "https://kinoui.com/r/kbd.json",
+        "https://kinoui.com/r/keys.json",
+        "https://kinoui.com/r/refs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/field-shortcut.tsx",
+          "type": "registry:lib",
+          "target": "@lib/field-shortcut.tsx"
         }
       ]
     },
@@ -1828,7 +1903,9 @@
       "type": "registry:lib",
       "title": "Panel",
       "description": "What Dialog, Alert dialog and Drawer share: the dim behind them, a box that follows its content’s height with the footer on its edge, the close button, and the header, title, description, body and footer; and the sheet look a Popover takes on a phone. Card takes its title and description.",
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/grip.json",
         "https://kinoui.com/r/resize.json",
@@ -1873,7 +1950,8 @@
       "description": "One panel shown and hidden from a header row whose chevron turns down, on the Accordion’s motion: it turns back from where it is when pressed midway, and content that grows while open moves the panel with it.",
       "dependencies": [
         "@ui-sdk/react",
-        "@ui-sdk/core"
+        "@ui-sdk/core",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/resize.json",
@@ -2313,10 +2391,10 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/icon-tile.json",
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/hero-parts.json",
         "https://kinoui.com/r/section-heading.json",
-        "https://kinoui.com/r/studio.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/studio.json"
       ],
       "files": [
         {
@@ -2342,6 +2420,23 @@
       ]
     },
     {
+      "name": "gutter",
+      "type": "registry:lib",
+      "title": "Gutter",
+      "description": "The side padding every page block’s content sits on: a dialog’s padding, doubled once the container is 48rem wide, so blocks stacked on one page line up at their edges. It follows the density.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/gutter.ts",
+          "type": "registry:lib",
+          "target": "@lib/gutter.ts"
+        }
+      ]
+    },
+    {
       "name": "hero-parts",
       "type": "registry:lib",
       "title": "Hero parts",
@@ -2349,6 +2444,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/cut.json",
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -2363,12 +2459,13 @@
       "name": "site-header-parts",
       "type": "registry:lib",
       "title": "Site header parts",
-      "description": "What the Site header blocks share: the links they take, the row of menus a wide screen shows, the sheet a phone opens instead, the button that opens it, and the way a header follows the page’s scroll.",
+      "description": "What the Site header blocks share: the links they take (plain, with photos, or products), the row of menus a wide screen shows, the sheet a phone opens instead, the button that opens it, and the way a header follows the page’s scroll.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/icon-tile.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/hero-parts.json",
+        "https://kinoui.com/r/list-rows.json",
         "https://kinoui.com/r/navigation-menu.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/scroll.json",
@@ -2895,9 +2992,8 @@
       "registryDependencies": [
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/input-group.json",
-        "https://kinoui.com/r/kbd.json",
         "https://kinoui.com/r/spinner.json",
-        "https://kinoui.com/r/keys.json",
+        "https://kinoui.com/r/field-shortcut.json",
         "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roll.json",
@@ -3522,34 +3618,18 @@
       "css": {
         "@keyframes kino-text-shimmer-sweep": {
           "0%": {
-            "translate": "0 0"
+            "mask-position": "calc(50% + 50% * var(--text-shimmer-dir, 1)) 0"
           },
           "65%, 100%": {
-            "translate": "calc(50% * var(--text-shimmer-dir, 1)) 0"
+            "mask-position": "calc(50% - 50% * var(--text-shimmer-dir, 1)) 0"
           }
         },
         "@keyframes kino-text-shimmer-sweep-b": {
           "0%": {
-            "translate": "0 0"
+            "mask-position": "calc(50% + 50% * var(--text-shimmer-dir, 1)) 0"
           },
           "65%, 100%": {
-            "translate": "calc(50% * var(--text-shimmer-dir, 1)) 0"
-          }
-        },
-        "@keyframes kino-text-shimmer-sweep-text": {
-          "0%": {
-            "translate": "0 0"
-          },
-          "65%, 100%": {
-            "translate": "calc((-100% - var(--text-shimmer-spread, 2em) * 2) * var(--text-shimmer-dir, 1)) 0"
-          }
-        },
-        "@keyframes kino-text-shimmer-sweep-text-b": {
-          "0%": {
-            "translate": "0 0"
-          },
-          "65%, 100%": {
-            "translate": "calc((-100% - var(--text-shimmer-spread, 2em) * 2) * var(--text-shimmer-dir, 1)) 0"
+            "mask-position": "calc(50% - 50% * var(--text-shimmer-dir, 1)) 0"
           }
         },
         "@keyframes kino-text-shimmer-breathe": {
@@ -3937,7 +4017,9 @@
         "https://kinoui.com/r/label.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/button.json",
-        "https://kinoui.com/r/filter-list.json"
+        "https://kinoui.com/r/filter-list.json",
+        "https://kinoui.com/r/list-rows.json",
+        "https://kinoui.com/r/field-shortcut.json"
       ],
       "files": [
         {
@@ -5412,6 +5494,7 @@
       "description": "The frame of an app: the Sidebar with the workspaces and the person signed in, a header with the breadcrumb, search and notifications, and the page with its title and actions. The page sits as a card on the sidebar's tint, shares one plane with it, or sits under a bar across the top. The sidebar collapses to its icons with ⌘B and is a sheet on a phone; ⌘K opens the search.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/avatar.json",
         "https://kinoui.com/r/breadcrumb.json",
@@ -5443,6 +5526,7 @@
       "description": "A card per plan under a monthly and yearly switch whose prices roll to the new amount, with what the year saves, the plan you recommend outlined, what each plan includes, and every feature compared below. On a phone the comparison shows one plan at a time, and switching plans changes only the values that differ.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/animated-number.json",
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/button.json",
@@ -5488,6 +5572,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/avatar.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
@@ -5782,11 +5867,11 @@
       "description": "Customers’ quotes in rows that drift past each other across the page, held while the pointer is over them or a card has focus, and still under reduced motion.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/hold.json",
         "https://kinoui.com/r/marquee.json",
         "https://kinoui.com/r/section-heading.json",
-        "https://kinoui.com/r/testimonial-parts.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/testimonial-parts.json"
       ],
       "files": [
         {
@@ -7170,6 +7255,23 @@
           "path": ".registry-examples/autocomplete-4.tsx",
           "type": "registry:component",
           "target": "@components/autocomplete-4.tsx"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete-5",
+      "type": "registry:example",
+      "title": "Autocomplete: Products",
+      "description": "Each suggestion leads with an AutocompleteItemImage and gives its AutocompleteItemText a description. With shortcut, / focuses the field from anywhere, and its keys show at the end while it is empty.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/autocomplete.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/autocomplete-5.tsx",
+          "type": "registry:component",
+          "target": "@components/autocomplete-5.tsx"
         }
       ]
     },
@@ -9009,6 +9111,27 @@
           "path": ".registry-examples/diff-3.tsx",
           "type": "registry:component",
           "target": "@components/diff-3.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diff-5",
+      "type": "registry:example",
+      "title": "Diff: Whole rewrite",
+      "description": "With decide set to 'whole', the changes have no buttons of their own: Reject and Accept at the foot decide every change at once, as one rewrite, and start says where it came from.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/diff.json",
+        "https://kinoui.com/r/diff-math.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/diff-5.tsx",
+          "type": "registry:component",
+          "target": "@components/diff-5.tsx"
         }
       ]
     },
@@ -16774,7 +16897,8 @@
         "https://kinoui.com/r/sidebar.json",
         "https://kinoui.com/r/skeleton.json",
         "https://kinoui.com/r/user-menu.json",
-        "https://kinoui.com/r/dates.json"
+        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/gutter.json"
       ],
       "files": [
         {
@@ -16802,7 +16926,8 @@
         "https://kinoui.com/r/sidebar.json",
         "https://kinoui.com/r/skeleton.json",
         "https://kinoui.com/r/user-menu.json",
-        "https://kinoui.com/r/dates.json"
+        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/gutter.json"
       ],
       "files": [
         {
@@ -16830,7 +16955,8 @@
         "https://kinoui.com/r/sidebar.json",
         "https://kinoui.com/r/skeleton.json",
         "https://kinoui.com/r/user-menu.json",
-        "https://kinoui.com/r/dates.json"
+        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/gutter.json"
       ],
       "files": [
         {

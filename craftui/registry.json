@@ -10798,7 +10798,7 @@
       "name": "inset-sidebar",
       "type": "registry:block",
       "title": "Inset sidebar",
-      "description": "An app sidebar on shadcn/ui as a floating card on a tinted window: concentric corners, a shadow edge, a search that filters the links, and a top bar on the card header’s line, all from five numbers.",
+      "description": "An app sidebar on shadcn/ui as a floating card on a tinted window: concentric corners, a shadow edge, a search that filters the links, rows that open deeper lists with a quick cross-fade, and a top bar on the card header’s line.",
       "categories": [
         "navigation"
       ],
@@ -10809,6 +10809,7 @@
           "sidebars"
         ],
         "styles": [
+          "motion",
           "minimal",
           "dark-mode"
         ],
@@ -10820,7 +10821,7 @@
           "Products with a soft, card-style layout"
         ],
         "a11y": {
-          "reducedMotion": "The card hides and shows at once instead of sliding; filtering never animates.",
+          "reducedMotion": "The card hides and shows at once instead of sliding; deeper lists only cross-fade (120ms) without drifting; filtering never animates.",
           "keyboard": [
             {
               "keys": "/",
@@ -10836,6 +10837,10 @@
             },
             {
               "keys": "Enter / Space",
+              "action": "On a row with a chevron, opens its list; on the back row, returns to the main list"
+            },
+            {
+              "keys": "Enter / Space",
               "action": "Follows a link, hides the card, or opens the workspace menu"
             },
             {
@@ -10847,7 +10852,8 @@
             "The search is a labelled search field (“Search the sidebar”) whose hint names its shortcuts; with no match, a status line says so.",
             "The current page’s link has `aria-current=\"page\"`, and the top bar’s heading names it.",
             "The hide button says what it does; while the card is hidden, a sidebar button appears in the top bar to bring it back.",
-            "The card’s edge is a shadow; in forced-colors mode it’s drawn with an outline instead."
+            "The card’s edge is a shadow; in forced-colors mode it’s drawn with an outline instead.",
+            "Opening a deeper list moves focus to its back row (“Back to the main list”) and a polite live region names the list; going back returns focus to the row that opened it."
           ],
           "gaps": [
             "The “/” shortcut is a single printable key, which some speech-input users can trigger by accident; it can’t be turned off or remapped. (WCAG 2.1.4 Character Key Shortcuts)"
@@ -10856,7 +10862,8 @@
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
-        "@hugeicons/react"
+        "@hugeicons/react",
+        "motion"
       ],
       "registryDependencies": [
         "avatar",
