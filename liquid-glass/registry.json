@@ -8,16 +8,67 @@
       "name": "liquid-glass",
       "type": "registry:block",
       "title": "Liquid Glass (everything)",
-      "description": "GlassButton, GlassActionButton, GlassTabs, GlassBadge, GlassSlideToConfirm, GlassCard and GlassButtonGroup on one WebGL2 engine. GlassButton, GlassTabs and GlassButtonGroup need @ui-sdk/core and @ui-sdk/react.",
+      "description": "Every component of the kit and its building blocks, in `components/liquid-glass/`. Needs @ui-sdk/core and @ui-sdk/react, and three for the slider, the switch and the checkbox.",
       "dependencies": [
         "@ui-sdk/core@0.1.0-beta.13",
-        "@ui-sdk/react@0.1.0-beta.13"
+        "@ui-sdk/react@0.1.0-beta.13",
+        "three@^0.185.1"
       ],
       "docs": "Docs: https://liquidglass.onemorethink.dev/docs/introduction.md — copy verbatim; customise through props and classes only.",
       "categories": [
         "liquid-glass"
       ],
       "files": [
+        {
+          "path": "src/components/liquid-glass/controls/Checkbox.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/Checkbox.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/Icon.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/Icon.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/RangeSlider.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/RangeSlider.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/Switch.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/Switch.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/glass/draw.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/glass/draw.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/glass/physics.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/glass/physics.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/glass/runtime.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/glass/runtime.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/glass/tokens.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/glass/tokens.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/glass/useGlassCanvas.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/glass/useGlassCanvas.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/controls/shared.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/controls/shared.ts"
+        },
         {
           "path": "src/components/liquid-glass/dom-snapshot.ts",
           "type": "registry:component",
@@ -27,6 +78,11 @@
           "path": "src/components/liquid-glass/engine.ts",
           "type": "registry:component",
           "target": "components/liquid-glass/engine.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-accordion.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-accordion.tsx"
         },
         {
           "path": "src/components/liquid-glass/glass-action-button.tsx",
@@ -54,6 +110,21 @@
           "target": "components/liquid-glass/glass-card.tsx"
         },
         {
+          "path": "src/components/liquid-glass/glass-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-dialog.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-dropdown-menu.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-dropdown-menu.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-gather.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-gather.ts"
+        },
+        {
           "path": "src/components/liquid-glass/glass-layer.tsx",
           "type": "registry:component",
           "target": "components/liquid-glass/glass-layer.tsx"
@@ -64,9 +135,29 @@
           "target": "components/liquid-glass/glass-lens.tsx"
         },
         {
+          "path": "src/components/liquid-glass/glass-menu.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-menu.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-popover.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-popover.tsx"
+        },
+        {
           "path": "src/components/liquid-glass/glass-popup.tsx",
           "type": "registry:component",
           "target": "components/liquid-glass/glass-popup.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-search.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-search.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-select.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-select.tsx"
         },
         {
           "path": "src/components/liquid-glass/glass-slide-to-confirm.tsx",
@@ -77,6 +168,11 @@
           "path": "src/components/liquid-glass/glass-tabs.tsx",
           "type": "registry:component",
           "target": "components/liquid-glass/glass-tabs.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-toast.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-toast.tsx"
         },
         {
           "path": "src/components/liquid-glass/index.ts",
@@ -817,6 +913,53 @@
           "path": "src/components/liquid-glass/glass-layer.tsx",
           "type": "registry:component",
           "target": "components/liquid-glass/glass-layer.tsx"
+        }
+      ]
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "toast",
+      "type": "registry:block",
+      "title": "GlassToaster",
+      "description": "Arrive: toasts of frosted glass that the page leans in towards as they arrive, piled up behind the newest, opened by a press into a list with a header that shows less or clears it, and swiped away (the page's gather and GlassButton included). Needs @ui-sdk/core and @ui-sdk/react.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.13",
+        "@ui-sdk/react@0.1.0-beta.13"
+      ],
+      "docs": "Docs: https://liquidglass.onemorethink.dev/docs/toast.md — copy verbatim; customise through props and classes only.",
+      "categories": [
+        "liquid-glass"
+      ],
+      "files": [
+        {
+          "path": "src/components/liquid-glass/dom-snapshot.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/dom-snapshot.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/engine.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/engine.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-button.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-button.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-gather.ts",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-gather.ts"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-layer.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-layer.tsx"
+        },
+        {
+          "path": "src/components/liquid-glass/glass-toast.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-glass/glass-toast.tsx"
         }
       ]
     }
