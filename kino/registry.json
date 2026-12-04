@@ -431,6 +431,45 @@
       ]
     },
     {
+      "name": "neighbour",
+      "type": "registry:lib",
+      "title": "Neighbour",
+      "description": "Which item takes the place of one that leaves a list, such as where focus goes once a row is deleted: the nearest after it that is still there, or else the nearest before it.",
+      "files": [
+        {
+          "path": "registry/lib/neighbour.ts",
+          "type": "registry:lib",
+          "target": "@lib/neighbour.ts"
+        }
+      ]
+    },
+    {
+      "name": "subject",
+      "type": "registry:lib",
+      "title": "Subject",
+      "description": "What a control acts on, heard after the words it shows: a row’s Retry is Retry Sync audit logs to a screen reader and an agent, in the control’s text, so its name starts with what a person sees.",
+      "files": [
+        {
+          "path": "registry/lib/subject.tsx",
+          "type": "registry:lib",
+          "target": "@lib/subject.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sentence",
+      "type": "registry:lib",
+      "title": "Sentence",
+      "description": "A label written into the middle of a sentence: Postal code becomes postal code and Run SQL becomes run SQL, while a word in capitals, such as ZIP code, keeps them.",
+      "files": [
+        {
+          "path": "registry/lib/sentence.ts",
+          "type": "registry:lib",
+          "target": "@lib/sentence.ts"
+        }
+      ]
+    },
+    {
       "name": "print",
       "type": "registry:lib",
       "title": "Print",
@@ -583,6 +622,21 @@
       ]
     },
     {
+      "name": "same-value",
+      "type": "registry:lib",
+      "title": "Same value",
+      "description": "Whether a field's value has changed: equal, both blank, or lists and plain objects whose items are. The Save bar and the Inline edit share it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/same-value.ts",
+          "type": "registry:lib",
+          "target": "@lib/same-value.ts"
+        }
+      ]
+    },
+    {
       "name": "form-changes",
       "type": "registry:lib",
       "title": "Form changes",
@@ -595,6 +649,7 @@
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/refuse.json",
         "https://kinoui.com/r/resize.json",
+        "https://kinoui.com/r/same-value.json",
         "https://kinoui.com/r/scroll.json"
       ],
       "files": [
@@ -2112,6 +2167,55 @@
       ]
     },
     {
+      "name": "diff-counts",
+      "type": "registry:lib",
+      "title": "Diff counts",
+      "description": "Lines added and removed, as +12 −3 in the code colours, which a screen reader hears as words: the Diff’s header, and a change’s size wherever it is told.",
+      "registryDependencies": [
+        "https://kinoui.com/r/animated-number.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/diff-counts.tsx",
+          "type": "registry:lib",
+          "target": "@lib/diff-counts.tsx"
+        }
+      ],
+      "css": {
+        "@property --code-fade": {
+          "syntax": "'<length>'",
+          "inherits": "false",
+          "initial-value": "0px"
+        },
+        ":root": {
+          "--code-keyword": "oklch(0.47 0.19 330)",
+          "--code-string": "oklch(0.46 0.12 155)",
+          "--code-string-expression": "oklch(0.46 0.12 155)",
+          "--code-function": "oklch(0.47 0.17 260)",
+          "--code-link": "oklch(0.47 0.17 260)",
+          "--code-constant": "oklch(0.48 0.13 50)",
+          "--code-parameter": "oklch(0.48 0.15 20)",
+          "--code-comment": "oklch(0.47 0 0)",
+          "--code-punctuation": "oklch(0.42 0 0)",
+          "--code-added": "oklch(0.55 0.14 155)",
+          "--code-removed": "oklch(0.56 0.2 25)"
+        },
+        ".dark": {
+          "--code-keyword": "oklch(0.78 0.14 330)",
+          "--code-string": "oklch(0.8 0.13 155)",
+          "--code-string-expression": "oklch(0.8 0.13 155)",
+          "--code-function": "oklch(0.78 0.12 255)",
+          "--code-link": "oklch(0.78 0.12 255)",
+          "--code-constant": "oklch(0.82 0.12 65)",
+          "--code-parameter": "oklch(0.8 0.11 25)",
+          "--code-comment": "oklch(0.7 0 0)",
+          "--code-punctuation": "oklch(0.75 0 0)",
+          "--code-added": "oklch(0.72 0.15 155)",
+          "--code-removed": "oklch(0.7 0.17 25)"
+        }
+      }
+    },
+    {
       "name": "diff-review",
       "type": "registry:lib",
       "title": "Diff review",
@@ -2140,8 +2244,10 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/animated-number.json",
+        "https://kinoui.com/r/diff-counts.json",
         "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/switch.json",
+        "https://kinoui.com/r/toggle.json",
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/code-lines.json",
         "https://kinoui.com/r/controllable.json",
@@ -2290,7 +2396,8 @@
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json",
         "https://kinoui.com/r/field-control.json",
-        "https://kinoui.com/r/edit-in-place.json"
+        "https://kinoui.com/r/edit-in-place.json",
+        "https://kinoui.com/r/same-value.json"
       ],
       "files": [
         {
@@ -2536,6 +2643,21 @@
       ]
     },
     {
+      "name": "masked-mark",
+      "type": "registry:lib",
+      "title": "Masked mark",
+      "description": "A company’s or a tool’s mark, drawn in the text colour through its picture’s shape, so it follows the theme.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/masked-mark.tsx",
+          "type": "registry:lib",
+          "target": "@lib/masked-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "logo-cloud-parts",
       "type": "registry:lib",
       "title": "Logo cloud parts",
@@ -2543,6 +2665,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/hero-parts.json",
+        "https://kinoui.com/r/masked-mark.json",
         "https://kinoui.com/r/section-heading.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -2680,6 +2803,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/icon-tile.json",
+        "https://kinoui.com/r/masked-mark.json",
         "https://kinoui.com/r/section-heading.json"
       ],
       "files": [
@@ -3276,7 +3400,7 @@
       "name": "timeline",
       "type": "registry:component",
       "title": "Timeline",
-      "description": "Events in order, such as an activity feed, an order’s steps or a changelog, each with a marker (an icon or an avatar, or a mark of its status) and a line to the next. New events fade in while the rest glide to make room, and a step’s line fills along its length as it completes. A split variant centres the rail, with an aside such as a date on the other side, and a track variant lays the steps across a thick bar that fills to a marker travelling between them, captioned with the latest event, and runs down the page in a narrow container.",
+      "description": "Events in order, such as an activity feed, an order’s steps or a changelog, each with a marker (an icon or an avatar, or a mark of its status) and a line to the next. New events fade in while the rest glide to make room, and a step’s line fills along its length as it completes. A split variant centres the rail, with an aside such as a date on the other side, and a track variant lays the steps across a thick bar that fills to a marker travelling between them, captioned with the latest event, and runs down the page in a narrow container. Headings split a feed into days, and a change line shows a field going from one value to another.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -4035,7 +4159,8 @@
       "title": "Token input",
       "description": "Text with tokens in it, such as a message that mentions people and attaches files. A token is one piece: the caret steps over it, Backspace removes it, and undo, copy and paste keep it whole. It scales in and out of the text, shows a spinner while it loads, and a Trigger menu inside it suggests tokens as you type.",
       "dependencies": [
-        "@ui-sdk/react"
+        "@ui-sdk/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/cut.json",
@@ -4410,6 +4535,7 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/segmented-input.json"
       ],
       "files": [
@@ -4430,6 +4556,7 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/segmented-input.json"
       ],
       "files": [
@@ -9077,10 +9204,29 @@
       ]
     },
     {
+      "name": "diff-7",
+      "type": "registry:example",
+      "title": "Diff: Split",
+      "description": "With layout='split', before sits beside after once the diff is 50rem wide, each line wrapping on its own side; narrower, it reads unified. Kept lines line up across, and the shorter side of a change is hatched.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/diff.json",
+        "https://kinoui.com/r/diff-math.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/diff-7.tsx",
+          "type": "registry:component",
+          "target": "@components/diff-7.tsx"
+        }
+      ]
+    },
+    {
       "name": "diff-2",
       "type": "registry:example",
       "title": "Diff: Suggested reply",
-      "description": "Text diff marks the words a suggestion changes in running prose: struck out where they leave, underlined where they arrive.",
+      "description": "Text diff marks the words a suggestion changes in running prose: struck out where they leave, underlined where they arrive. A sentence more than half rewritten is one change, with Show original beside its Reject and Accept.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
@@ -9099,7 +9245,7 @@
       "name": "diff-3",
       "type": "registry:example",
       "title": "Diff: While it arrives",
-      "description": "Pass the suggestion as it is written with complete false: before past what has arrived stays as it is, and the change still being written waits to be decided. Press Rewrite reply to watch one arrive.",
+      "description": "Pass the suggestion as it is written with complete false: its words show plain, and before past what has arrived stays as it is. Once it lands, the changes are marked and can be decided. Press Rewrite reply to watch one arrive.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
@@ -9149,6 +9295,25 @@
           "path": ".registry-examples/diff-4.tsx",
           "type": "registry:component",
           "target": "@components/diff-4.tsx"
+        }
+      ]
+    },
+    {
+      "name": "diff-6",
+      "type": "registry:example",
+      "title": "Diff: Step through",
+      "description": "With decide set to 'step', the text has no buttons: compose TextDiffRoot and TextDiffText with a bar of your own, from the step bar's parts. The lit change shows in its colours and the rest step back; Next and Previous move it, and deciding it lights the next one. A sentence more than half rewritten is one change, its original folded away until it is shown.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/diff.json",
+        "https://kinoui.com/r/diff-math.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/diff-6.tsx",
+          "type": "registry:component",
+          "target": "@components/diff-6.tsx"
         }
       ]
     },
@@ -9362,7 +9527,7 @@
       "name": "inline-edit-1",
       "type": "registry:example",
       "title": "Inline edit: Default",
-      "description": "Give it a label and save in onValueChange. The text stays where it is as the field opens, and a promise shows a spinner after the text, then a tick.",
+      "description": "Give it a label and save in onValueChange. The text stays where it is as the field opens, and a promise shows a spinner after the text, then a tick. bleed lines the text up with the text around it.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/avatar.json",
@@ -9391,6 +9556,46 @@
           "path": ".registry-examples/inline-edit-2.tsx",
           "type": "registry:component",
           "target": "@components/inline-edit-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit-6",
+      "type": "registry:example",
+      "title": "Inline edit: Select",
+      "description": "Any value takes renderValue for the value at rest and a Kino control as children, handed the draft in field. The list opens with the edit and a pick saves. Escape closes the list, and a second Escape puts the value back.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/copy-button.json",
+        "https://kinoui.com/r/description-list.json",
+        "https://kinoui.com/r/inline-edit.json",
+        "https://kinoui.com/r/select.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/inline-edit-6.tsx",
+          "type": "registry:component",
+          "target": "@components/inline-edit-6.tsx"
+        }
+      ]
+    },
+    {
+      "name": "inline-edit-7",
+      "type": "registry:example",
+      "title": "Inline edit: Number input",
+      "description": "A key fact at size=\"lg\", in a Description list of the same size. Enter or a press elsewhere saves the count, and validate refuses one too low.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/description-list.json",
+        "https://kinoui.com/r/inline-edit.json",
+        "https://kinoui.com/r/number-input.json",
+        "https://kinoui.com/r/number-format.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/inline-edit-7.tsx",
+          "type": "registry:component",
+          "target": "@components/inline-edit-7.tsx"
         }
       ]
     },
@@ -15499,6 +15704,27 @@
           "path": ".registry-examples/timeline-1.tsx",
           "type": "registry:component",
           "target": "@components/timeline-1.tsx"
+        }
+      ]
+    },
+    {
+      "name": "timeline-7",
+      "type": "registry:example",
+      "title": "Timeline: Grouped by day",
+      "description": "A deal’s activity, a TimelineHeading over each day from byDay, and a TimelineChange for each field that changed. Changes: the notes leave, and so does a day left empty.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/avatar.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/segmented-control.json",
+        "https://kinoui.com/r/timeline.json",
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/timeline-7.tsx",
+          "type": "registry:component",
+          "target": "@components/timeline-7.tsx"
         }
       ]
     },

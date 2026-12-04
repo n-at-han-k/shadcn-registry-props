@@ -96,7 +96,9 @@
       "type": "registry:ui",
       "title": "Collapsible",
       "description": "Radix collapsible primitive used by timeline, tool group, and tool fallback.",
-      "dependencies": ["@radix-ui/react-collapsible"],
+      "dependencies": [
+        "@radix-ui/react-collapsible"
+      ],
       "files": [
         {
           "path": "registry/tonic/ui/collapsible.tsx",
@@ -109,10 +111,28 @@
       "type": "registry:ui",
       "title": "Button",
       "description": "Button primitive.",
-      "dependencies": ["@radix-ui/react-slot", "class-variance-authority"],
+      "dependencies": [
+        "@radix-ui/react-slot",
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/tonic/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Radix tooltip primitive used by icon-button.",
+      "dependencies": [
+        "@radix-ui/react-tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/ui/tooltip.tsx",
           "type": "registry:ui"
         }
       ]
@@ -146,7 +166,9 @@
       "type": "registry:component",
       "title": "Thinking Indicator",
       "description": "A quiet shimmer status line with optional elapsed time and label swaps. Adapted from Pearl.",
-      "registryDependencies": ["surfaces"],
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
       "files": [
         {
           "path": "registry/tonic/thinking-indicator/thinking-indicator.tsx",
@@ -159,7 +181,9 @@
       "type": "registry:component",
       "title": "Typing Indicator",
       "description": "Three-dot typing chrome for an idle assistant turn.",
-      "registryDependencies": ["surfaces"],
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
       "files": [
         {
           "path": "registry/tonic/typing-indicator/typing-indicator.tsx",
@@ -184,7 +208,10 @@
       "type": "registry:component",
       "title": "Tool Timeline",
       "description": "Collapsible Working/Worked timeline with thought and tool steps.",
-      "registryDependencies": ["surfaces", "collapsible"],
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/collapsible"
+      ],
       "files": [
         {
           "path": "registry/tonic/tool-timeline/tool-timeline.tsx",
@@ -193,14 +220,17 @@
       ]
     },
     {
-      "name": "tool-group",
+      "name": "session-timeline",
       "type": "registry:component",
-      "title": "Tool Group",
-      "description": "Collapsible group of tool calls with count and optional solo tool label.",
-      "registryDependencies": ["collapsible", "tool-presentation"],
+      "title": "Session Timeline",
+      "description": "Presentational working-turn summary: maps reasoning/tool parts to a collapsed Tool Timeline.",
+      "registryDependencies": [
+        "@tonic/tool-timeline",
+        "@tonic/tool-presentation"
+      ],
       "files": [
         {
-          "path": "registry/tonic/tool-group/tool-group.tsx",
+          "path": "registry/tonic/session-timeline/session-timeline.tsx",
           "type": "registry:component"
         }
       ]
@@ -210,7 +240,11 @@
       "type": "registry:component",
       "title": "Tool Fallback",
       "description": "Presentational tool call shell with args, result, error, and approval.",
-      "registryDependencies": ["collapsible", "button", "textarea"],
+      "registryDependencies": [
+        "@tonic/collapsible",
+        "@tonic/button",
+        "@tonic/textarea"
+      ],
       "files": [
         {
           "path": "registry/tonic/tool-fallback/tool-fallback.tsx",
@@ -223,7 +257,9 @@
       "type": "registry:component",
       "title": "Reasoning",
       "description": "Collapsible Thought shell with shimmer trigger and scrollable body.",
-      "registryDependencies": ["surfaces"],
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
       "files": [
         {
           "path": "registry/tonic/reasoning/reasoning.tsx",
@@ -236,7 +272,10 @@
       "type": "registry:component",
       "title": "Citation",
       "description": "Citation chips and sources list for numbered markdown references.",
-      "registryDependencies": ["surfaces"],
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/collapsible"
+      ],
       "files": [
         {
           "path": "registry/tonic/citation/citation.tsx",
@@ -249,8 +288,14 @@
       "type": "registry:component",
       "title": "Message Markdown",
       "description": "GFM markdown renderer for assistant message text with citation chips.",
-      "dependencies": ["react-markdown", "remark-gfm"],
-      "registryDependencies": ["citation", "button"],
+      "dependencies": [
+        "react-markdown",
+        "remark-gfm"
+      ],
+      "registryDependencies": [
+        "@tonic/citation",
+        "@tonic/button"
+      ],
       "files": [
         {
           "path": "registry/tonic/message-markdown/message-markdown.tsx",
@@ -263,6 +308,9 @@
       "type": "registry:component",
       "title": "File",
       "description": "File message part chip with mime icon, size, and download.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/tonic/file/file.tsx",
@@ -275,6 +323,9 @@
       "type": "registry:component",
       "title": "Image",
       "description": "Image message part with loading, error, and lightbox zoom.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "files": [
         {
           "path": "registry/tonic/image/image.tsx",
@@ -287,7 +338,9 @@
       "type": "registry:component",
       "title": "Task Card",
       "description": "Delegated or subagent task card with state, elapsed, and transcript.",
-      "registryDependencies": ["surfaces"],
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
       "files": [
         {
           "path": "registry/tonic/task-card/task-card.tsx",
@@ -300,6 +353,9 @@
       "type": "registry:component",
       "title": "Todo List",
       "description": "Agent todo checklist card with progress.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
       "files": [
         {
           "path": "registry/tonic/todo-list/todo-list.tsx",
@@ -335,7 +391,11 @@
       "name": "icon-button",
       "type": "registry:component",
       "title": "Icon Button",
-      "description": "Compact labeled icon action for message toolbars.",
+      "description": "Compact labeled icon action with tooltip for message toolbars.",
+      "registryDependencies": [
+        "@tonic/button",
+        "@tonic/tooltip"
+      ],
       "files": [
         {
           "path": "registry/tonic/icon-button/icon-button.tsx",
@@ -356,21 +416,563 @@
       ]
     },
     {
+      "name": "usage",
+      "type": "registry:lib",
+      "title": "Usage",
+      "description": "Number helpers for metering and waterfall cards: clamp, pct, take, formatTokenCount.",
+      "files": [
+        {
+          "path": "registry/tonic/lib/usage.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:component",
+      "title": "Error State",
+      "description": "Inline error card with title, detail, and retry.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/error-state/error-state.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "suggested-prompts",
+      "type": "registry:component",
+      "title": "Suggested Prompts",
+      "description": "Empty-thread starter prompt grid.",
+      "files": [
+        {
+          "path": "registry/tonic/suggested-prompts/suggested-prompts.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "user-message",
+      "type": "registry:component",
+      "title": "User Message",
+      "description": "User turn bubble with attachments slot.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/user-message/user-message.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "message-actions",
+      "type": "registry:component",
+      "title": "Message Actions",
+      "description": "Copy / regenerate / feedback toolbar for assistant messages.",
+      "registryDependencies": [
+        "@tonic/icon-button"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/message-actions/message-actions.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "mermaid-block",
+      "type": "registry:component",
+      "title": "Mermaid Block",
+      "description": "Lazy-loaded Mermaid diagram renderer with error fallback.",
+      "dependencies": [
+        "mermaid"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/mermaid-block/mermaid-block.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "link-preview",
+      "type": "registry:component",
+      "title": "Link Preview",
+      "description": "Unfurl card for a URL: title, description, image, site.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/link-preview/link-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "web-preview",
+      "type": "registry:component",
+      "title": "Web Preview",
+      "description": "Browser-chrome frame with origin bar, reload, and open-external for iframe or screenshot content.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/web-preview/web-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "artifact-card",
+      "type": "registry:component",
+      "title": "Artifact Card",
+      "description": "Document / file artifact card with generating state and word count.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/artifact-card/artifact-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "job-progress",
+      "type": "registry:component",
+      "title": "Job Progress",
+      "description": "Weighted multi-stage job progress card with ETA, outcome, and cancel.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/job-progress/job-progress.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "media-player",
+      "type": "registry:component",
+      "title": "Media Player",
+      "description": "Video player card with poster, title, and duration.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/media-player/media-player.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quick-turns-overlay",
+      "type": "registry:component",
+      "title": "Quick Turns Overlay",
+      "description": "Overlay for quick side-conversation turns with user and assistant messages.",
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/message-markdown",
+        "@tonic/user-message"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/quick-turns-overlay/quick-turns-overlay.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-group",
+      "type": "registry:component",
+      "title": "Tool Group",
+      "description": "Collapsible group of consecutive tool calls with a summary header.",
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/tool-presentation",
+        "@tonic/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/tool-group/tool-group.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "permission-grant",
+      "type": "registry:component",
+      "title": "Permission Grant",
+      "description": "Human-in-the-loop permission request card with allow / deny actions.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/permission-grant/permission-grant.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "quota-banner",
+      "type": "registry:component",
+      "title": "Quota Banner",
+      "description": "Usage limit banner with upgrade action.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/quota-banner/quota-banner.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "cost-meter",
+      "type": "registry:component",
+      "title": "Cost Meter",
+      "description": "Token and cost meter card.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/cost-meter/cost-meter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "trace-waterfall",
+      "type": "registry:component",
+      "title": "Trace Waterfall",
+      "description": "Span waterfall for an agent run.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/trace-waterfall/trace-waterfall.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:component",
+      "title": "File Tree",
+      "description": "Changed-files tree with per-file additions and deletions.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/file-tree/file-tree.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "workspace-file-link",
+      "type": "registry:component",
+      "title": "Workspace File Link",
+      "description": "Workspace path control: left-click opens via callback, optional download href for Save.",
+      "files": [
+        {
+          "path": "registry/tonic/workspace-file-link/workspace-file-link.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "workspace-svg-preview",
+      "type": "registry:component",
+      "title": "Workspace SVG Preview",
+      "description": "Inline SVG drawing card from markup or URL with open and download handlers.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/workspace-svg-preview/workspace-svg-preview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "browser-tool",
+      "type": "registry:component",
+      "title": "Browser Tool",
+      "description": "Compact browser tool row with action label, page title, and optional screenshot.",
+      "files": [
+        {
+          "path": "registry/tonic/browser-tool/browser-tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "desktop-tool",
+      "type": "registry:component",
+      "title": "Desktop Tool",
+      "description": "Compact remote desktop tool row with streaming badge and optional screenshot.",
+      "files": [
+        {
+          "path": "registry/tonic/desktop-tool/desktop-tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-tool",
+      "type": "registry:component",
+      "title": "File Tool",
+      "description": "File operation card: op, path, diff stats, size, and collapsible content preview.",
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/collapsible"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/file-tool/file-tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "generate-image-tool",
+      "type": "registry:component",
+      "title": "Generate Image Tool",
+      "description": "Generated image tool card with aspect-ratio placeholder, zoom, actions, and blocked state.",
+      "registryDependencies": [
+        "@tonic/image"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/generate-image-tool/generate-image-tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "generate-svg-tool",
+      "type": "registry:component",
+      "title": "Generate SVG Tool",
+      "description": "Generated SVG tool card with placeholder, preview, and error state.",
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/workspace-svg-preview"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/generate-svg-tool/generate-svg-tool.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "coder-receipt",
+      "type": "registry:component",
+      "title": "Coder Receipt",
+      "description": "Coder run receipt: in-flight job stages and settled handoff with files, repo, PR, preview, and recording.",
+      "registryDependencies": [
+        "@tonic/file-tree",
+        "@tonic/job-progress",
+        "@tonic/link-preview",
+        "@tonic/media-player",
+        "@tonic/web-preview"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/coder-receipt/coder-receipt.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "deploy-watch-card",
+      "type": "registry:component",
+      "title": "Deploy Watch Card",
+      "description": "Vercel / Expo deploy status card with visit link, state bar, and logs. Host owns polling.",
+      "files": [
+        {
+          "path": "registry/tonic/deploy-watch-card/deploy-watch-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "file-preview-card",
+      "type": "registry:component",
+      "title": "File Preview Card",
+      "description": "Workspace file mention card with kind icon, image thumbnail, and text snippet.",
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/workspace-file-link"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/file-preview-card/file-preview-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "canvas-context",
+      "type": "registry:lib",
+      "title": "Canvas Context",
+      "description": "Workspace tab state and CanvasProvider (controllable panel, tabs, resolveFile) for file, page, desktop, and library tabs.",
+      "files": [
+        {
+          "path": "registry/tonic/canvas-context/canvas-context.tsx",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "canvas-split",
+      "type": "registry:component",
+      "title": "Canvas Split",
+      "description": "Thread + canvas sidebar split layout, plus tab strip, header, and body parts.",
+      "registryDependencies": [
+        "@tonic/surfaces",
+        "@tonic/workspace-file-link"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/canvas-split/canvas-split.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "canvas-library-panel",
+      "type": "registry:component",
+      "title": "Canvas Library Panel",
+      "description": "Searchable library list for the canvas sidebar with open and new-file actions.",
+      "registryDependencies": [
+        "@tonic/surfaces"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/canvas-library-panel/canvas-library-panel.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "scene-viewer",
+      "type": "registry:component",
+      "title": "Scene Viewer",
+      "description": "Three.js viewer for constrained scene JSON (primitives, lights, optional glTF) with orbit controls.",
+      "dependencies": [
+        "three"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/scene-viewer/scene-viewer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "thread",
+      "type": "registry:block",
+      "title": "Thread",
+      "description": "Presentational chat thread shell: scrollable messages, empty-state prompts, error, and sticky composer.",
+      "registryDependencies": [
+        "@tonic/chat-composer",
+        "@tonic/suggested-prompts",
+        "@tonic/error-state"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/blocks/thread/thread.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "json-render-structured",
+      "type": "registry:component",
+      "title": "JSON Render Structured",
+      "description": "Presentational structured cards (timeline, comparison, score, web preview) for @json-render hosts.",
+      "registryDependencies": [
+        "@tonic/web-preview"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/json-render-structured/json-render-structured.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "json-render-creative",
+      "type": "registry:component",
+      "title": "JSON Render Creative",
+      "description": "Creative/settings/chart card subset for @json-render hosts.",
+      "files": [
+        {
+          "path": "registry/tonic/json-render-creative/json-render-creative.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "json-render-devops",
+      "type": "registry:component",
+      "title": "JSON Render DevOps",
+      "description": "Deploy/PR/check status cards for @json-render hosts.",
+      "files": [
+        {
+          "path": "registry/tonic/json-render-devops/json-render-devops.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "json-render-starter",
+      "type": "registry:block",
+      "title": "JSON Render Starter",
+      "description": "Demo block composing structured + devops cards.",
+      "registryDependencies": [
+        "@tonic/json-render-structured",
+        "@tonic/json-render-devops"
+      ],
+      "files": [
+        {
+          "path": "registry/tonic/blocks/json-render-starter/json-render-starter.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "agent-message",
       "type": "registry:block",
       "title": "Agent Message",
       "description": "Composed Pearl assistant turn: thinking, timeline, todos, tools, task card, markdown, citations, follow-ups.",
       "registryDependencies": [
-        "thinking-indicator",
-        "tool-timeline",
-        "todo-list",
-        "tool-group",
-        "tool-fallback",
-        "task-card",
-        "message-markdown",
-        "citation",
-        "follow-up-suggestions",
-        "icon-button"
+        "@tonic/thinking-indicator",
+        "@tonic/tool-timeline",
+        "@tonic/todo-list",
+        "@tonic/tool-fallback",
+        "@tonic/task-card",
+        "@tonic/message-markdown",
+        "@tonic/citation",
+        "@tonic/follow-up-suggestions",
+        "@tonic/icon-button"
       ],
       "files": [
         {
