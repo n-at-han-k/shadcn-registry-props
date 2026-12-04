@@ -260,6 +260,11 @@
         {
           "path": "src/lib/data-table/interval.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src/components/data-table/AGENTS.md",
+          "type": "registry:file",
+          "target": "components/data-table/AGENTS.md"
         }
       ],
       "registryDependencies": [
@@ -321,7 +326,7 @@
           "info": "oklch(0.685 0.148 237.321)"
         }
       },
-      "docs": "https://data-table.openstatus.dev/docs",
+      "docs": "Wrap the table in <DataTableStoreProvider adapter={adapter}> (start with useMemoryAdapter from @/lib/store/adapters/memory) and render <DataTableInfinite columns={columns} data={data} filterFields={filterFields} />. DataTableInfinite already renders DataTableProvider, ControlsProvider and DataTableStoreSync, so add no other wrapper. Requires Tailwind v4. Notes for coding agents were installed next to the components, in components/data-table/AGENTS.md. See https://data-table.openstatus.dev/docs/quick-start",
       "css": {
         "@keyframes accordion-down": {
           "from": {
@@ -363,7 +368,8 @@
         "kbd",
         "separator"
       ],
-      "dependencies": ["date-fns@^4.1.0", "lucide-react@^0.469.0"]
+      "dependencies": ["date-fns@^4.1.0", "lucide-react@^0.469.0"],
+      "docs": "Pass it as the table's commandSlot: <DataTableInfinite commandSlot={<DataTableFilterCommand schema={schema} tableId=\"my-table\" />} />, imported from @/components/data-table/data-table-filter-command. See https://data-table.openstatus.dev/docs/ui-components"
     },
     {
       "name": "data-table-cell",
@@ -454,7 +460,8 @@
         "date-fns@^4.1.0",
         "@date-fns/utc@^2.1.0",
         "sonner@^1.7.2"
-      ]
+      ],
+      "docs": "Return a renderer from a column's cell, e.g. DataTableCellBadge from @/components/data-table/data-table-cell. With the schema block, col.*().display(\"badge\") picks the renderer for you. See https://data-table.openstatus.dev/docs/ui-components"
     },
     {
       "name": "data-table-sheet",
@@ -498,7 +505,8 @@
         "class-variance-authority@^0.7.1",
         "date-fns@^4.1.0",
         "lucide-react@^0.469.0"
-      ]
+      ],
+      "docs": "Pass it as the table's sheetSlot: <DataTableInfinite sheetSlot={<DataTableSheetDetails title=\"Details\">...</DataTableSheetDetails>} />. Build the body from generateSheetFields(tableSchema.definition) rather than by hand: a SheetField of type \"readonly\" gets no filter dropdown. See https://data-table.openstatus.dev/docs/ui-components"
     },
     {
       "name": "data-table-nuqs",
@@ -526,7 +534,8 @@
       "registryDependencies": [
         "https://data-table.openstatus.dev/r/data-table.json"
       ],
-      "dependencies": ["nuqs@^2.3.0"]
+      "dependencies": ["nuqs@^2.3.0"],
+      "docs": "Two things are required, and missing either fails silently or crashes: <NuqsAdapter> (from nuqs/adapters/next/app) around the root layout, and a <Suspense> boundary around the table. Then const adapter = useNuqsAdapter(schema.definition, { id: \"my-table\" }) from @/lib/store/adapters/nuqs, passed to <DataTableStoreProvider adapter={adapter}>. See https://data-table.openstatus.dev/docs/state-management"
     },
     {
       "name": "data-table-zustand",
@@ -550,7 +559,8 @@
       "registryDependencies": [
         "https://data-table.openstatus.dev/r/data-table.json"
       ],
-      "dependencies": ["zustand@^5.0.9"]
+      "dependencies": ["zustand@^5.0.9"],
+      "docs": "Add the filter slice to your store: ...createFilterSlice(schema.definition, \"my-table\", set, get) from @/lib/store/adapters/zustand/slice. Then const adapter = useZustandAdapter(useAppStore, schema.definition, { id: \"my-table\" }) from @/lib/store/adapters/zustand, passed to <DataTableStoreProvider adapter={adapter}>. See https://data-table.openstatus.dev/docs/state-management"
     },
     {
       "name": "data-table-schema",
@@ -648,7 +658,8 @@
       "dependencies": [
         "@tanstack/react-table@^9.2.3",
         "@tanstack/react-query@^5.101.4"
-      ]
+      ],
+      "docs": "Define the table once with createTableSchema({ level: col.enum(LEVELS).label(\"Level\").filterable(\"checkbox\"), ... }) from @/lib/table-schema, then derive everything from tableSchema.definition: generateColumns, generateFilterFields, generateSheetFields and generateFilterSchema. In a filter schema use field.string(), not field.string().default(\"\"), which produces phantom filters. See https://data-table.openstatus.dev/docs/table-schema"
     },
     {
       "name": "data-table-drizzle",
@@ -689,7 +700,41 @@
         "https://data-table.openstatus.dev/r/data-table.json",
         "https://data-table.openstatus.dev/r/data-table-schema.json"
       ],
-      "dependencies": ["drizzle-orm@^0.45.2", "date-fns@^4.1.0"]
+      "dependencies": ["drizzle-orm@^0.45.2", "date-fns@^4.1.0"],
+      "docs": "In the route handler that serves the rows: const handler = createDrizzleHandler({ db, table, filters: defineFilters(tableSchema.definition), columnMapping, cursorColumn: \"date\" }) from @/lib/drizzle. In GET, parse the search params, call const result = await handler.execute(search), and answer with the shape the client reads: SuperJSON.stringify({ data: result.data, meta: { totalRowCount: result.totalRowCount, filterRowCount: result.filterRowCount, facets: result.facets }, prevCursor: result.prevCursor, nextCursor: result.nextCursor }). superjson comes with the data-table-query block; install it yourself if you skip that block. See https://data-table.openstatus.dev/docs/drizzle-orm"
+    },
+    {
+      "name": "data-table-tinybird",
+      "type": "registry:block",
+      "title": "Data Table Tinybird Handler",
+      "description": "Server-side filtering, faceted search, cursor pagination and timeline buckets over a Tinybird (ClickHouse) datasource, answering exactly what the Drizzle handler answers. No npm dependencies: it calls Tinybird's Query API with fetch.",
+      "files": [
+        {
+          "path": "src/lib/tinybird/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/sql.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/filters.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/client.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/tinybird/handler.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table.json",
+        "https://data-table.openstatus.dev/r/data-table-schema.json"
+      ],
+      "docs": "In the route handler that serves the rows: const handler = createTinybirdHandler({ query: tinybirdQuery({ baseUrl: process.env.TINYBIRD_URL, token: process.env.TINYBIRD_TOKEN }), datasource: \"logs\", filters: defineFilters(tableSchema.definition), columnMapping, cursorColumn: \"date\", tiebreakColumn: \"uuid\" }) from @/lib/tinybird. In GET, call const result = await handler.execute(search, { meta: url.searchParams.get(\"_meta\") !== \"false\" }) and answer with data, meta (totalRowCount, filterRowCount, facets, chartData from timelineChart(result.scope, { groupBy: \"level\" })), prevCursor and nextCursor. See https://data-table.openstatus.dev/docs/tinybird"
     },
     {
       "name": "data-table-query",
@@ -725,7 +770,8 @@
         "@tanstack/react-query@^5.101.4",
         "@tanstack/react-table@^9.2.3",
         "superjson@^2.2.2"
-      ]
+      ],
+      "docs": "Create the factory once: const dataOptions = createDataTableQueryOptions({ queryKeyPrefix: \"my-table\", apiEndpoint: \"/my-table/api\", searchParamsSerializer }) from @/lib/data-table. It returns a function: call it with the current filter state, useInfiniteQuery(dataOptions(search)). It expects a same-origin endpoint answering SuperJSON with a millisecond-timestamp cursor; for any other API pass transport (base URL, headers, parseResponse) and a pagination strategy. See https://data-table.openstatus.dev/docs/data-fetching"
     },
     {
       "name": "data-table-filter-command-ai",
@@ -810,7 +856,8 @@
             }
           }
         }
-      }
+      },
+      "docs": "Add a POST route, e.g. app/api/ai-filters/route.ts, with export const POST = createAIFilterHandler({ model, schema: tableSchema.definition }) from @/lib/ai (any AI SDK model), then use <DataTableFilterAICommand api=\"/api/ai-filters\" ... /> in place of DataTableFilterCommand in the table's commandSlot. The model provider needs its API key in the server environment. See https://data-table.openstatus.dev/docs/ai-filters"
     },
     {
       "name": "data-table-mcp",
@@ -837,13 +884,51 @@
         {
           "path": "src/lib/mcp/deserialize.ts",
           "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp/from-manifest.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp/view.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp/app.ts",
+          "type": "registry:lib"
         }
       ],
       "registryDependencies": [
-        "https://data-table.openstatus.dev/r/data-table.json"
+        "https://data-table.openstatus.dev/r/data-table.json",
+        "https://data-table.openstatus.dev/r/data-table-schema.json",
+        "https://data-table.openstatus.dev/r/data-table-query.json"
       ],
-      "dependencies": ["@modelcontextprotocol/sdk@^1.30.0", "zod@^4.3.6"],
-      "docs": "https://data-table.openstatus.dev/docs/mcp"
+      "dependencies": [
+        "@modelcontextprotocol/sdk@^1.30.0",
+        "superjson@^2.2.2",
+        "zod@^4.3.6"
+      ],
+      "docs": "Mount a route, e.g. app/api/mcp/route.ts: const handler = createTableMCPHandler({ schema, description, getData }) from @/lib/mcp (or createTableMCPHandlerFromManifest({ manifestUrl, authorize }) for a table described by a manifest URL), then export { handler as POST, handler as GET, handler as DELETE }. The route is open unless you guard it. Set viewUrl to the page that shows the table to get a link to the queried view in every result; that page must keep its filter state in the URL (the nuqs adapter). See https://data-table.openstatus.dev/docs/mcp"
+    },
+    {
+      "name": "data-table-mcp-app",
+      "type": "registry:block",
+      "title": "Data Table MCP App",
+      "description": "Draws the table inside the chat in MCP Apps hosts such as Claude: query_table results open as the full table, with filters, sorting, paging and the row sheet. One self-contained HTML view, served by the MCP route; every page it loads goes back through that route.",
+      "files": [
+        {
+          "path": "src/lib/mcp-app/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/mcp-app/table-view-html.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table-mcp.json"
+      ],
+      "docs": "Pass app: tableApp (from @/lib/mcp-app) to createTableMCPHandlerFromManifest({ manifestUrl, app: tableApp }) in your MCP route. Hosts that support MCP Apps then draw query_table results as the table itself; other hosts keep the text result. Only the manifest handler can serve it: the view pages through the upstream list endpoint. The view is about 1 MB of HTML, sent once per conversation. See https://data-table.openstatus.dev/docs/mcp"
     },
     {
       "name": "data-table-actions",
@@ -903,7 +988,7 @@
         "lucide-react@^0.469.0",
         "sonner@^1.7.2"
       ],
-      "docs": "https://data-table.openstatus.dev/docs/actions"
+      "docs": "Declare actions next to the Drizzle handler with createActionHandler({ db, table, filters, columnMapping, idColumn, basePath, actions }). In the list route return actionHandler.annotate(result.data) and meta.actions = actionHandler.descriptors, and add a POST route at <basePath>/[id] that calls actionHandler.execute(id, body, { actor }). On the client wrap the table in <DataTableActionsProvider actions={meta?.actions} getRowId={...} queryKeyPrefix=\"...\"> and add createActionsColumn(). Outcomes are sonner toasts, so mount <Toaster /> once. See https://data-table.openstatus.dev/docs/actions"
     },
     {
       "name": "data-table-remote",
@@ -930,7 +1015,25 @@
         "@tanstack/react-query@^5.101.4",
         "@tanstack/react-table@^9.2.3",
         "nuqs@^2.3.0"
-      ]
+      ],
+      "docs": "Serve a manifest from the endpoint that owns the data (createTableManifest + createTableManifestHandler from @/lib/table-schema, or any server that follows the published schema), then render <DataTableRemote manifestEndpoint=\"/api/logs/schema\" />. It keeps filter state in the URL, so it needs <NuqsAdapter> in the root layout and a <Suspense> boundary. Declare only the capabilities the endpoint implements. See https://data-table.openstatus.dev/docs/headless"
+    },
+    {
+      "name": "data-table-proxy",
+      "type": "registry:block",
+      "title": "Data Table Proxy",
+      "description": "A same-origin route handler that forwards a table's data and manifest requests to a key-protected upstream API, adding the key server-side so it never reaches the browser. Fixed upstream, GET only, cookies not forwarded by default, set-cookie stripped, optional authorize hook.",
+      "files": [
+        {
+          "path": "src/lib/proxy/index.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/lib/proxy/proxy.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "docs": "Mount it in two route files: app/api/orders/route.ts with `export const { GET } = createTableProxyHandler({ upstream: \"https://api.example.com/orders\", headers: () => ({ authorization: `Bearer ${process.env.ORDERS_API_KEY}` }), authorize })` from @/lib/proxy, and app/api/orders/schema/route.ts with `export { GET } from \"../route\";`. Then render <DataTableRemote manifestEndpoint=\"/api/orders/schema\" />. Without authorize, anyone who can reach the route reads the upstream data with your key. Upstream requests time out after 30 s by default (timeoutMs, 0 disables; a timeout before the upstream headers arrive is a 504, one while the body streams cuts the stream short), and with authorize, forwardHeaders or a function headers the response is sent as cache-control: private, no-store. See https://data-table.openstatus.dev/docs/headless#key-protected-endpoints"
     },
     {
       "name": "data-table-chart",
@@ -956,7 +1059,40 @@
           "path": "src/lib/data-table/chart-data.ts",
           "type": "registry:lib"
         }
-      ]
+      ],
+      "docs": "Pass it as the table's chartSlot: <DataTableInfinite chartSlot={<TimelineChart data={meta?.chartData ?? []} columnId=\"date\" />} />, imported from @/components/data-table/data-table-chart/timeline-chart. columnId is the timerange column the drag-to-zoom writes to. Your endpoint has to compute meta.chartData itself: with Drizzle, run one bucketed query in the route from handler.execute()'s result.scope (range, bucketMs, where); for rows in memory, bucketChartData from @/lib/data-table/chart-data builds it. See https://data-table.openstatus.dev/docs/features"
+    },
+    {
+      "name": "data-table-live",
+      "type": "registry:block",
+      "title": "Live Mode",
+      "description": "A Live toolbar button that polls for rows newer than the newest one loaded, a marker row between the rows from before and after the switch, and the hook that tracks it. Works with any endpoint that answers direction=prev with the rows after a cursor.",
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table.json",
+        "https://data-table.openstatus.dev/r/data-table-cell.json",
+        "https://data-table.openstatus.dev/r/data-table-query.json",
+        "button"
+      ],
+      "dependencies": ["lucide-react@^0.469.0"],
+      "files": [
+        {
+          "path": "src/components/data-table/data-table-live/live-button.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/data-table/data-table-live/live-row.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/components/data-table/data-table-live/live-row-layout.ts",
+          "type": "registry:component"
+        },
+        {
+          "path": "src/hooks/use-live-mode.ts",
+          "type": "registry:hook"
+        }
+      ],
+      "docs": "Add live: field.boolean().default(false) to your filter schema. In the client, take fetchPreviousPage from useInfiniteQuery, call const liveMode = useLiveMode(flatData), and pass toolbarActions={<LiveButton fetchPreviousPage={fetchPreviousPage} />} and renderLiveRow={(props) => liveMode.timestamp && props?.row.original.uuid === liveMode.row?.uuid ? <LiveRow /> : null} to <DataTableInfinite />, imported from @/components/data-table/data-table-live/live-button and live-row. Your endpoint answers direction=prev with the rows newer than cursor. See https://data-table.openstatus.dev/docs/tinybird"
     },
     {
       "name": "data-table-example-infinite",
@@ -1018,6 +1154,11 @@
           "target": "app/example/footer.tsx"
         },
         {
+          "path": "src/examples/infinite/constants.ts",
+          "type": "registry:file",
+          "target": "app/example/constants.ts"
+        },
+        {
           "path": "src/examples/infinite/data.ts",
           "type": "registry:file",
           "target": "app/example/data.ts"
@@ -1034,6 +1175,121 @@
         }
       ],
       "docs": "Start the dev server and open http://localhost:3000/example. The example lives in app/example \u2014 edit table-schema.ts to change the columns, or delete the folder once you have your own table."
+    },
+    {
+      "name": "data-table-example-tinybird",
+      "type": "registry:block",
+      "title": "Example: log viewer on Tinybird",
+      "description": "A log viewer at /example/logs reading from Tinybird: the example table with live mode and the timeline chart, a route built on the Tinybird handler, the logs datasource, and a seed script that can keep appending rows for live mode. Installs the infinite example alongside, whose schema and rows it shares.",
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table-example-infinite.json",
+        "https://data-table.openstatus.dev/r/data-table-tinybird.json",
+        "https://data-table.openstatus.dev/r/data-table-live.json"
+      ],
+      "files": [
+        {
+          "path": "src/examples/infinite/logs/page.tsx",
+          "type": "registry:page",
+          "target": "app/example/logs/page.tsx"
+        },
+        {
+          "path": "src/examples/infinite/logs/client.tsx",
+          "type": "registry:file",
+          "target": "app/example/logs/client.tsx"
+        },
+        {
+          "path": "src/examples/infinite/logs/schema.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/schema.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/query-options.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/query-options.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/tinybird.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/tinybird.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/seed.ts",
+          "type": "registry:file",
+          "target": "app/example/logs/seed.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/api/route.ts",
+          "type": "registry:page",
+          "target": "app/example/logs/api/route.ts"
+        },
+        {
+          "path": "src/examples/infinite/logs/logs.datasource",
+          "type": "registry:file",
+          "target": "tinybird/datasources/logs.datasource"
+        }
+      ],
+      "docs": "Start Tinybird Local and deploy the datasource: tb local start, then tb deploy from the tinybird folder. Load rows with npx tsx app/example/logs/seed.ts --follow (it keeps appending one a second for live mode), start the dev server and open http://localhost:3000/example/logs. For Tinybird Cloud, set TINYBIRD_URL and TINYBIRD_TOKEN. See https://data-table.openstatus.dev/docs/tinybird"
+    },
+    {
+      "name": "data-table-example-postgres",
+      "type": "registry:block",
+      "title": "Example: log viewer on Postgres",
+      "description": "A log viewer at /example/postgres reading from Postgres through Drizzle: the example table with live mode and the timeline chart, a route built on the Drizzle handler, the table definition, and a seed script that creates the table and can keep inserting rows for live mode. Installs the infinite example alongside, whose schema and rows it shares.",
+      "dependencies": ["drizzle-orm@^0.45.2", "pg@^8.20.0"],
+      "devDependencies": ["@types/pg@^8.18.0"],
+      "registryDependencies": [
+        "https://data-table.openstatus.dev/r/data-table-example-infinite.json",
+        "https://data-table.openstatus.dev/r/data-table-drizzle.json",
+        "https://data-table.openstatus.dev/r/data-table-live.json"
+      ],
+      "files": [
+        {
+          "path": "src/examples/infinite/postgres/page.tsx",
+          "type": "registry:page",
+          "target": "app/example/postgres/page.tsx"
+        },
+        {
+          "path": "src/examples/infinite/postgres/client.tsx",
+          "type": "registry:file",
+          "target": "app/example/postgres/client.tsx"
+        },
+        {
+          "path": "src/examples/infinite/postgres/schema.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/schema.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/query-options.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/query-options.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/logs-table.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/logs-table.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/handler.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/handler.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/db.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/db.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/seed.ts",
+          "type": "registry:file",
+          "target": "app/example/postgres/seed.ts"
+        },
+        {
+          "path": "src/examples/infinite/postgres/api/route.ts",
+          "type": "registry:page",
+          "target": "app/example/postgres/api/route.ts"
+        }
+      ],
+      "docs": "Set DATABASE_URL to a Postgres connection string. Create the table and load rows with npx tsx app/example/postgres/seed.ts --follow (it keeps inserting one a second for live mode), start the dev server and open http://localhost:3000/example/postgres. See https://data-table.openstatus.dev/docs/examples#log-viewer-on-postgres"
     }
   ]
 }
