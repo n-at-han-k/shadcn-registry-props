@@ -211,6 +211,9 @@
           "warning-foreground": "oklch(0.86 0.12 80)"
         }
       },
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/lib/reduce-motion.ts",
@@ -401,7 +404,7 @@
       "name": "placeholder",
       "type": "registry:lib",
       "title": "Placeholder",
-      "description": "The look of content that is still loading: a faint tint of the text colour that breathes slowly. The Skeleton and the charts share it.",
+      "description": "The look of content that is still loading: a faint tint of the text colour that breathes slowly. The Skeleton and the charts share it. A still frame at half the tint stands where a picture is not asked for yet, or failed.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/theme.json"
@@ -857,7 +860,7 @@
       "name": "number-format",
       "type": "registry:lib",
       "title": "Number format",
-      "description": "One number formatter for each locale and set of options, made once, so every Kino component writes numbers the same way.",
+      "description": "One number formatter for each locale and set of options, made once, so every Kino component writes numbers the same way, and a duration format that writes seconds as 2m 14s wherever a format is taken.",
       "dependencies": [
         "@ui-sdk/core"
       ],
@@ -1638,7 +1641,7 @@
       "name": "glide",
       "type": "registry:lib",
       "title": "Glide",
-      "description": "How a popup that a group of triggers shares opens, slides and closes: one box that grows out of its trigger, slides to the next trigger and folds back in. Tooltip, Hover card and Navigation menu share it.",
+      "description": "How a popup that a group of triggers shares opens, slides and closes: one box that grows out of its trigger, slides to the next trigger and folds back in. Tooltip, Hover card, Navigation menu and a gliding Popover share it.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/popup.json",
@@ -2156,6 +2159,7 @@
       "description": "The changes between a before and an after, by line for code and by word for prose, each with an id that holds while after still arrives, and the text once each change is accepted or rejected.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/markdown-parse.json",
         "https://kinoui.com/r/syntax.json"
       ],
       "files": [
@@ -2238,7 +2242,7 @@
       "name": "diff",
       "type": "registry:component",
       "title": "Diff",
-      "description": "A change shown as a diff and accepted or rejected piece by piece: Code diff marks the lines and the words inside them, Text diff the words in running prose, and both follow an after that still arrives.",
+      "description": "A change shown as a diff and accepted or rejected piece by piece: Code diff marks the lines and the words inside them, Text diff the words in running prose or in rendered Markdown, and both follow an after that still arrives.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -2246,6 +2250,7 @@
       "registryDependencies": [
         "https://kinoui.com/r/diff-counts.json",
         "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/markdown.json",
         "https://kinoui.com/r/switch.json",
         "https://kinoui.com/r/toggle.json",
         "https://kinoui.com/r/announce.json",
@@ -2305,7 +2310,7 @@
       "name": "markdown",
       "type": "registry:component",
       "title": "Markdown",
-      "description": "Markdown drawn with Kino’s own parts, that reads well while a reply is still being written: a cut fence is code still arriving, a half table shows its rows, a half link its text. Only the block being written renders again. Marks put a citation at the end of the text it cites, and raw HTML shows as text.",
+      "description": "Markdown drawn with Kino’s own parts, that reads well while a reply is still being written: a cut fence is code still arriving, a half table shows its rows, a half link its text. Only the block being written renders again. Marks put a citation at the end of the text it cites, spans draw a range of it with a class, and raw HTML shows as text.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/checkbox.json",
@@ -2351,7 +2356,7 @@
       "name": "save-bar",
       "type": "registry:component",
       "title": "Save bar",
-      "description": "A bar that rises from the bottom of the screen while a form has unsaved changes, with Discard and Save. It shows the save running, leaves once it has worked, and swells to say no when the person tries to leave first.",
+      "description": "A bar that rises from the bottom of the screen while a form has unsaved changes, with Discard and Save. It shows the save running, says why one failed, leaves once it has worked, and swells to say no when the person tries to leave first.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -2548,7 +2553,9 @@
       "type": "registry:lib",
       "title": "Hero parts",
       "description": "What the Hero blocks share: the announcement above the title, the title, description and actions, the frame the product shot sits in, the backdrop, and the entrance they play once, in sequence.",
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/gutter.json",
@@ -3268,7 +3275,8 @@
       "description": "A surface that groups related content: a header with a title, a description and an action, the content, a picture to the edges and a tinted footer. A card that leads somewhere stretches its title’s link over the whole of it, and its border darkens on hover.",
       "dependencies": [
         "@ui-sdk/react",
-        "@ui-sdk/core"
+        "@ui-sdk/core",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/panel.json",
@@ -3447,7 +3455,7 @@
       "name": "carousel",
       "type": "registry:component",
       "title": "Carousel",
-      "description": "Slides seen a few at a time, moved by a drag or a swipe, Previous and Next, the indicators and the arrow keys. The track scrolls a row along under a window; the deck stacks the slides as cards and throws the top one off.",
+      "description": "Slides seen a few at a time, moved by a drag or a swipe, Previous and Next, the indicators and the arrow keys. The track scrolls a row along under a window; the reel centres one slide at a time between its dimmed neighbours; the deck stacks the slides as cards and throws the top one off.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -4078,12 +4086,13 @@
       "name": "popover",
       "type": "registry:component",
       "title": "Popover",
-      "description": "A popover that grows out from under its trigger, as wide as the trigger at first, and folds back into it. Content taller than the space left on screen scrolls inside. With presentation auto, a small touch screen opens it as a sheet from the bottom edge, unless motion is reduced.",
+      "description": "A popover that grows out from under its trigger, as wide as the trigger at first, and folds back into it, or glides between anchors as a Hover card does. Content taller than the space left on screen scrolls inside. With presentation auto, a small touch screen opens it as a sheet from the bottom edge, unless motion is reduced.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/glide.json",
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/refs.json",
@@ -4376,6 +4385,10 @@
       "type": "registry:component",
       "title": "Label",
       "description": "A label for a control outside a Field, such as a checkbox or a switch.",
+      "dependencies": [
+        "@ui-sdk/react",
+        "@ui-sdk/core"
+      ],
       "files": [
         {
           "path": "registry/components/kino/label.tsx",
@@ -6095,7 +6108,6 @@
       "description": "A landing page’s headline numbers in a row over hairlines, each with what it counts and where it comes from; the digits roll into place, one number after another, the first time each is seen.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/hero-parts.json",
         "https://kinoui.com/r/section-heading.json",
         "https://kinoui.com/r/stats-parts.json"
       ],
@@ -8635,7 +8647,7 @@
       "name": "bar-list-3",
       "type": "registry:example",
       "title": "Bar list: Pick a row",
-      "description": "selected and onSelectedChange make each row a toggle, as on every chart: a dashboard filters by the row picked, which stays bright while the rest step back.",
+      "description": "selected and onSelectedChange make each row a toggle, as on every chart: a dashboard filters by the row picked, whose bar fills with its colour and its words over it, while the rest step back.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/bar-list.json",
@@ -9318,6 +9330,23 @@
       ]
     },
     {
+      "name": "diff-8",
+      "type": "registry:example",
+      "title": "Diff: Rendered Markdown",
+      "description": "With format='markdown', a document's changes read as the document does: changed words marked inside their heading, list item or table, a removed paragraph struck where it was, and a changed code block as a Code diff. A change to formatting alone, such as a word made bold, isn't marked. It is read only.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/diff.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/diff-8.tsx",
+          "type": "registry:component",
+          "target": "@components/diff-8.tsx"
+        }
+      ]
+    },
+    {
       "name": "confirm-button-1",
       "type": "registry:example",
       "title": "Confirm button: Default",
@@ -9688,6 +9717,25 @@
           "path": ".registry-examples/save-bar-2.tsx",
           "type": "registry:component",
           "target": "@components/save-bar-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "save-bar-4",
+      "type": "registry:example",
+      "title": "Save bar: Turned-down save",
+      "description": "Return errors by field from onFormSubmit to turn the save down: each field shows its own, the first takes focus, and the bar says why under “Couldn’t save”.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/field.json",
+        "https://kinoui.com/r/input.json",
+        "https://kinoui.com/r/save-bar.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/save-bar-4.tsx",
+          "type": "registry:component",
+          "target": "@components/save-bar-4.tsx"
         }
       ]
     },
@@ -10479,6 +10527,23 @@
           "path": ".registry-examples/carousel-2.tsx",
           "type": "registry:component",
           "target": "@components/carousel-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "carousel-5",
+      "type": "registry:example",
+      "title": "Carousel: Reel",
+      "description": "With variant=\"reel\" one slide sits in the middle, as wide as what it holds, and the ones either side wait dimmed. Give the viewport its height.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/carousel.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/carousel-5.tsx",
+          "type": "registry:component",
+          "target": "@components/carousel-5.tsx"
         }
       ]
     },

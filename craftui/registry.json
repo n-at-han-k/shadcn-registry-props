@@ -361,12 +361,18 @@
             "Below lg a “Menu” button (aria-expanded) shows the same five nav links in a “Site” nav under the header; closed, they're hidden and out of the tab order.",
             "Every call to action is a plain link; icons and the duplicate copy of each rolling label are aria-hidden, so each link is read once.",
             "The noise-field ticks and sentiment bars are aria-hidden; a screen-reader sentence gives the figures (197 of 1,000 articles kept). The canonical record is a description list.",
-            "The flipping logo wall is aria-hidden, and a screen-reader line lists the customers once: KPMG, Adobe, JLL, Chicago Booth, BabyAGI."
+            "The flipping logo wall is aria-hidden, and a screen-reader line lists the customers once: KPMG, Adobe, JLL, Chicago Booth, BabyAGI.",
+            "The logo wall makes two swaps, once per page, and is still within 5 seconds, so it needs no pause control (WCAG 2.2.2)."
           ],
-          "gaps": [
-            "The logo wall flips every 2.6–3.5 s for as long as it's on screen, with no pause control; only the reduced-motion setting stops it (WCAG 2.2.2 Pause, Stop, Hide)."
-          ]
-        }
+          "gaps": []
+        },
+        "motion": [
+          "When the page opens, the headline, selling points, buttons and the data panel with its two cards rise and fade in, one after another, over about a second.",
+          "The first time the panel is seen, its grey noise ticks fade back left to right, leaving the blue signal ticks standing.",
+          "Hovering with a mouse or focusing with the keyboard rolls a button's label up as a copy arrives from below, and closes its corner brackets in.",
+          "The first time the logo wall comes on screen, two pairs of names swap and the wall is still within five seconds.",
+          "With reduced motion everything is shown in place and the logo wall holds still."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -376,14 +382,19 @@
       ],
       "files": [
         {
-          "path": "registry/sections/hero-section.tsx",
+          "path": "registry/sections/hero-section/hero-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/hero-section.tsx"
+          "target": "components/sections/hero-section/hero-section.tsx"
         },
         {
           "path": "registry/sections/drawing-styles.ts",
           "type": "registry:lib",
-          "target": "components/blocks/drawing-styles.ts"
+          "target": "components/sections/hero-section/drawing-styles.ts"
+        },
+        {
+          "path": "registry/sections/hero-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/hero-section/DESIGN.md"
         }
       ]
     },
@@ -412,7 +423,7 @@
           "Launch or investor pages that lead with numbers"
         ],
         "a11y": {
-          "reducedMotion": "The header and the chart grid fade and rise in as they scroll into view; with reduced motion they are simply shown in place. Nothing else animates.",
+          "reducedMotion": "The header and each metric cell fade and rise in as they scroll into view; with reduced motion they are simply shown in place. Nothing else animates.",
           "keyboard": [],
           "notes": [
             "The section heading is an h2, and each metric is an article whose title is an h3 with its qualifier, e.g. “F1 Score (accuracy × recall)”.",
@@ -421,7 +432,13 @@
             "The metric icons and the eyebrow's square are hidden from screen readers."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "As the section scrolls into view, its header fades in and rises 12px, following the scroll rather than a timer.",
+          "Each metric cell does the same as it enters: all four together on a wide screen, one by one when they stack on a phone.",
+          "The charts themselves don't animate, and nothing responds to hover.",
+          "With reduced motion everything is simply shown in place."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -429,14 +446,19 @@
       ],
       "files": [
         {
-          "path": "registry/sections/benchmarks-section.tsx",
+          "path": "registry/sections/benchmarks-section/benchmarks-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/benchmarks-section.tsx"
+          "target": "components/sections/benchmarks-section/benchmarks-section.tsx"
         },
         {
           "path": "registry/sections/drawing-styles.ts",
           "type": "registry:lib",
-          "target": "components/blocks/drawing-styles.ts"
+          "target": "components/sections/benchmarks-section/drawing-styles.ts"
+        },
+        {
+          "path": "registry/sections/benchmarks-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/benchmarks-section/DESIGN.md"
         }
       ]
     },
@@ -477,12 +499,19 @@
           ],
           "notes": [
             "The heading “The people behind the work” is an h2, with the eyebrow and the body as paragraphs.",
-            "Each role row is a button named by its own text, e.g. “Founder & CEO, Maya Ellis, Started the studio in 2019.”, with aria-pressed marking the chosen person.",
+            "Each role row is a button named by its own text, e.g. “Founder & CEO, Maya Ellis, Started the studio in 2019.”, with aria-pressed marking the selected person only (previewing a tile with the mouse doesn't move it).",
             "The avatar tiles are `focusable={false}` here (a new AvatarGrid prop): not Tab stops and hidden from screen readers, since the rows offer the same choice.",
             "Role icons, the centre logo mark and the empty hatched tiles are aria-hidden; below lg, the active person's name and role also show in a badge beside their tile."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "The photo grid builds outward from the logo in quick rings once it scrolls into view, and the heading, text and role list rise in as they reach the screen.",
+          "Pointing at a photo lifts it slightly and turns it to colour while the others dim; pressing gives a small shrink.",
+          "Choosing a role in the list brings that person into colour on the grid, so the list and the grid always agree.",
+          "On phones and tablets a small name tag slides in beside the chosen photo.",
+          "With reduced motion everything only fades: no rise, lift, press or slide."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -491,14 +520,19 @@
       ],
       "files": [
         {
-          "path": "registry/sections/team-section.tsx",
+          "path": "registry/sections/team-section/team-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/team-section.tsx"
+          "target": "components/sections/team-section/team-section.tsx"
         },
         {
-          "path": "registry/sections/avatar-grid.tsx",
+          "path": "registry/sections/team-section/avatar-grid.tsx",
           "type": "registry:component",
-          "target": "components/blocks/avatar-grid.tsx"
+          "target": "components/sections/team-section/avatar-grid.tsx"
+        },
+        {
+          "path": "registry/sections/team-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/team-section/DESIGN.md"
         }
       ]
     },
@@ -572,7 +606,13 @@
           "gaps": [
             "The shortcuts also answer while the pointer rests over the table with focus elsewhere, and only the host (`shortcuts={false}`) can turn them off, not the visitor; kept so mouse users keep them (WCAG 2.1.4 Character Key Shortcuts)."
           ]
-        }
+        },
+        "motion": [
+          "While the table refreshes, the refresh icon spins and four placeholder rows pulse for under a second.",
+          "Hovering a row lifts a faint grey wash behind it, and the copy button beside the key prefix fades in.",
+          "Menus and dialogs open with the short fade and slight zoom of your own shadcn components.",
+          "With reduced motion the icon stays still and the placeholder rows don't pulse; only the small fades remain."
+        ]
       },
       "dependencies": [
         "lucide-react"
@@ -591,9 +631,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/tables-section.tsx",
+          "path": "registry/sections/tables-section/tables-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/tables-section.tsx"
+          "target": "components/sections/tables-section/tables-section.tsx"
+        },
+        {
+          "path": "registry/sections/tables-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/tables-section/DESIGN.md"
         }
       ]
     },
@@ -622,7 +667,7 @@
           "SaaS apps with a filterable queue of records"
         ],
         "a11y": {
-          "reducedMotion": "The ticket sheet fades in and out instead of sliding, and the refresh icon stays still during the 0.7 s refresh. Menus and dialogs keep the shadcn fade and slight zoom.",
+          "reducedMotion": "The ticket sheet fades in and out instead of sliding, and during the 0.7 s refresh the icon stays still and the loading rows don't pulse. Menus and dialogs keep the shadcn fade and slight zoom.",
           "keyboard": [
             {
               "keys": "Tab",
@@ -660,12 +705,18 @@
           "notes": [
             "The section has an h2 “Support tickets”; the table uses real header cells, the sortable Priority and Due headers set aria-sort, and the actions column has a hidden “Row actions” header.",
             "Cell menus are named per row, like “Status of TCK-1047”; unread subjects add a hidden “(unread)”. The shortcut letters are hidden from screen readers and exposed through aria-keyshortcuts.",
-            "The single-letter shortcuts answer only while focus is inside the section; clicking anywhere in it puts focus there (the section has `tabIndex={-1}`, so it is not a Tab stop).",
-            "A polite live region announces refreshes, exports, created and deleted tickets, copied links, and, after a search, filter or view change, how many tickets match, e.g. “12 tickets match.”",
+            "The single-letter shortcuts answer only while focus is inside the section; clicking anywhere in it puts focus there (the section has `tabIndex={-1}`, so it is not a Tab stop). `shortcuts={false}` turns them off with their hints.",
+            "A polite live region announces refreshes, exports, created and deleted tickets, copied links and, after a search, filter or view change, how many tickets match. A repeated message is read again.",
             "In New ticket, Subject and Email are `required` and the dialog’s description says “Subject and email are required.”; all fields have visible labels."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "Opening a ticket slides its details in from the right edge, and closing slides them back out.",
+          "The row menu button and the sort arrows fade in on hover or keyboard focus, so the table reads as plain text at rest; on touch screens the menu button is always shown.",
+          "A refresh spins its icon and pulses five placeholder rows for 0.7 seconds; a sort or an edit reorders rows at once.",
+          "With reduced motion the ticket panel fades instead of sliding, the icon stays still and the rows hold steady."
+        ]
       },
       "dependencies": [
         "lucide-react"
@@ -689,9 +740,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/tables-section-02.tsx",
+          "path": "registry/sections/tables-section-02/tables-section-02.tsx",
           "type": "registry:block",
-          "target": "components/blocks/tables-section-02.tsx"
+          "target": "components/sections/tables-section-02/tables-section-02.tsx"
+        },
+        {
+          "path": "registry/sections/tables-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/tables-section-02/DESIGN.md"
         }
       ]
     },
@@ -699,7 +755,7 @@
       "name": "hero-section-02",
       "type": "registry:block",
       "title": "Showreel wheel hero",
-      "description": "A hero with your work on a turning film wheel: drag, swipe or use the keys to spin it, with a live caption and a scrolling client row.",
+      "description": "A hero with your work on a turning film wheel: drag, swipe, use the keys or the previous and next buttons to turn it, with a live caption, a scrolling client row and one button that pauses both.",
       "categories": [
         "portfolio"
       ],
@@ -720,11 +776,11 @@
           "Brand sites that lead with their work"
         ],
         "a11y": {
-          "reducedMotion": "The wheel's spin-in, the text rise and the logo marquee are off, autoplay stops, and the wheel jumps to the next frame instead of springing. Dragging still moves it under your finger.",
+          "reducedMotion": "The wheel's spin-in, the text rise and the logo marquee are off, autoplay stops, and the wheel jumps a frame instead of springing. The main button doesn't lift or scale. The pause button is hidden, as nothing moves.",
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves to the frame at the crest of the wheel, then “Book a call” and “See how we work”."
+              "action": "Moves to the frame at the crest of the wheel, then “Book a call”, “See how we work”, “Previous reel”, “Pause showreel” and “Next reel”."
             },
             {
               "keys": "← / → / ↑ / ↓",
@@ -733,19 +789,28 @@
             {
               "keys": "Enter",
               "action": "Follows “Book a call”, “See how we work”, or a reel's caption link when the reel has an `href`."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On “Previous reel” or “Next reel”, turns the wheel one frame. On “Pause showreel”, stops the autoplay and the logo row; the button then reads “Play showreel”."
             }
           ],
           "notes": [
             "The title is an h1 by default (h2 with `headingLevel={2}`). The wheel is a region labelled “Showreel” with the role description “carousel”.",
             "Only the crest frame is in the Tab order: a button named by its reel's description, described by its picture's alt text, and marked aria-current. Only the crest's caption is exposed, with counts read as “YouTube views 1.2M”.",
-            "After the first interaction, a polite live region reads the new crest's description; autoplay steps before that are not announced.",
-            "The scrolling logo row is hidden from screen readers and replaced by one hidden sentence, “Trusted by: Figma, Slack, Supabase, …”."
+            "A polite live region reads the new crest's description only after a move the visitor makes (click, drag, arrow key, or the previous and next buttons); autoplay steps are never announced.",
+            "The scrolling logo row is hidden from screen readers and replaced by one hidden sentence, “Trusted by: Figma, Slack, Supabase, …”.",
+            "A group named “Showreel controls” follows the actions: “Previous reel”, “Pause showreel” / “Play showreel” and “Next reel”, 44px each. Pause stops both the wheel's autoplay and the logo row (WCAG 2.2.2)."
           ],
-          "gaps": [
-            "The wheel advances every 5 seconds while on screen with no visible pause button; it only holds while the pointer is over it or a frame has focus. (WCAG 2.2.2 Pause, Stop, Hide)",
-            "The logo row loops without end and pauses only on mouse hover, with no pause control for keyboard or touch users. (WCAG 2.2.2 Pause, Stop, Hide)"
-          ]
-        }
+          "gaps": []
+        },
+        "motion": [
+          "The wheel spins in on load while the copy rises line by line and the controls arrive last.",
+          "The wheel then turns one frame every 5 seconds on a soft spring, holding while you hover or focus it, and the frame at the top gets a darker rim that fades in.",
+          "Drag, flick, click a frame, or use the arrow keys or the previous and next buttons to turn it.",
+          "The client logos scroll in a slow loop, and one pause button stops both the wheel and the logos.",
+          "With reduced motion nothing moves on its own: the wheel jumps between frames and the pause button is hidden."
+        ]
       },
       "dependencies": [
         "lucide-react",
@@ -753,24 +818,29 @@
       ],
       "files": [
         {
-          "path": "registry/sections/hero-section-02.tsx",
+          "path": "registry/sections/hero-section-02/hero-section-02.tsx",
           "type": "registry:block",
-          "target": "components/blocks/hero-section-02.tsx"
+          "target": "components/sections/hero-section-02/hero-section-02.tsx"
         },
         {
-          "path": "registry/sections/hero-section-02-wheel.tsx",
+          "path": "registry/sections/hero-section-02/hero-section-02-wheel.tsx",
           "type": "registry:component",
-          "target": "components/blocks/hero-section-02-wheel.tsx"
+          "target": "components/sections/hero-section-02/hero-section-02-wheel.tsx"
         },
         {
-          "path": "registry/sections/hero-section-02-logos.tsx",
+          "path": "registry/sections/hero-section-02/hero-section-02-logos.tsx",
           "type": "registry:component",
-          "target": "components/blocks/hero-section-02-logos.tsx"
+          "target": "components/sections/hero-section-02/hero-section-02-logos.tsx"
         },
         {
-          "path": "registry/sections/hero-section-02-shared.ts",
+          "path": "registry/sections/hero-section-02/hero-section-02-shared.ts",
           "type": "registry:lib",
-          "target": "components/blocks/hero-section-02-shared.ts"
+          "target": "components/sections/hero-section-02/hero-section-02-shared.ts"
+        },
+        {
+          "path": "registry/sections/hero-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/hero-section-02/DESIGN.md"
         }
       ]
     },
@@ -799,28 +869,33 @@
           "Customer story and case study pages"
         ],
         "a11y": {
-          "reducedMotion": "Stories still advance every 6 seconds, but the progress bars are hidden and the arrows no longer nudge on hover or shrink when pressed. The quote, photo and figures still cross-fade (opacity only).",
+          "reducedMotion": "Stories don't advance on their own; arrows and swipes still change them. The progress bars and pause button are hidden, and the arrows don't nudge or shrink. The quote, photo and figures still cross-fade.",
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves to “Previous testimonial”, then “Next testimonial”; under 640px they are hidden until one of them has focus."
+              "action": "Moves to “Pause testimonials”, then “Previous testimonial” and “Next testimonial”, at every width. While focus is inside the stories, the timer holds."
             },
             {
               "keys": "Enter / Space",
-              "action": "Shows the previous or next story, restarts the timer and announces the new story."
+              "action": "On an arrow: shows the previous or next story, restarts the timer and announces it. On pause: stops or restarts the timer; its name changes to what the next press will do."
             }
           ],
           "notes": [
             "The heading is an h2 by default (`headingLevel` sets 1–3) and each quote is a blockquote.",
-            "The large portrait's alt names the person, role and company, e.g. “Marcus Vance, CEO & Co-founder at Vance Systems”; the small avatar shown on narrower screens uses just the name.",
+            "The large portrait's alt names the person, role and company, e.g. “Maya Vance, CEO & Co-founder at Vance Systems”; the small avatar shown on narrower screens uses just the name.",
             "The arrow and trend icons are hidden from screen readers; each change is written out with its sign, e.g. “+14.6%”, so it doesn't rely on the icon or its green colour.",
-            "A polite status region reads the new story after a button press or swipe, e.g. “2 of 5: Elena Rostova, VP of Operations at Stratum Dynamics.” and the quote; automatic changes are not announced."
+            "A polite status region reads the new story after a button press or swipe, e.g. “2 of 5: Elena Rostova, VP of Operations at Stratum Dynamics.” and the quote; automatic changes are not announced.",
+            "The timer holds while the pointer is over the stories or keyboard focus is inside them; a pause button (“Pause testimonials” / “Play testimonials”) stops it until pressed again (WCAG 2.2.2).",
+            "Previous, next and pause are visible 44px buttons at every width, so touch visitors don't have to swipe (WCAG 2.5.1 Pointer Gestures)."
           ],
-          "gaps": [
-            "Stories advance every 6 seconds with no pause or stop control, and the timer doesn't hold on hover or focus. (WCAG 2.2.2 Pause, Stop, Hide)",
-            "Under 640px the arrow buttons show only on keyboard focus, so touch users without a keyboard or screen reader still change stories by swiping; showing them would change the phone design. (WCAG 2.5.1 Pointer Gestures)"
-          ]
-        }
+          "gaps": []
+        },
+        "motion": [
+          "A new story fades in every 6 seconds, and a thin line fills along the Next button to show when the next one comes.",
+          "The line holds while the pointer is over the stories or keyboard focus is inside them, and a small pause button stops it until pressed again.",
+          "The quote, name and figures fade out and in, and the portrait cross-fades.",
+          "With reduced motion the stories stay put until the visitor changes them, and the timer line and pause button are hidden."
+        ]
       },
       "dependencies": [
         "lucide-react",
@@ -828,9 +903,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/testimonials-section.tsx",
+          "path": "registry/sections/testimonials-section/testimonials-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/testimonials-section.tsx"
+          "target": "components/sections/testimonials-section/testimonials-section.tsx"
+        },
+        {
+          "path": "registry/sections/testimonials-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/testimonials-section/DESIGN.md"
         }
       ]
     },
@@ -879,29 +959,41 @@
             "The block is a region named “Images by group”, and the WebGL canvas and the hover tag are aria-hidden.",
             "The group buttons sit in a group named “Groups” and mark the open one with aria-pressed; when the parent controls `group`, these buttons are left out.",
             "A hidden list gives screen readers the images by their alt text: every image, once, in a list named “Images on the sphere”, or the open group's pile, e.g. “Architecture images”.",
-            "Opening a group is announced politely, for example “Architecture: 12 images”.",
+            "Opening a group is announced politely, for example “Architecture: 12 images”; the count and the hidden list stop at `pileSize`, as the pile does.",
             "Without WebGL2, a plain grid of images with their alt text replaces the sphere."
           ],
           "gaps": [
             "The globe turns continuously (one turn per 45 s by default) with no pause control; it stops only while a group is open, with autoRotate off, or under reduced motion (WCAG 2.2.2 Pause, Stop, Hide)."
           ]
-        }
+        },
+        "motion": [
+          "The globe turns slowly on its own, one turn every 45 seconds, slows while the mouse is over it, and stops while a group is open.",
+          "Grab it and it turns under your finger; a quick flick sends it coasting until friction stops it, and its tilt swings back to rest.",
+          "Clicking an image presses its group into the globe, then each card springs free in turn, swells and lands in a pile in about a second while the rest of the globe blurs.",
+          "Closing the pile sends every card back to its place on the globe on a curved path, with a slight overshoot.",
+          "With reduced motion the globe stays still unless dragged, a fling stops dead, and cards jump straight into and out of the pile."
+        ]
       },
       "files": [
         {
-          "path": "registry/blocks/image-sphere.tsx",
+          "path": "registry/blocks/image-sphere/image-sphere.tsx",
           "type": "registry:block",
-          "target": "components/blocks/image-sphere.tsx"
+          "target": "components/blocks/image-sphere/image-sphere.tsx"
         },
         {
-          "path": "registry/blocks/image-sphere-scene.ts",
+          "path": "registry/blocks/image-sphere/image-sphere-scene.ts",
           "type": "registry:lib",
-          "target": "components/blocks/image-sphere-scene.ts"
+          "target": "components/blocks/image-sphere/image-sphere-scene.ts"
         },
         {
-          "path": "registry/blocks/image-sphere-gl.ts",
+          "path": "registry/blocks/image-sphere/image-sphere-gl.ts",
           "type": "registry:lib",
-          "target": "components/blocks/image-sphere-gl.ts"
+          "target": "components/blocks/image-sphere/image-sphere-gl.ts"
+        },
+        {
+          "path": "registry/blocks/image-sphere/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/image-sphere/DESIGN.md"
         }
       ]
     },
@@ -954,18 +1046,29 @@
           "notes": [
             "The headline is an h1 by default (headingLevel={2} inside a longer page); the cards sit in a list named “Featured artworks”.",
             "Each card is a button named by its image's alt text plus “by {artist}. Show details.”, e.g. “Pink and white flower painting by Hana Sato. Show details.”, with aria-expanded and aria-controls pointing at its back.",
-            "A card's back is aria-hidden until it's turned over; then it reads the artist, handle, “Artwork”, title, medium and year, price and status, all as text (the status dot is backed by the word “Available”).",
+            "A card's back is aria-hidden until it's turned over; then it reads the artist, handle, “Artwork”, title, medium and year, price and status, all as text (the status dot's colour is backed by the status word, e.g. “Available” or “Sold”).",
             "The hand-drawn hint (“hover to know the artist”) and its arrow are aria-hidden, since each card's name already says it shows details; the small thumbnail on the back has alt=\"\".",
             "While a card is turned over, its back shows the same 3px focus ring as the front, since focus stays on the front's button."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "On load a deck of artworks rises and opens into a curved fan, then a hand-drawn hint draws itself in.",
+          "Rest the pointer on a card and it lifts out, its neighbours part, and after a moment it turns over in 3D to show the artist.",
+          "Click, tap or press Enter to turn a card over and keep it open; click a turned card to turn it back.",
+          "With reduced motion the load animations are skipped and cards lift and turn instantly."
+        ]
       },
       "files": [
         {
-          "path": "registry/sections/hero-section-03.tsx",
+          "path": "registry/sections/hero-section-03/hero-section-03.tsx",
           "type": "registry:block",
-          "target": "components/blocks/hero-section-03.tsx"
+          "target": "components/sections/hero-section-03/hero-section-03.tsx"
+        },
+        {
+          "path": "registry/sections/hero-section-03/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/hero-section-03/DESIGN.md"
         }
       ]
     },
@@ -973,7 +1076,7 @@
       "name": "hero-section-04",
       "type": "registry:block",
       "title": "Curtains hero section",
-      "description": "A full-bleed architectural photograph cut into vertical curtain slices that open around the pointer with physics easing, over a geometric Syne headline, brand navbar, and detached floating CTA.",
+      "description": "A full-bleed architectural photograph cut into vertical curtain slices that open around the pointer with physics easing, over a bold editorial headline, brand navbar, and detached floating CTA.",
       "categories": [
         "portfolio",
         "marketing"
@@ -1001,7 +1104,7 @@
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves through the six nav links and “Inquire”, then the photo; below lg a menu button replaces the links"
+              "action": "Moves through the brand name, the six nav links and “Inquire”, then the photo; below lg a menu button replaces the links, and opening the menu moves focus to its first link"
             },
             {
               "keys": "Enter / Space",
@@ -1013,17 +1116,24 @@
             },
             {
               "keys": "Esc",
-              "action": "Closes the open mobile menu"
+              "action": "Closes the open mobile menu and returns focus to its button"
             }
           ],
           "notes": [
             "The headline is an h1 by default (headingLevel 2 for secondary use); the nav sits in a header and the content in a plain div, so the page keeps its single main landmark.",
+            "The brand name is a link (`brandHref`).",
             "The photo is a focusable element with role=\"button\" that reports aria-expanded, named “Toggle curtain slices: Luminescent green tendrils flowing through darkness” (`imageAlt` folded into the name).",
             "The greyscale copy of the photo and the seam strips are aria-hidden.",
-            "The mobile menu button is named “Open navigation menu” or “Close navigation menu” and reports aria-expanded."
+            "The mobile menu button (“Open/Close navigation menu”) reports aria-expanded and has a 44px hit area; opening moves focus to the first link, and Esc, a link, or a tap outside closes it."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "On load the photo starts hidden behind solid vertical curtains, which open from the centre outward over about two seconds.",
+          "Moving the pointer over the photo slides the open gap to follow it on a soft spring, and the curtains thicken so the gap narrows to a window.",
+          "A click opens every curtain and fades the photo from grey to full colour; moving away closes it again.",
+          "With reduced motion the opening plays no animation, the curtains don't follow the pointer, and a click opens or closes them at once."
+        ]
       },
       "dependencies": [
         "lucide-react",
@@ -1031,9 +1141,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/hero-section-04.tsx",
+          "path": "registry/sections/hero-section-04/hero-section-04.tsx",
           "type": "registry:block",
-          "target": "components/blocks/hero-section-04.tsx"
+          "target": "components/sections/hero-section-04/hero-section-04.tsx"
+        },
+        {
+          "path": "registry/sections/hero-section-04/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/hero-section-04/DESIGN.md"
         }
       ]
     },
@@ -1063,27 +1178,37 @@
           "Startup sites that need a full footer with socials"
         ],
         "a11y": {
-          "reducedMotion": "The light beams on the wires and the ripple round the hub are hidden, the hub's equaliser bars stop, and the store badges no longer shrink when pressed.",
+          "reducedMotion": "The light beams on the wires and the ripple round the hub are hidden, the hub's equaliser bars stop, the store badges no longer shrink when pressed, and the pause button is hidden since nothing loops.",
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves through the two store badges, the 14 column links, the pinned post and the three social links."
+              "action": "Moves through the two store badges, the diagram's pause button, the 14 column links, the pinned post and the three social links."
             },
             {
               "keys": "Enter",
               "action": "Follows the focused link."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On the pause button, pauses or plays the beams, the ripple and the equaliser bars."
             }
           ],
           "notes": [
             "The headline “Connect. Don't Just Listen” is an h2; each link column is a nav landmark named after its title (“Platform”, “Company”, “Resources”, “Legal”), though the titles themselves are plain text, not headings.",
             "The store badges are links named “Download on the App Store” and “Get it on Google Play”; the icon-only social links are named “Clova on Instagram”, “Clova on Facebook” and “Clova on X”.",
             "The pinned post link reads “Clova, @clovaapp: We've just announced…”: hidden separators keep the name, handle and text apart.",
-            "The whole hub diagram, including its node labels, is aria-hidden, as are the brand marks and icons."
+            "The whole hub diagram, including its node labels, is aria-hidden, as are the brand marks and icons.",
+            "The outer element is a footer, so outside main and any section it is the page's contentinfo landmark.",
+            "The pause button is named “Pause animation” or “Play animation” by what it will do."
           ],
-          "gaps": [
-            "With normal motion settings the beams, hub ripple and equaliser bars loop forever with no pause control; only the reduced-motion setting stops them (WCAG 2.2.2 Pause, Stop, Hide)."
-          ]
-        }
+          "gaps": []
+        },
+        "motion": [
+          "Light beams with fading tails run along each wire into the app tile, each wire on its own 3 to 4 second loop so they never move in step.",
+          "A soft ripple spreads from the app tile every 2.8 seconds, and the equaliser bars in the tile pulse.",
+          "A small pause button in the panel's corner freezes all of it, and pressing it again plays it.",
+          "With reduced motion the beams and ripple are hidden, the bars stand still, and the pause button is hidden."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -1091,9 +1216,19 @@
       ],
       "files": [
         {
-          "path": "registry/sections/footer-section.tsx",
+          "path": "registry/sections/footer-section/footer-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/footer-section.tsx"
+          "target": "components/sections/footer-section/footer-section.tsx"
+        },
+        {
+          "path": "registry/sections/footer-section/footer-section-client.tsx",
+          "type": "registry:component",
+          "target": "components/sections/footer-section/footer-section-client.tsx"
+        },
+        {
+          "path": "registry/sections/footer-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/footer-section/DESIGN.md"
         }
       ]
     },
@@ -1133,18 +1268,30 @@
             "A change to the reduced-motion setting takes effect at once, without a reload."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "As you scroll, a round photo grows inside the statement, and each line it reaches parts round it and slides off the sides.",
+          "Words that are leaving blur slightly with their speed and fade at the edge, until the photo fills the screen.",
+          "A second statement then comes toward you out of the photo, coming into focus as its letters draw together; its line breaks never change as it arrives.",
+          "Everything follows the scroll through one soft spring, so scrolling back plays the scene in reverse.",
+          "With reduced motion nothing moves: the statement fades out, the circle crossfades into the whole photo, and the second statement fades in."
+        ]
       },
       "files": [
         {
-          "path": "registry/sections/statement-section.tsx",
+          "path": "registry/sections/statement-section/statement-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/statement-section.tsx"
+          "target": "components/sections/statement-section/statement-section.tsx"
         },
         {
-          "path": "registry/sections/statement-section-flow.ts",
+          "path": "registry/sections/statement-section/statement-section-flow.ts",
           "type": "registry:lib",
-          "target": "components/blocks/statement-section-flow.ts"
+          "target": "components/sections/statement-section/statement-section-flow.ts"
+        },
+        {
+          "path": "registry/sections/statement-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/statement-section/DESIGN.md"
         }
       ]
     },
@@ -1167,6 +1314,11 @@
           "path": "registry/sections/hero-section-05/hero-section-05.tsx",
           "type": "registry:block",
           "target": "components/sections/hero-section-05/hero-section-05.tsx"
+        },
+        {
+          "path": "registry/sections/hero-section-05/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/hero-section-05/DESIGN.md"
         }
       ],
       "meta": {
@@ -1209,7 +1361,13 @@
           "gaps": [
             "On phones the main links are hidden with no menu to reach them; add your own menu if the section is your page's only navigation. (WCAG 2.4.5 Multiple Ways)"
           ]
-        }
+        },
+        "motion": [
+          "On load the nav fades in, the project title rises inside its own line, and the paragraph sharpens out of a light blur.",
+          "The project details land column by column, then the photos open from the bottom up while each picture settles from a slight zoom.",
+          "Arrows nudge on hover, the call to action's underline slides through, and the clock rolls only the digit that changes.",
+          "With reduced motion every piece only fades in over 200ms and the clock's digits swap in place."
+        ]
       }
     },
     {
@@ -1245,6 +1403,11 @@
           "path": "registry/sections/hero-section-06/use-deploy-feed.ts",
           "type": "registry:hook",
           "target": "components/sections/hero-section-06/use-deploy-feed.ts"
+        },
+        {
+          "path": "registry/sections/hero-section-06/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/hero-section-06/DESIGN.md"
         }
       ],
       "meta": {
@@ -1265,11 +1428,11 @@
           "Launch pages for engineering teams"
         ],
         "a11y": {
-          "reducedMotion": "The ribbon is drawn once and stays still, the deploy feed stops (no new rows, bars or numbers), and the spinner and pulsing bar don't move. Hover and press effects don't move either.",
+          "reducedMotion": "The ribbon is drawn once without comets and stays still, the deploy feed stops, and the spinner and pulsing bar don't move. Hover and press effects don't move, colours change at once, and the pause button is hidden.",
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves through the logo, the main links, Get started, the deploys chip, Get started and Book a demo."
+              "action": "Moves through the logo, the main links, Get started, the deploys chip, the pause button, Get started and Book a demo; below md the menu button replaces the links."
             },
             {
               "keys": "Enter",
@@ -1277,24 +1440,28 @@
             },
             {
               "keys": "Enter / Space",
-              "action": "Below md, on the menu button, opens or closes the menu panel."
+              "action": "On the pause button, pauses or plays the ribbon and the deploy feed; below md, on the menu button, opens the menu panel (focus moves to its first link) or closes it."
             },
             {
               "keys": "Esc",
-              "action": "Closes the menu panel."
+              "action": "Closes the menu panel and returns focus to the menu button."
             }
           ],
           "notes": [
             "The title is the page's h1; the navbar is a `nav` named \"Main\".",
             "The chip's number is read in full from a hidden copy, with a hidden summary of the sparkline, e.g. \"Last 14 deploys: 12 ready, 1 failed, 1 building.\"",
             "The ribbon canvas is aria-hidden; the dashboard window is one image named after the project (\"shipyard / web deployments dashboard\") and its contents are hidden.",
-            "Below md the links move into a menu panel; its button says \"Open menu\" or \"Close menu\" and reports aria-expanded."
+            "Below md the links move into a menu panel; its button says \"Open menu\" or \"Close menu\" and reports aria-expanded. Esc, choosing a link, or a tap outside the panel closes it.",
+            "A pause button beside the chip, named \"Pause animation\" or \"Play animation\", stops the ribbon and the deploy feed (WCAG 2.2.2). It has a 44px hit area and is hidden under reduced motion."
           ],
-          "gaps": [
-            "The ribbon and the deploy feed move on their own for as long as the page is open, with no pause button; only reduced motion stops them. (WCAG 2.2.2 Pause, Stop, Hide)",
-            "Focus doesn't move into the menu panel when it opens, and doesn't return to the button when Esc closes it. (WCAG 2.4.3 Focus Order)"
-          ]
-        }
+          "gaps": []
+        },
+        "motion": [
+          "On load the ribbon's lines draw themselves in over 1.5 seconds, then comets run along some of them while the bundle slowly re-twists.",
+          "Every few seconds a deploy lands: the count rolls up, a bar grows into the sparkline, and a row fades in at the top of the dashboard before turning Ready or Failed.",
+          "A round button beside the deploys chip pauses the ribbon and the feed, and plays them again.",
+          "With reduced motion the ribbon is one clean still frame, the feed stops, nothing spins or pulses, and the pause button is hidden."
+        ]
       }
     },
     {
@@ -1381,7 +1548,13 @@
             "The window loops for as long as the page is open, with no pause button; only reduced motion stops it. (WCAG 2.2.2 Pause, Stop, Hide)",
             "Below md the main links are hidden and there is no menu, so only the logo and Get a demo remain in the navbar."
           ]
-        }
+        },
+        "motion": [
+          "The window runs a 14.5 second loop: the question enters, the assistant thinks out loud word by word, and two queries run and check off.",
+          "The answer card then fills in place, and its chart draws left to right before the labels and callout fade in.",
+          "A soft sheen passes over the card while the queries run, and buttons press in slightly.",
+          "With reduced motion the window shows the finished answer and stays still."
+        ]
       }
     },
     {
@@ -1470,7 +1643,13 @@
             "The ridges drift for as long as the hero is on screen, with no pause button; only reduced motion stops them. (WCAG 2.2.2 Pause, Stop, Hide)",
             "Focus doesn't move into the menu panel when it opens, and doesn't return to the button when Esc closes it. (WCAG 2.4.3 Focus Order)"
           ]
-        }
+        },
+        "motion": [
+          "On load the ridges rise from flat, back row first, over about two seconds.",
+          "The terrain then drifts sideways and the central ridge sways so slowly that nothing seems to repeat.",
+          "The menu icon cross-fades on a soft spring, and buttons press in slightly.",
+          "With reduced motion the ridges are drawn once, fully risen, and stay still."
+        ]
       }
     },
     {
@@ -1541,7 +1720,7 @@
           "Homepages that lead with a live usage number"
         ],
         "a11y": {
-          "reducedMotion": "The stack is drawn once as a finished frame (a request sinking into the cache, with Route and Cache answering). The counter stays still, its dot stops pinging, and buttons don't scale when pressed.",
+          "reducedMotion": "The stack is drawn once as a finished frame (a request falling toward the cache, with Route and Secure answering). The counter stays still, its dot stops pinging, and buttons don't scale when pressed.",
           "keyboard": [
             {
               "keys": "Tab",
@@ -1569,7 +1748,13 @@
             "The stack and the counter keep moving for as long as the hero is on screen, with no pause button; only reduced motion stops them. (WCAG 2.2.2 Pause, Stop, Hide)",
             "Focus doesn't move into the menu panel when it opens, and doesn't return to the button when Esc closes it. (WCAG 2.4.3 Focus Order)"
           ]
-        }
+        },
+        "motion": [
+          "On load the stack's layers drop into place, bottom first.",
+          "Requests then fall through it in their own rhythms, each layer dipping as one passes and its parts lighting before they fade.",
+          "The request counter updates about once a second, rolling its digits, and buttons press in slightly.",
+          "With reduced motion the stack is one finished still frame and the counter holds."
+        ]
       }
     },
     {
@@ -1621,31 +1806,42 @@
             "A visually hidden h2, “What we do”, names the section; each feature name is an h3 holding a button with aria-expanded.",
             "The open feature's button is aria-disabled (read as unavailable) because one feature always stays open; closed descriptions are inert, so their text and links are skipped.",
             "The link reads “View work: Architecture”, with the feature name added as hidden text; the row numbers are hidden from screen readers.",
-            "The sphere's canvas is hidden; the open feature's images are listed by their alt text in a hidden list, and a polite live region announces changes such as “Aviation: 8 images”."
+            "The sphere's canvas is hidden; the open feature's images are listed by their alt text in a hidden list, and a polite live region announces changes such as “Aviation: 8 images”, counting only the images the pile shows (up to `pileSize`)."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "Choosing a feature lights its name and unfolds its description on one soft ease, while the old pile flies home.",
+          "The chosen feature's images press into the globe, then spring out one by one and land in a pile within about a second.",
+          "The globe stays still until a visitor drags it, and a quick flick sends it coasting to a stop.",
+          "With reduced motion the index changes at once and the images jump straight into the pile with no flight."
+        ]
       },
       "files": [
         {
-          "path": "registry/sections/feature-sphere-section.tsx",
+          "path": "registry/sections/feature-sphere-section/feature-sphere-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/feature-sphere-section.tsx"
+          "target": "components/sections/feature-sphere-section/feature-sphere-section.tsx"
         },
         {
-          "path": "registry/blocks/image-sphere.tsx",
+          "path": "registry/blocks/image-sphere/image-sphere.tsx",
           "type": "registry:component",
-          "target": "components/blocks/image-sphere.tsx"
+          "target": "components/sections/feature-sphere-section/image-sphere.tsx"
         },
         {
-          "path": "registry/blocks/image-sphere-scene.ts",
+          "path": "registry/blocks/image-sphere/image-sphere-scene.ts",
           "type": "registry:lib",
-          "target": "components/blocks/image-sphere-scene.ts"
+          "target": "components/sections/feature-sphere-section/image-sphere-scene.ts"
         },
         {
-          "path": "registry/blocks/image-sphere-gl.ts",
+          "path": "registry/blocks/image-sphere/image-sphere-gl.ts",
           "type": "registry:lib",
-          "target": "components/blocks/image-sphere-gl.ts"
+          "target": "components/sections/feature-sphere-section/image-sphere-gl.ts"
+        },
+        {
+          "path": "registry/sections/feature-sphere-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/feature-sphere-section/DESIGN.md"
         }
       ]
     },
@@ -1675,7 +1871,7 @@
           "Product pages that explain an approach in three points"
         ],
         "a11y": {
-          "reducedMotion": "It doesn't animate by default, so nothing changes. When a card has an `href`, its arrow nudges on hover only when motion is allowed.",
+          "reducedMotion": "It doesn't animate by default, so nothing changes. When a card has an `href`, the arrow after its title stays still on hover; the card's hover tint still fades in over 150ms.",
           "keyboard": [],
           "notes": [
             "The headline is an h2 by default (`headingLevel` sets 1–3) and each card title is one level below it; the three cards are a list.",
@@ -1683,16 +1879,26 @@
             "When a card has an `href`, its title becomes a link stretched over the whole card, and the card shows a focus outline while the link has focus."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "Nothing moves on its own: the headline, the cards and their drawings stay still.",
+          "When a card links somewhere, pointing at it with a mouse tints the card and nudges the arrow after its title a little to the right.",
+          "With reduced motion the arrow stays still; the tint still fades in."
+        ]
       },
       "registryDependencies": [
         "card"
       ],
       "files": [
         {
-          "path": "registry/sections/feature-section-02.tsx",
+          "path": "registry/sections/feature-section-02/feature-section-02.tsx",
           "type": "registry:block",
-          "target": "components/blocks/feature-section-02.tsx"
+          "target": "components/sections/feature-section-02/feature-section-02.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/feature-section-02/DESIGN.md"
         }
       ]
     },
@@ -1747,7 +1953,13 @@
             "The two buttons are links (`a` elements) styled as buttons, named by their words; the arrow icon is hidden."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "The coins split three ways on arcs once, as they scroll into view; each line object plays its short beat every time it scrolls back into view.",
+          "Pointing at a tile plays its drawing again, then it holds its end pose.",
+          "Nothing loops, and the tiles themselves never lift or tilt.",
+          "With reduced motion every drawing shows its finished pose and hovering does nothing."
+        ]
       },
       "files": [
         {
@@ -1864,7 +2076,12 @@
             "The two buttons are links (`a` elements) styled as buttons, named by their words; the arrow icon is hidden."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "The packet drawing plays once as it scrolls into view, the four line drawings play each time they scroll back into view, and pointing at a tile plays it again.",
+          "Every drawing comes to rest on its end pose; nothing loops and the figures never count up.",
+          "With reduced motion every drawing shows its finished pose and hovering does nothing."
+        ]
       },
       "files": [
         {
@@ -1962,16 +2179,22 @@
             "Screen readers get the headline, the intro and the five feature titles with their descriptions, in that order."
           ],
           "gaps": []
-        }
+        },
+        "motion": []
       },
       "registryDependencies": [
         "card"
       ],
       "files": [
         {
-          "path": "registry/sections/feature-section-04.tsx",
+          "path": "registry/sections/feature-section-04/feature-section-04.tsx",
           "type": "registry:block",
-          "target": "components/blocks/feature-section-04.tsx"
+          "target": "components/sections/feature-section-04/feature-section-04.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-04/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/feature-section-04/DESIGN.md"
         }
       ]
     },
@@ -2009,6 +2232,11 @@
           "path": "registry/sections/feature-section-05/source-chat.tsx",
           "type": "registry:component",
           "target": "components/sections/feature-section-05/source-chat.tsx"
+        },
+        {
+          "path": "registry/sections/feature-section-05/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/feature-section-05/DESIGN.md"
         }
       ],
       "meta": {
@@ -2038,7 +2266,7 @@
             },
             {
               "keys": "→ / ↑",
-              "action": "On the chart, steps to the next change and shows it as a diff."
+              "action": "On the chart, steps to the next change and shows it as a diff (once the chart has drawn in)."
             },
             {
               "keys": "← / ↓",
@@ -2063,13 +2291,21 @@
           ],
           "notes": [
             "The section title is an h2 by default and the two column titles are h3 links, “Live context” and “Traceable answers”.",
-            "The chart drawing is aria-hidden; a screen-reader sentence gives the totals: share still live, the snapshot's share, the number of changes and the sources.",
+            "The chart drawing and its gutter are aria-hidden; a screen-reader sentence gives the totals: share still live, the snapshot's share, the number of changes and how many came from each source.",
             "The slider “Changes since the snapshot” reads each change in words: date, file, who changed it, the old and new line, and the snapshot's share at that point.",
             "In the chat, the question and answer carry hidden “Question:” and “Answer:” prefixes, the chips are a list named “Sources”, and the “Reading 4 sources” shimmer is hidden.",
             "Tabbing into the chart brings its window to the front, and tabbing out of it brings the chat back."
           ],
-          "gaps": []
-        }
+          "gaps": [
+            "Below sm the per-source counts are not on screen; screen readers get them at every width."
+          ]
+        },
+        "motion": [
+          "The chat answers as the section comes into view, while the chart sweeps in behind it and its line ends pulse twice.",
+          "A reading shimmer plays until the answer arrives, then fades out and stops.",
+          "Pointing at a window brings it forward; on the chart a crosshair glides to the nearest change and opens it as a diff, and on touch a tap keeps it open.",
+          "With reduced motion nothing sweeps, pulses, shimmers or slides; pieces only fade in."
+        ]
       }
     },
     {
@@ -2134,16 +2370,28 @@
           "gaps": [
             "Autoplay steps every 2.5 s or so without end, and the lasting “Pause” button is only visible while it has keyboard focus, so mouse and touch users can only pause by hovering or dragging (WCAG 2.2.2 Pause, Stop, Hide)."
           ]
-        }
+        },
+        "motion": [
+          "Project names turn on a curved dial, and every couple of seconds it springs one name on while a thin line under the active name fills to show when the next step comes.",
+          "The photo beside the dial changes with each step: it rises in from the side the dial turns toward, coming into focus as it settles, while the old one drifts away.",
+          "You can drag or flick the dial by hand; each name ticks into place as it crosses the centre, and a fast spin makes the names lean.",
+          "Hovering on the photo zooms it in slightly and a \"View project\" label rises in.",
+          "With reduced motion it starts paused, and steps jump straight to the next project with no slide, blur or fade."
+        ]
       },
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/blocks/arc-carousel.tsx",
+          "path": "registry/blocks/arc-carousel/arc-carousel.tsx",
           "type": "registry:block",
-          "target": "components/blocks/arc-carousel.tsx"
+          "target": "components/blocks/arc-carousel/arc-carousel.tsx"
+        },
+        {
+          "path": "registry/blocks/arc-carousel/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/arc-carousel/DESIGN.md"
         }
       ]
     },
@@ -2185,13 +2433,24 @@
           "gaps": [
             "With normal motion it rolls every 2 s with no end (unless loops is set) and no visible pause control; it holds only on mouse hover or focus, so touch users can't stop it (WCAG 2.2.2 Pause, Stop, Hide)."
           ]
-        }
+        },
+        "motion": [
+          "Every two seconds the words roll up one place like a picker wheel, finishing the headline with the next audience.",
+          "The word arriving in the middle grows to full size and turns bold, while the one leaving shrinks, thins and fades to join its faded neighbours.",
+          "It holds still while a mouse rests on it, while it has focus, and while it is off screen or in a background tab.",
+          "With reduced motion it doesn't roll at all; it holds on the first word with its neighbours faded above and below."
+        ]
       },
       "files": [
         {
-          "path": "registry/blocks/word-wheel.tsx",
+          "path": "registry/blocks/word-wheel/word-wheel.tsx",
           "type": "registry:block",
-          "target": "components/blocks/word-wheel.tsx"
+          "target": "components/blocks/word-wheel/word-wheel.tsx"
+        },
+        {
+          "path": "registry/blocks/word-wheel/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/word-wheel/DESIGN.md"
         }
       ]
     },
@@ -2242,13 +2501,25 @@
           "gaps": [
             "With `interval` set (the docs preview uses 4 seconds) it moves on by itself with no visible pause control; it only holds on mouse hover, on focus or off screen. (WCAG 2.2.2 Pause, Stop, Hide)"
           ]
-        }
+        },
+        "motion": [
+          "Tap the card and the photo breaks into a mosaic of small tiles that blink away in scattered clusters, showing the next photo underneath.",
+          "At the same time the old line drifts up and fades, and the new line rises in word by word, left to right.",
+          "The small counter at the bottom moves on, and its lit dash slides to the new place.",
+          "By default it only changes when tapped; set to move by itself, it holds while hovered, focused or off screen.",
+          "With reduced motion every change is instant, and the card never moves on by itself."
+        ]
       },
       "files": [
         {
-          "path": "registry/blocks/mosaic-card.tsx",
+          "path": "registry/blocks/mosaic-card/mosaic-card.tsx",
           "type": "registry:block",
-          "target": "components/blocks/mosaic-card.tsx"
+          "target": "components/blocks/mosaic-card/mosaic-card.tsx"
+        },
+        {
+          "path": "registry/blocks/mosaic-card/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/mosaic-card/DESIGN.md"
         }
       ]
     },
@@ -2305,16 +2576,27 @@
             "The back button is icon-only and named “Back to all” (`backLabel`); the arrow icons and shades are hidden from screen readers."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "Tap a card and it grows into a large pane on one soft spring, while the other cards shrink into a small rail beside it.",
+          "Pick a card in the rail and the two swap places, passing each other mid-flight, with the photos cropped differently but never stretched.",
+          "Once the photo has nearly landed, the story rises in line by line and the back button appears; the back button or Escape sends the card home.",
+          "With reduced motion the cards jump straight into place and the text no longer rises, but the pane's text, back button and shades still fade in."
+        ]
       },
       "dependencies": [
         "motion"
       ],
       "files": [
         {
-          "path": "registry/blocks/swap-grid.tsx",
+          "path": "registry/blocks/swap-grid/swap-grid.tsx",
           "type": "registry:block",
-          "target": "components/blocks/swap-grid.tsx"
+          "target": "components/blocks/swap-grid/swap-grid.tsx"
+        },
+        {
+          "path": "registry/blocks/swap-grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/swap-grid/DESIGN.md"
         }
       ]
     },
@@ -2367,7 +2649,14 @@
             "Closed panels are inert, so their content is out of the Tab order and hidden from screen readers. The orb, dots, loaders and chevrons are aria-hidden."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "Each new step rolls into the line with a short rise and a soft blur, and the live call streams its arguments in behind a caret.",
+          "Panels open and close on one spring with no bounce, and their chevrons turn on the same spring, so the card grows as one piece.",
+          "While the agent works, a dot-matrix orb ripples, a dot scan sweeps and the current step's dot pulses; all of it stops when the run ends.",
+          "A finished step's dot pops green, and the finished run lands on a filled check that draws itself in.",
+          "With reduced motion nothing rises, blurs, pulses or draws: text and panels only fade, and the loaders hold still."
+        ]
       },
       "dependencies": [
         "motion"
@@ -2378,14 +2667,19 @@
       ],
       "files": [
         {
-          "path": "registry/blocks/agent-run.tsx",
+          "path": "registry/blocks/agent-run/agent-run.tsx",
           "type": "registry:block",
-          "target": "components/blocks/agent-run.tsx"
+          "target": "components/blocks/agent-run/agent-run.tsx"
         },
         {
-          "path": "registry/blocks/generative-ui.tsx",
+          "path": "registry/blocks/agent-run/generative-ui.tsx",
           "type": "registry:lib",
-          "target": "components/blocks/generative-ui.tsx"
+          "target": "components/blocks/agent-run/generative-ui.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-run/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/agent-run/DESIGN.md"
         }
       ]
     },
@@ -2519,7 +2813,14 @@
             "The card's title (“MRR movements”) is plain text, not a heading."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "The month draws in from left to right the first time the card scrolls into view, and the headline counts up as it does.",
+          "Point at the chart and a crosshair snaps to the nearest change, its plan lights up, and the change opens as a small diff card that glides with you.",
+          "Switching months slides the old month away and redraws the new one, while the numbers spin straight to their new values.",
+          "While the month is still running, the ends of the lines ring twice and then hold still.",
+          "With reduced motion the month is simply there, numbers don't spin, and the crosshair and card jump instead of gliding; a few short fades remain."
+        ]
       },
       "dependencies": [
         "@number-flow/react",
@@ -2533,9 +2834,14 @@
       ],
       "files": [
         {
-          "path": "registry/blocks/mrr-movements.tsx",
+          "path": "registry/blocks/mrr-movements/mrr-movements.tsx",
           "type": "registry:block",
-          "target": "components/blocks/mrr-movements.tsx"
+          "target": "components/blocks/mrr-movements/mrr-movements.tsx"
+        },
+        {
+          "path": "registry/blocks/mrr-movements/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/mrr-movements/DESIGN.md"
         }
       ]
     },
@@ -2596,7 +2902,13 @@
           "gaps": [
             "Disconnecting an account or removing the secondary email happens at once, with no confirmation or undo. (WCAG 3.3.4 Error Prevention)"
           ]
-        }
+        },
+        "motion": [
+          "The save bar rises into view when you first change something and sinks away a moment after it saves.",
+          "Hints, email actions and sign-in lists fold open below their field, so the rows underneath glide down instead of jumping.",
+          "Buttons roll their label up to a spinner and on to a tick at one fixed width, and the bar shakes once if you try to leave with unsaved changes.",
+          "With reduced motion on, nothing slides, grows or shakes: the bar and lists only fade and spinners hold still."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -2656,6 +2968,11 @@
           "path": "registry/blocks/profile-settings/surface.ts",
           "type": "registry:lib",
           "target": "components/blocks/profile-settings/surface.ts"
+        },
+        {
+          "path": "registry/blocks/profile-settings/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/profile-settings/DESIGN.md"
         }
       ]
     },
@@ -2720,7 +3037,13 @@
           "gaps": [
             "Flags in the country list are emoji; on systems without flag emoji they show as two-letter codes, which screen readers read letter by letter (the country name follows). (WCAG 1.1.1 Non-text Content)"
           ]
-        }
+        },
+        "motion": [
+          "Each sidebar group folds its links open and shut, and the whole sidebar slides away while a button slides in at the top bar to bring it back.",
+          "The country list grows out of the code button that opened it, and a new photo settles in with a quick fade.",
+          "Update profile rolls its label to a spinner and then to \"Saved\", and the card's footer shakes once if you try to leave with unsaved changes.",
+          "With reduced motion on, the sidebar and its groups change at once, the list and photo only fade, and nothing shakes."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -2773,6 +3096,11 @@
           "path": "registry/blocks/profile-settings-02/status-button.tsx",
           "type": "registry:component",
           "target": "components/blocks/profile-settings-02/status-button.tsx"
+        },
+        {
+          "path": "registry/blocks/profile-settings-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/profile-settings-02/DESIGN.md"
         }
       ]
     },
@@ -2838,7 +3166,13 @@
             "Flags in the country list are emoji; on systems without flag emoji they show as two-letter codes. (WCAG 1.1.1 Non-text Content)",
             "The resend countdown updates once a second inside a polite live region, which some screen readers announce often. (WCAG 4.1.3 Status Messages)"
           ]
-        }
+        },
+        "motion": [
+          "Save and Cancel fold open under a row only once you change it, and a small \"Saved\" note fades in after.",
+          "Email, phone and handle popovers grow out of the link that opened them, and their height eases between steps as you move from the address to the code.",
+          "A wrong code shakes the six boxes once, and switches stretch slightly while pressed before sliding across.",
+          "With reduced motion on, nothing slides, stretches or shakes: popovers and new rows only fade, and spinners and the code caret hold still."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -2911,6 +3245,11 @@
           "path": "registry/blocks/profile-settings-03/surface.ts",
           "type": "registry:lib",
           "target": "components/blocks/profile-settings-03/surface.ts"
+        },
+        {
+          "path": "registry/blocks/profile-settings-03/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/profile-settings-03/DESIGN.md"
         }
       ]
     },
@@ -2972,7 +3311,14 @@
             "The QR code has a text alternative (the setup key, shown and copyable), but the image itself can't be read by screen readers. (WCAG 1.1.1 Non-text Content)",
             "Flags in the country list are emoji; on systems without flag emoji they show as two-letter codes. (WCAG 1.1.1 Non-text Content)"
           ]
-        }
+        },
+        "motion": [
+          "Fixing something in the security checkup fills the ring, rolls the done count, and rolls that item's badge to its new status.",
+          "The password form unfolds inside its card and folds away when you save or cancel; signed-out sessions and removed passkeys fold away too.",
+          "Buttons that wait on the server roll their label up to a spinner, then a tick, without ever changing width.",
+          "A wrong code shakes the six code boxes once, and the alert switches stretch toward where they're going while pressed.",
+          "With reduced motion nothing slides, unfolds or shakes: the ring jumps to its value, rows simply fade, and the code boxes stay still."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -3064,6 +3410,11 @@
           "path": "registry/blocks/security-settings/surface.ts",
           "type": "registry:lib",
           "target": "components/blocks/security-settings/surface.ts"
+        },
+        {
+          "path": "registry/blocks/security-settings/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/security-settings/DESIGN.md"
         }
       ]
     },
@@ -3131,7 +3482,14 @@
           "gaps": [
             "Card brand logos (Visa, Mastercard, Amex) are drawn as images with a name; a brand with no logo here shows as Visa until you add its mark. (WCAG 1.1.1 Non-text Content)"
           ]
-        }
+        },
+        "motion": [
+          "The plan price rolls up from zero the first time the page comes into view.",
+          "In the payment methods dialog, a card turns into its editor or the add-card form right in its slot, and the tray's height follows on a soft spring.",
+          "A removed card shrinks away while its neighbours glide in, and an Undo toast counts down five seconds before it's gone.",
+          "Making the backup card the default swaps the two cards' roles, and only the words on their pills roll.",
+          "With reduced motion nothing slides, scales or blurs: panels and cards only fade, heights change at once, and amounts appear without rolling."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -3240,6 +3598,11 @@
           "path": "registry/blocks/billing-settings/surface.ts",
           "type": "registry:lib",
           "target": "components/blocks/billing-settings/surface.ts"
+        },
+        {
+          "path": "registry/blocks/billing-settings/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/billing-settings/DESIGN.md"
         }
       ]
     },
@@ -3304,7 +3667,14 @@
           "gaps": [
             "Service lines are told apart by colour on the chart itself; the table and the readout name each one, but the lines have no pattern or direct label. (WCAG 1.4.1 Use of Color)"
           ]
-        }
+        },
+        "motion": [
+          "The first time the card scrolls into view, the chart's lines draw from left to right, then the forecasts fade in and the budget-crossing dot appears.",
+          "The headline figures and costs roll up from zero digit by digit; after that, only the digits that change roll.",
+          "Switching months morphs every line to its new place, and only the words in the labels that change roll over.",
+          "Hovering a service in the table brings its line forward and dims the others; pinning a service slides the highlight to its row.",
+          "With reduced motion nothing draws, rolls or slides: the chart fades in once and every change after that happens at once."
+        ]
       },
       "dependencies": [
         "@hugeicons/core-free-icons",
@@ -3357,6 +3727,11 @@
           "path": "registry/blocks/usage-dashboard/surface.ts",
           "type": "registry:lib",
           "target": "components/blocks/usage-dashboard/surface.ts"
+        },
+        {
+          "path": "registry/blocks/usage-dashboard/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/usage-dashboard/DESIGN.md"
         }
       ]
     },
@@ -3410,7 +3785,14 @@
           "gaps": [
             "The orb keeps moving at rest (a slow spin and twinkle) with no control to pause it other than the system reduced-motion setting. (WCAG 2.2.2 Pause, Stop, Hide)"
           ]
-        }
+        },
+        "motion": [
+          "The ball of points turns slowly and twinkles even at rest, and every change of state eases over about 0.7 seconds, so nothing cuts.",
+          "While listening or speaking it swells, brightens and ripples with the voice, rising fast on each syllable and settling more slowly between phrases.",
+          "Thinking dims the ball, turns it faster and makes it breathe; music makes it wobble with a slowly turning pastel rim.",
+          "The status word morphs letter by letter and the \"Now playing\" line rises in softly.",
+          "With reduced motion the orb holds still, ignores the voice and changes look at once; the bars rest and the \"Now playing\" line only fades."
+        ]
       },
       "dependencies": [
         "motion",
@@ -3429,6 +3811,11 @@
           "path": "registry/blocks/voice-orb/voice-orb-gl.ts",
           "type": "registry:lib",
           "target": "components/blocks/voice-orb/voice-orb-gl.ts"
+        },
+        {
+          "path": "registry/blocks/voice-orb/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/voice-orb/DESIGN.md"
         }
       ]
     },
@@ -3479,7 +3866,14 @@
           "gaps": [
             "The ball turns slowly even at idle (about one turn every 40 s) and moves continuously in the active states, with no pause in the block; only the reduced-motion setting stills it (WCAG 2.2.2 Pause, Stop, Hide)."
           ]
-        }
+        },
+        "motion": [
+          "The skin of points sits on springs and jiggles like water, while the ball turns once every 40 seconds even at rest.",
+          "Each syllable sends a ripple across the side facing you; louder syllables make bigger ripples, which fade within about three seconds.",
+          "Thinking rolls an even ring down from the top every 1.3 seconds while the ball breathes, and music sets up standing waves that grow with the beat.",
+          "Its soap-film colours shift as the surface moves, and each change of state eases over about 0.7 seconds.",
+          "With reduced motion the surface is held flat, the ball stops turning and states switch at once; the \"Now playing\" line only fades."
+        ]
       },
       "dependencies": [
         "motion",
@@ -3498,6 +3892,11 @@
           "path": "registry/blocks/voice-membrane/voice-membrane-gl.ts",
           "type": "registry:lib",
           "target": "components/blocks/voice-membrane/voice-membrane-gl.ts"
+        },
+        {
+          "path": "registry/blocks/voice-membrane/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/voice-membrane/DESIGN.md"
         }
       ]
     },
@@ -3531,7 +3930,7 @@
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves to “Previous testimonials” and “Next testimonials”; both stay focusable at the ends of the row."
+              "action": "Moves to “Previous testimonials” and “Next testimonials”; both stay focusable at the ends of the row, and are hidden when every card already fits."
             },
             {
               "keys": "Enter / Space",
@@ -3545,7 +3944,13 @@
             "Every card stays in the page, so screen readers reach all testimonials whatever the scroll position."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "When the row scrolls into view, the cards fade in and slide from the left one after another, once.",
+          "The arrows glide the row by exactly one card, and a pressed arrow's icon stretches toward where it points.",
+          "Each greyscale portrait turns to colour while the pointer is on its card.",
+          "With reduced motion the cards only fade and the row jumps instead of gliding."
+        ]
       },
       "dependencies": [
         "lucide-react",
@@ -3553,9 +3958,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/testimonials-section-02.tsx",
+          "path": "registry/sections/testimonials-section-02/testimonials-section-02.tsx",
           "type": "registry:block",
-          "target": "components/blocks/testimonials-section-02.tsx"
+          "target": "components/sections/testimonials-section-02/testimonials-section-02.tsx"
+        },
+        {
+          "path": "registry/sections/testimonials-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/testimonials-section-02/DESIGN.md"
         }
       ]
     },
@@ -3563,7 +3973,7 @@
       "name": "testimonials-section-03",
       "type": "registry:block",
       "title": "Editorial testimonial section",
-      "description": "A split-pane testimonial section with customer portrait, vertical divider, editorial quote typography, and circular previous/next navigation.",
+      "description": "An editorial testimonial section with a black-and-white customer portrait, large quote typography that arrives line by line, and circular previous/next navigation.",
       "categories": [
         "marketing"
       ],
@@ -3585,15 +3995,15 @@
           "Founders and product leadership case studies"
         ],
         "a11y": {
-          "reducedMotion": "Each change is a plain fade: the quote lines and author details fade in line by line without sliding or blurring, the portrait cross-fades, and the arrow buttons don't shrink when pressed.",
+          "reducedMotion": "Each change is a plain fade: old quote lines and author details fade out together, new ones fade in line by line, with no slide or blur. Autoplay doesn't advance, the portrait cross-fades, and buttons don't shrink when pressed.",
           "keyboard": [
             {
               "keys": "Tab",
-              "action": "Moves to “Previous testimonial”, then “Next testimonial”"
+              "action": "Moves to “Previous testimonial”, then “Next testimonial”; with autoplay on, “Pause testimonials” comes first. While focus is inside the section, autoplay holds."
             },
             {
               "keys": "Enter / Space",
-              "action": "Shows the previous or next testimonial"
+              "action": "Shows the previous or next testimonial and announces it; on the pause button, stops or restarts autoplay, and its name changes to what the next press will do."
             },
             {
               "keys": "← / →",
@@ -3604,12 +4014,17 @@
             "A visually hidden h2 names the section, “Customer Testimonials” by default (set with title).",
             "The quote is a blockquote split into one span per displayed line; the hidden copy used to measure lines is aria-hidden.",
             "The portrait’s alt text is the customer’s name, like “Sam Davies”, and the arrow buttons are named “Previous testimonial” and “Next testimonial”.",
-            "A polite `role=\"status\"` region reads each change you make, like “Testimonial 2 of 5. Elena Rostova, Head of Infrastructure, Stratum Dynamics:” and the quote; autoplay changes stay silent."
+            "A polite `role=\"status\"` region reads each change you make, like “Testimonial 2 of 5. Elena Rostova, Head of Infrastructure, Stratum Dynamics:” and the quote; autoplay changes stay silent.",
+            "With autoPlayInterval set, the timer holds while the pointer is over the section or keyboard focus is inside it, never runs under reduced motion, and a “Pause testimonials” / “Play testimonials” button stops it (WCAG 2.2.2)."
           ],
-          "gaps": [
-            "With autoPlayInterval set, it advances on a timer with no pause control (WCAG 2.2.2 Pause, Stop, Hide); autoplay is off by default."
-          ]
-        }
+          "gaps": []
+        },
+        "motion": [
+          "On each change the old quote slides out and blurs away, then the new one arrives line by line from the other side.",
+          "Next moves the text one way and Previous the other, and the name, role and company follow the same way while the portrait cross-fades.",
+          "With autoplay on, the timer holds on hover or focus and a small pause button stops it.",
+          "With reduced motion everything only fades and autoplay never advances."
+        ]
       },
       "dependencies": [
         "lucide-react",
@@ -3617,9 +4032,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/testimonials-section-03.tsx",
+          "path": "registry/sections/testimonials-section-03/testimonials-section-03.tsx",
           "type": "registry:block",
-          "target": "components/blocks/testimonials-section-03.tsx"
+          "target": "components/sections/testimonials-section-03/testimonials-section-03.tsx"
+        },
+        {
+          "path": "registry/sections/testimonials-section-03/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/testimonials-section-03/DESIGN.md"
         }
       ]
     },
@@ -3679,7 +4099,13 @@
           "gaps": [
             "With normal motion the dock drifts sideways without end and stops only while hovered, focused or open; there is no visible pause control, though `speed={0}` holds it still (WCAG 2.2.2 Pause, Stop, Hide)."
           ]
-        }
+        },
+        "motion": [
+          "The dock of app logos drifts slowly sideways and eases to a stop when you point at it.",
+          "The icon under the pointer swells like the macOS dock, its neighbours swelling less on a smooth curve.",
+          "Clicking an icon opens it into a card on one spring with no bounce, and opening another hands the motion straight across.",
+          "With reduced motion the dock stops drifting and every open, close and swell jumps straight to its end."
+        ]
       },
       "files": [
         {
@@ -3766,7 +4192,13 @@
             "Dates are time elements and the article type (“Review”, “Interview”) is read beside the date (after the publication on phones); the “Read more” cue and the arrow icons are hidden from screen readers."
           ],
           "gaps": []
-        }
+        },
+        "motion": [
+          "The section pins and the press cards slide sideways with the scroll, each stopping a slice past the one before so they pile up like cuttings.",
+          "A clicked card grows out of the stack to the middle of the screen on one spring, while the cards lying on it slide aside and a veil dims the rest.",
+          "More of the article fades up a moment later, and closing sends the same card back into its place.",
+          "With reduced motion the cards drop into the stack one step at a time and an opened card appears in place at once."
+        ]
       },
       "dependencies": [
         "motion"
@@ -3777,9 +4209,14 @@
       ],
       "files": [
         {
-          "path": "registry/sections/editorial-section.tsx",
+          "path": "registry/sections/editorial-section/editorial-section.tsx",
           "type": "registry:block",
-          "target": "components/blocks/editorial-section.tsx"
+          "target": "components/sections/editorial-section/editorial-section.tsx"
+        },
+        {
+          "path": "registry/sections/editorial-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/editorial-section/DESIGN.md"
         }
       ]
     },
