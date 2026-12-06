@@ -226,37 +226,13 @@
       "name": "motion-tokens",
       "type": "registry:lib",
       "title": "Motion tokens",
-      "description": "The feels' springs as numbers, for motion timed in JavaScript, and MotionSpeed, which plays those springs slower or faster.",
+      "description": "The feels' springs as numbers, for motion timed in JavaScript, such as a drawer's.",
       "dependencies": [],
       "files": [
         {
           "path": "registry/lib/motion-tokens.ts",
           "type": "registry:lib",
           "target": "@lib/motion-tokens.ts"
-        },
-        {
-          "path": "registry/lib/motion-speed.tsx",
-          "type": "registry:lib",
-          "target": "@lib/motion-speed.tsx"
-        }
-      ]
-    },
-    {
-      "name": "motion",
-      "type": "registry:lib",
-      "title": "Motion",
-      "description": "The feels as springs for motion elements of your own, with useMotionTransition, so what you animate keeps the same timing as the components.",
-      "dependencies": [
-        "motion"
-      ],
-      "registryDependencies": [
-        "https://kinoui.com/r/motion-tokens.json"
-      ],
-      "files": [
-        {
-          "path": "registry/lib/motion.tsx",
-          "type": "registry:lib",
-          "target": "@lib/motion.tsx"
         }
       ]
     },
@@ -434,6 +410,19 @@
       ]
     },
     {
+      "name": "focus-step",
+      "type": "registry:lib",
+      "title": "Focus step",
+      "description": "Moves focus into a step once it arrives, such as the next screen of a sign-in or a wizard: to its first field, else its heading, else the step, passing over what is still leaving. Never on load, where focus belongs to the page.",
+      "files": [
+        {
+          "path": "registry/lib/focus-step.ts",
+          "type": "registry:lib",
+          "target": "@lib/focus-step.ts"
+        }
+      ]
+    },
+    {
       "name": "neighbour",
       "type": "registry:lib",
       "title": "Neighbour",
@@ -507,6 +496,56 @@
           "path": "registry/lib/table-data.tsx",
           "type": "registry:lib",
           "target": "@lib/table-data.tsx"
+        }
+      ]
+    },
+    {
+      "name": "applied-filters",
+      "type": "registry:lib",
+      "title": "Applied filters",
+      "description": "The filters applied to a list, such as a table’s rows or a shop’s products: each a chip that takes itself off, arriving and leaving in place, with Clear all once there are two. The Table toolbar, the Product grid and Reviews share it.",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/chip.json",
+        "https://kinoui.com/r/flow.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/applied-filters.tsx",
+          "type": "registry:lib",
+          "target": "@lib/applied-filters.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-toolbar",
+      "type": "registry:lib",
+      "title": "Table toolbar",
+      "description": "The row of controls above a Table on the table data: a search that counts what it finds, a filter menu for picked values or for ranges, a menu that shows and hides columns, and the filters applied as chips that remove them, with Clear all.",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/applied-filters.json",
+        "https://kinoui.com/r/badge.json",
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/flow.json",
+        "https://kinoui.com/r/menu.json",
+        "https://kinoui.com/r/number-format.json",
+        "https://kinoui.com/r/resize.json",
+        "https://kinoui.com/r/search-field.json",
+        "https://kinoui.com/r/table-data.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/table-toolbar.tsx",
+          "type": "registry:lib",
+          "target": "@lib/table-toolbar.tsx"
         }
       ]
     },
@@ -640,20 +679,41 @@
       ]
     },
     {
+      "name": "action-bar",
+      "type": "registry:lib",
+      "title": "Action bar",
+      "description": "A bar that floats up from the bottom of the screen across what it belongs to, such as a form or a list, while there is something to act on: where it renders, how bars open at once stack, how Tab and a screen reader reach it in its owner's place, and its surface and motion. The Save bar's and the Selection bar's.",
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/scroll.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/action-bar.tsx",
+          "type": "registry:lib",
+          "target": "@lib/action-bar.tsx"
+        }
+      ]
+    },
+    {
       "name": "form-changes",
       "type": "registry:lib",
       "title": "Form changes",
-      "description": "What a Kino Form has changed since it was last saved, read from the form's own values, and everything a save bar does besides how it looks: Discard and Save, the shortcut, the guard on leaving, the announcements and where focus goes. The Save bar's.",
+      "description": "What a Kino Form has changed since it was last saved, read from the form's own values, and everything a save bar does besides how it looks and where it renders: Discard and Save, the shortcut, the guard on leaving and the announcements. The Save bar's.",
       "dependencies": [
         "@ui-sdk/core"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/field.json",
+        "https://kinoui.com/r/action-bar.json",
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/refuse.json",
         "https://kinoui.com/r/resize.json",
-        "https://kinoui.com/r/same-value.json",
-        "https://kinoui.com/r/scroll.json"
+        "https://kinoui.com/r/same-value.json"
       ],
       "files": [
         {
@@ -801,8 +861,7 @@
       "registryDependencies": [
         "https://kinoui.com/r/combobox.json",
         "https://kinoui.com/r/input-group.json",
-        "https://kinoui.com/r/filter-list.json",
-        "https://kinoui.com/r/list-rows.json"
+        "https://kinoui.com/r/filter-list.json"
       ],
       "files": [
         {
@@ -1344,7 +1403,6 @@
       "description": "What shows that something is live, and the time it keeps: a pulse whose ring breathes while a value is live and fades once it stops, and `liveNow()`, the time now on the page’s clock, slowed where the page is slowed.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -1549,6 +1607,21 @@
           "path": "registry/lib/scroll.ts",
           "type": "registry:lib",
           "target": "@lib/scroll.ts"
+        }
+      ]
+    },
+    {
+      "name": "object-url",
+      "type": "registry:lib",
+      "title": "Object URL",
+      "description": "A picture held in memory, such as a picked file, shown through one object URL that every part showing it shares, and released once none holds it and no image still shows it. File input, the Settings page and the Profile share it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/object-url.ts",
+          "type": "registry:lib",
+          "target": "@lib/object-url.ts"
         }
       ]
     },
@@ -2364,11 +2437,10 @@
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/spinner.json",
+        "https://kinoui.com/r/action-bar.json",
         "https://kinoui.com/r/form-changes.json",
         "https://kinoui.com/r/keys.json",
-        "https://kinoui.com/r/refs.json",
-        "https://kinoui.com/r/swap.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/swap.json"
       ],
       "files": [
         {
@@ -2450,6 +2522,7 @@
         "https://kinoui.com/r/separator.json",
         "https://kinoui.com/r/social-sign-in.json",
         "https://kinoui.com/r/announce.json",
+        "https://kinoui.com/r/focus-step.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
@@ -2873,6 +2946,7 @@
         "https://kinoui.com/r/auth-screen.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/field.json",
+        "https://kinoui.com/r/focus-step.json",
         "https://kinoui.com/r/notice.json",
         "https://kinoui.com/r/swap.json"
       ],
@@ -4295,10 +4369,12 @@
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/progress.json",
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/field-control.json",
         "https://kinoui.com/r/flow.json",
         "https://kinoui.com/r/number-format.json",
+        "https://kinoui.com/r/object-url.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/swap.json",
@@ -5488,6 +5564,7 @@
         "https://kinoui.com/r/social-sign-in.json",
         "https://kinoui.com/r/spinner.json",
         "https://kinoui.com/r/auth-screen.json",
+        "https://kinoui.com/r/focus-step.json",
         "https://kinoui.com/r/settle.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
@@ -5713,6 +5790,7 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/gutter.json",
+        "https://kinoui.com/r/object-url.json",
         "https://kinoui.com/r/avatar.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
@@ -8949,6 +9027,23 @@
       ]
     },
     {
+      "name": "combobox-7",
+      "type": "registry:example",
+      "title": "Combobox: With details",
+      "description": "Give ComboboxItemText an aside for muted words after the text, and put an offset, a code or a count in ComboboxItemEnd, with ComboboxItemEndValue for the part that reads first; put the aside in keywords to find a row by it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/combobox.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/combobox-7.tsx",
+          "type": "registry:component",
+          "target": "@components/combobox-7.tsx"
+        }
+      ]
+    },
+    {
       "name": "combobox-4",
       "type": "registry:example",
       "title": "Combobox: Search in the list",
@@ -10894,6 +10989,26 @@
           "path": ".registry-examples/file-input-7.tsx",
           "type": "registry:component",
           "target": "@components/file-input-7.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-input-8",
+      "type": "registry:example",
+      "title": "File input: Compact rows",
+      "description": "Rows at size='sm' fit a tray or a side panel: one file goes up at a time with concurrency, the rest wait their turn, and the batch buttons and useFileInputBatch sit wherever the layout wants them. The overlay dropzone covers the card while a file is dragged over the page.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/field.json",
+        "https://kinoui.com/r/file-input.json",
+        "https://kinoui.com/r/swap.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/file-input-8.tsx",
+          "type": "registry:component",
+          "target": "@components/file-input-8.tsx"
         }
       ]
     },
@@ -15484,16 +15599,12 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/checkbox.json",
-        "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/empty.json",
         "https://kinoui.com/r/pagination.json",
-        "https://kinoui.com/r/search-field.json",
         "https://kinoui.com/r/table.json",
-        "https://kinoui.com/r/chip.json",
         "https://kinoui.com/r/dates.json",
-        "https://kinoui.com/r/flow.json",
-        "https://kinoui.com/r/refs.json",
-        "https://kinoui.com/r/table-data.json"
+        "https://kinoui.com/r/table-data.json",
+        "https://kinoui.com/r/table-toolbar.json"
       ],
       "files": [
         {
@@ -15517,16 +15628,12 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/checkbox.json",
-        "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/empty.json",
         "https://kinoui.com/r/pagination.json",
-        "https://kinoui.com/r/search-field.json",
         "https://kinoui.com/r/table.json",
-        "https://kinoui.com/r/chip.json",
         "https://kinoui.com/r/dates.json",
-        "https://kinoui.com/r/flow.json",
-        "https://kinoui.com/r/refs.json",
-        "https://kinoui.com/r/table-data.json"
+        "https://kinoui.com/r/table-data.json",
+        "https://kinoui.com/r/table-toolbar.json"
       ],
       "files": [
         {
