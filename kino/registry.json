@@ -1579,10 +1579,11 @@
       "name": "pill",
       "type": "registry:lib",
       "title": "Pill",
-      "description": "The look a row of choices shares: a muted track, labels that darken on hover, a backdrop under the pointer and a pill in the primary colour. Tabs and Segmented control share it.",
+      "description": "The look a row of choices shares: a muted track, labels that darken on hover, a backdrop under the pointer and a raised key on the pick, with its edge. A value, such as a Calendar’s day, is a filled pill. Tabs, Segmented control, Toggle group and Pagination share it.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/theme.json",
+        "https://kinoui.com/r/highlight.json"
       ],
       "files": [
         {
@@ -2514,6 +2515,7 @@
       "description": "What the Sign in and Sign up blocks share, so the two screens look, move and read as one: the screen with your logo and the card, the email box, the \"or\" line, the Google, GitHub and Apple buttons, the screen that ends the card, and a resend that counts down.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/icon-tile.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
@@ -2744,6 +2746,7 @@
       "description": "What the Logo cloud blocks share: a customer’s logo drawn in the text colour at a size that gives every logo the same area, a link to the customer’s story, the line over the logos and the section they stand in.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/hero-parts.json",
         "https://kinoui.com/r/masked-mark.json",
         "https://kinoui.com/r/section-heading.json",
@@ -3026,7 +3029,7 @@
       "name": "toggle",
       "type": "registry:component",
       "title": "Toggle",
-      "description": "A button that stays pressed until it is pressed again, such as a star or a bold button, alone or joined in a Toggle group. Pressed, it fills and its icon can roll to another; it never changes size.",
+      "description": "A button that stays pressed until it is pressed again, such as a star or a bold button, alone or in a Toggle group. Pressed, it sinks into a deeper grey with a medium label, and its icon can roll to another; in a group, each pressed one is a raised key in a track. It never changes size.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -3034,7 +3037,10 @@
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/swap.json",
-        "https://kinoui.com/r/button-group.json",
+        "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/pill.json",
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -5841,6 +5847,7 @@
       "description": "The top of a landing page, centred: an announcement, the title, a line on what the product does, your actions, and the product below. Each part arrives once, in order; the shot leans back and settles flat as the page scrolls to it.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/avatar.json",
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/button.json",
@@ -5864,6 +5871,7 @@
       "description": "The top of a landing page, split: the words on the start side and the product beside them, running off the page’s edge. Each part arrives once, in order; the shot drifts up a little slower than the page as it scrolls past.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/avatar.json",
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/button.json",
@@ -6086,6 +6094,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/gutter.json",
+        "https://kinoui.com/r/hero-parts.json",
         "https://kinoui.com/r/hold.json",
         "https://kinoui.com/r/marquee.json",
         "https://kinoui.com/r/section-heading.json",
@@ -6242,6 +6251,7 @@
       "description": "The tools your product works with around its mark, each joined to it by a beam that draws in the first time it is seen; a tool that is hovered or focused sends a pulse along its beam, or, live, the pulses keep coming one tool at a time.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/beams.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/hero-parts.json",
@@ -6268,6 +6278,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/gutter.json",
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/button.json",
@@ -11199,6 +11210,24 @@
       ]
     },
     {
+      "name": "input-4",
+      "type": "registry:example",
+      "title": "Input: Mono",
+      "description": "An API key, read only, in the mono face.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/field.json",
+        "https://kinoui.com/r/input.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/input-4.tsx",
+          "type": "registry:component",
+          "target": "@components/input-4.tsx"
+        }
+      ]
+    },
+    {
       "name": "input-group-1",
       "type": "registry:example",
       "title": "Input group: Icon",
@@ -15733,7 +15762,7 @@
       "name": "table-8",
       "type": "registry:example",
       "title": "Table: Sticky header",
-      "description": "A max-h- on containerClassName makes a tall table scroll in its box under a header that stays.",
+      "description": "visibleRows, or a max-h- on containerClassName, makes a tall table scroll in its box under a header that stays.",
       "dependencies": [
         "lucide-react"
       ],
@@ -16853,7 +16882,7 @@
       "name": "toggle-1",
       "type": "registry:example",
       "title": "Toggle: Default",
-      "description": "A button that stays pressed until it is pressed again. Off it is quiet; pressed it fills, at the same size, and a ToggleIcon rolls to its pressed icon. An icon-only toggle needs an aria-label that names what it does, which stays the same pressed or not.",
+      "description": "A button that stays pressed until it is pressed again. Off its ink is muted; pressed it sinks into a deeper grey, its ink goes full and its label medium, at the same size, and a ToggleIcon rolls to its pressed icon. An icon-only toggle needs an aria-label that names what it does, which stays the same pressed or not.",
       "dependencies": [
         "lucide-react"
       ],
