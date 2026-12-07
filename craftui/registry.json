@@ -300,6 +300,223 @@
       }
     },
     {
+      "name": "rule-sentence",
+      "type": "registry:component",
+      "title": "Rule sentence",
+      "description": "A rule you edit as a sentence: pick a coloured word from its menu, add or remove a condition, and every word after the change slides into its new place.",
+      "categories": [
+        "press",
+        "state-change"
+      ],
+      "dependencies": [
+        "motion",
+        "@base-ui/react",
+        "react-use-measure"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/rule-sentence/rule-sentence.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/rule-sentence/rule-sentence.tsx"
+        },
+        {
+          "path": "registry/interactions/rule-sentence/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/rule-sentence/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-KNBPQP",
+        "library": "interactions",
+        "types": [
+          "menus"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-04",
+        "useCases": [
+          "Notification and alert rules",
+          "Automation and workflow triggers",
+          "Saved filters and search conditions",
+          "Sharing and permission settings"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing slides, grows or fades between places: words, chips and the card take their new size and position at once. The menus still open and close.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the coloured values, each condition's × and \"+ Add condition\"."
+            },
+            {
+              "keys": "Enter / Space / ↓",
+              "action": "On a value or \"+ Add condition\", opens its menu. Arrow keys move, typing a letter jumps, Enter picks, Esc closes and returns focus."
+            },
+            {
+              "keys": "Backspace / Delete",
+              "action": "On a condition's value, removes the condition and moves focus to the next ×, or to \"+ Add condition\"."
+            }
+          ],
+          "notes": [
+            "Each value is a menu button named by its part and choice (\"Who: anyone\"); its menu is a radio group with the current choice checked.",
+            "After every change, a status region reads the whole rule as one sentence.",
+            "Each × is named \"Remove “via Slack”\" and has a 44px-tall hit area.",
+            "Colour marks the type of each value but is never the only cue: every value also has its text and its accessible name."
+          ],
+          "gaps": []
+        }
+      }
+    },
+    {
+      "name": "hold-to-confirm",
+      "type": "registry:component",
+      "title": "Hold to confirm",
+      "description": "A destructive button you press and hold: it fills while held, drains back if you let go early, and confirms once it is full.",
+      "categories": [
+        "press",
+        "state-change"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/hold-to-confirm/hold-to-confirm.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/hold-to-confirm/hold-to-confirm.tsx"
+        },
+        {
+          "path": "registry/interactions/hold-to-confirm/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/hold-to-confirm/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-KH5WHB",
+        "free": true,
+        "library": "interactions",
+        "types": [
+          "buttons"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-04",
+        "useCases": [
+          "Deleting a project or workspace",
+          "Revoking API keys and sessions",
+          "Cancelling a subscription",
+          "Discarding unsaved work"
+        ],
+        "a11y": {
+          "reducedMotion": "The fill still runs while you hold, because it shows how much of the hold is left. The press sink and the tap blip don't happen, the fill empties at once when you let go, and labels change without moving.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the button."
+            },
+            {
+              "keys": "Space / Enter (held)",
+              "action": "Holds exactly as a pointer does; letting go early drains the fill. Key repeat is ignored."
+            },
+            {
+              "keys": "Space / Enter (tapped)",
+              "action": "Blips the fill and reads \"Press and hold to delete\"; nothing is deleted."
+            }
+          ],
+          "notes": [
+            "A real `<button>` named by its current label (\"Hold to delete\", \"Deleting…\", \"Deleted\"); it is `aria-disabled` while the request runs and after \"Deleted\".",
+            "A status region beside the button reads \"Deleting…\", \"Deleted\", the error message or the hint.",
+            "Moving focus away, the pointer leaving or a cancelled touch all count as letting go.",
+            "The white copy of the label over the fill and the invisible width sizer are aria-hidden."
+          ],
+          "gaps": [
+            "A screen reader's virtual-cursor click can't hold, so it only reads the hint; screen reader users hold Space in focus mode."
+          ]
+        }
+      }
+    },
+    {
+      "name": "bulk-action-bar",
+      "type": "registry:component",
+      "title": "Bulk action bar",
+      "description": "Check a row and a bar rises from the bottom with the selected count rolling and its actions fading in; Esc clears the selection.",
+      "categories": [
+        "press",
+        "state-change"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/bulk-action-bar/bulk-action-bar.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/bulk-action-bar/bulk-action-bar.tsx"
+        },
+        {
+          "path": "registry/interactions/bulk-action-bar/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/bulk-action-bar/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-9M4PFH",
+        "library": "interactions",
+        "types": [
+          "lists"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-04",
+        "useCases": [
+          "Bulk actions in data tables",
+          "Inbox and message triage",
+          "File and media managers",
+          "Task and issue lists"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing rises, rolls or collapses: the bar, the count and removed rows appear or go at once. The demo holds one still frame with three rows picked and the bar up.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the Select all box, each row's checkbox, then the bar, which is one stop."
+            },
+            {
+              "keys": "Space",
+              "action": "On a checkbox, toggles it. With Shift held, toggles every row from the last one you toggled."
+            },
+            {
+              "keys": "← / → / Home / End",
+              "action": "In the bar, moves between Clear selection and the actions."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a bar button, runs it. If its rows are removed, focus returns to the list."
+            },
+            {
+              "keys": "Esc",
+              "action": "Anywhere inside, clears the selection and the bar leaves."
+            }
+          ],
+          "notes": [
+            "Every row is a real checkbox named by its title. The header box is \"Select all\" and shows the mixed state when only some rows are picked.",
+            "The bar is a `role=\"toolbar\"` named \"Bulk actions\" with one Tab stop. Below sm the actions show only icons, and their labels stay as screen-reader text.",
+            "A status region reads \"3 selected\" as the count changes, then \"Selection cleared\" or the action's name and count.",
+            "When the bar closes while it has focus, focus returns to the last row checkbox you used, or to Select all if that row was removed."
+          ],
+          "gaps": []
+        }
+      }
+    },
+    {
       "name": "your-component",
       "type": "registry:ui",
       "title": "Your Component",
@@ -2604,7 +2821,7 @@
       "name": "agent-run",
       "type": "registry:block",
       "title": "Agent run",
-      "description": "An AI agent's run in one line: a dot-matrix orb, a verb that rolls to each tool it calls, the live call streaming underneath, then a summary that opens to every step.",
+      "description": "An AI agent's run in an AI chat thread: a dot-matrix orb, a verb that rolls to each tool it calls, the live call streaming underneath, then a summary that opens to every step, and the answer it found.",
       "categories": [
         "ai"
       ],
@@ -2612,7 +2829,7 @@
         "id": "BLK-M6V1KF",
         "library": "blocks",
         "types": [
-          "cards"
+          "ai-chat"
         ],
         "styles": [
           "motion",
@@ -2621,6 +2838,7 @@
         ],
         "publishedAt": "2026-11-10",
         "useCases": [
+          "Sales and research assistants before a call",
           "AI chat apps showing an agent's work inline",
           "Research, sales and support agents running tools",
           "Copilots built on function calling or MCP",
@@ -2718,8 +2936,8 @@
         "id": "BLK-ANPQN7",
         "library": "blocks",
         "types": [
-          "charts",
-          "cards"
+          "ai-chat",
+          "charts"
         ],
         "styles": [
           "motion",
@@ -2745,6 +2963,271 @@
             "With loop on (the default), the window plays for as long as it is on screen, with no pause button; only reduced motion stops it. Pass loop={false} to play it once. (WCAG 2.2.2 Pause, Stop, Hide)"
           ]
         }
+      }
+    },
+    {
+      "name": "suggested-edits",
+      "type": "registry:block",
+      "title": "Suggested edits",
+      "description": "An AI's edits to a draft, reviewed in an AI chat thread: each change shows in the text as old words struck in red and new words in green, and a dock under the draft holds one change at a time to keep or skip while the sentence closes up around it.",
+      "categories": [
+        "ai"
+      ],
+      "meta": {
+        "id": "BLK-YVM0PQ",
+        "library": "blocks",
+        "types": [
+          "ai-chat"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-05",
+        "useCases": [
+          "AI chat assistants that draft and polish replies",
+          "Helpdesk replies drafted or polished by AI",
+          "Sales and CRM emails before they go out",
+          "Marketplace listings and product descriptions",
+          "Job posts and other writing reviewed by a team"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing slides, rises or blurs: words take their new places at once, colours change at once, and the working orb holds still.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Reaches “Suggest edits”, then Undo and Accept all in the header, the dock’s arrows, Skip and Keep, and Undo and Use reply when every change is decided"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Runs the button; after Keep or Skip, focus stays on Keep with the next change in hand, then moves to Use reply"
+            }
+          ],
+          "notes": [
+            "Keep and Skip are named with their change, like “Keep: reaching out → your patience”.",
+            "In the text a waiting change reads “removed: … added: …”; words that have closed are hidden from screen readers.",
+            "A polite status region reads the review: “Reviewing your draft…”, each decision with how many are left, and “3 of 4 kept.” at the end.",
+            "Colour is never the only cue: the strike, the dock’s words and the buttons’ names carry every change too."
+          ],
+          "gaps": [
+            "The marks in the text are pointer shortcuts, not Tab stops; keyboard users move through changes with the dock’s arrows."
+          ]
+        },
+        "motion": [
+          "Every word is its own item: after each change the words slide to their new places on one curve, and a word that lands on another line fades in there from the side it wrapped from.",
+          "Suggestions arrive one by one in reading order: the old words turn red and struck, and the new words rise in beside them out of a soft blur, in green.",
+          "Keeping a change blurs the old words out where they stood while the new words slide into the gap; skipping does the same to the new words and fades the strike off.",
+          "The draft and the dock keep a fixed size, so the buttons never move; the dock swaps its kind and reason with a small rise.",
+          "With reduced motion nothing slides, rises or blurs: words take their new places at once."
+        ]
+      },
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "card"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/suggested-edits/suggested-edits.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/suggested-edits/suggested-edits.tsx"
+        },
+        {
+          "path": "registry/blocks/suggested-edits/generative-ui.tsx",
+          "type": "registry:lib",
+          "target": "components/blocks/suggested-edits/generative-ui.tsx"
+        },
+        {
+          "path": "registry/blocks/suggested-edits/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/suggested-edits/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "agent-approval",
+      "type": "registry:block",
+      "title": "Agent approval",
+      "description": "A multi-agent turn in an AI chat thread: after you send, three subagents read the policy, the database and the ticket side by side, the assistant sums up, and the Refund agent asks for approval with a colour-coded status; once decided, the card stays as a receipt.",
+      "categories": [
+        "ai"
+      ],
+      "dependencies": [
+        "motion",
+        "torph"
+      ],
+      "registryDependencies": [
+        "button",
+        "card",
+        "switch"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/agent-approval/agent-approval.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/agent-approval/agent-approval.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-approval/generative-ui.tsx",
+          "type": "registry:lib",
+          "target": "components/blocks/agent-approval/generative-ui.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-approval/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/agent-approval/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BLK-CS09B3",
+        "library": "blocks",
+        "types": [
+          "ai-chat"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-06",
+        "useCases": [
+          "Support agents issuing refunds and credits",
+          "Multi-agent copilots that check sources first",
+          "Finance copilots sending payouts",
+          "Devtools agents deploying or deleting",
+          "Any agent action that needs a human OK"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing rises, blurs, staggers or pulses: each beat's content simply appears, colours change at once, the marks are already drawn, the scans and the arc hold still, and the thread jumps to the newest content.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Idle: the message, then Send. In the approval card: the switch, Deny, Edit (or Cancel), Approve. Once decided, nothing in the card is a Tab stop."
+            },
+            {
+              "keys": "Enter",
+              "action": "In the message or on Send, sends it and the story starts."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a card button, runs it; once decided, focus moves to the outcome line."
+            },
+            {
+              "keys": "Enter / Esc",
+              "action": "In the amount, keeps the new value and moves to Approve, or puts the old value back and returns to Edit."
+            }
+          ],
+          "notes": [
+            "A polite status region reads coarse steps only: subagents deployed, each agent done with its finding, all done, the summary, and that the Refund agent needs your approval.",
+            "The approval card's status pill is real text (Needs approval, Editing, Refunding…, Refunded, Denied), never colour alone.",
+            "Approve and Deny are named with the action, like “Approve: refund $240.00 to Maya Reyes”; the switch is named by its text.",
+            "The duplicate charge also reads “(duplicate)”."
+          ],
+          "gaps": [
+            "Only the rows marked editable can change, and they share one edit mode."
+          ]
+        },
+        "motion": [
+          "Send plays the story: the bubble rises, then three subagent cards rise in side by side and work in parallel, each live line morphing per step while a quiet status bar fills each agent's meter.",
+          "Each card settles to a check, its finding and its evidence, at the height it started with; the cards stay.",
+          "“What I found” rises in as a box and its note streams in word by word, then the Refund agent's card rises in with an amber “Needs approval” status.",
+          "The status follows the person in colour, easing out in 250ms: Editing, Refunding…, Refunded or Denied; Approve never moves.",
+          "Decided, the card becomes a receipt without changing height: in their reserved slots the Refund row fades in and the dock cross-fades into the outcome, opacity only.",
+          "With reduced motion each beat simply appears."
+        ]
+      }
+    },
+    {
+      "name": "cited-answer",
+      "type": "registry:block",
+      "title": "Cited answer",
+      "description": "An AI chat answer you can check, laid out like an AI search page: after you send, the assistant searches your handbook, contracts and policies while a sources card fills beside the answer, then answers in words and a short table with amber numbered citations that open the exact passage.",
+      "categories": [
+        "ai"
+      ],
+      "dependencies": [
+        "motion",
+        "torph",
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "button"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/cited-answer/cited-answer.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/cited-answer/cited-answer.tsx"
+        },
+        {
+          "path": "registry/blocks/cited-answer/generative-ui.tsx",
+          "type": "registry:lib",
+          "target": "components/blocks/cited-answer/generative-ui.tsx"
+        },
+        {
+          "path": "registry/blocks/cited-answer/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/cited-answer/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BLK-TCN4QD",
+        "library": "blocks",
+        "types": [
+          "ai-chat"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-06",
+        "useCases": [
+          "HR and policy assistants",
+          "Help centre and support answers",
+          "Internal knowledge search",
+          "Legal and finance research copilots",
+          "Answers that must show their sources"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing rises, blurs or streams: each beat's content simply appears, chips and rows change colour at once, the source preview opens without a transition, and the text morphs become plain changes.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Idle: the question, then Send. Then each citation chip in order, then Show all in the sources card."
+            },
+            {
+              "keys": "Enter",
+              "action": "In the question or on Send, sends it and the story starts."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a citation chip, opens its source above it; Esc closes it and returns focus to the chip."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On Show all, pages the sources card to the sources the answer didn't cite; again to go back."
+            }
+          ],
+          "notes": [
+            "A polite status region reads coarse steps only: searching, then the answer ready with its cited sources.",
+            "Each citation chip is a real button named by its number and source, like “Source 1: Employee handbook · Germany, §4.2 Probation”.",
+            "The supporting sentence is a <mark>, and every chip carries its number, so colour is never the only cue."
+          ],
+          "gaps": [
+            "Sources rows light with their chips on hover only; they aren't links themselves."
+          ]
+        },
+        "motion": [
+          "Send plays the story: the bubble rises, a quiet search line counts the sources it reads (2, 4, 6) while the sources card beside it fills row by row from placeholders.",
+          "The answer streams in word by word at its final height, then its table row by row; each citation chip arrives with its claim, muted, then turns amber once its source is checked, with its number in the card.",
+          "Hovering or pressing a chip opens the passage above it with the supporting sentence highlighted in the same amber, and lights its row in the card.",
+          "Show all pages the card to the other sources and morphs to Show fewer; the card never changes size.",
+          "With reduced motion each beat simply appears."
+        ]
       }
     },
     {
@@ -3747,7 +4230,7 @@
         "id": "BLK-K6XZ1A",
         "library": "blocks",
         "types": [
-          "cards"
+          "ai-chat"
         ],
         "styles": [
           "motion",
@@ -3831,7 +4314,7 @@
         "id": "BLK-0PX07A",
         "library": "blocks",
         "types": [
-          "cards"
+          "ai-chat"
         ],
         "styles": [
           "motion",

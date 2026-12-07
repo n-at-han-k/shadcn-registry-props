@@ -656,6 +656,54 @@
       ]
     },
     {
+      "name": "page-format",
+      "type": "registry:lib",
+      "title": "Page Format",
+      "description": "Page format v1: turns Kilo's Markdown with kilo blocks into the tree a renderer draws, for dev.zyx.tw pages and chat replies.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["lib", "page"],
+      "docs": "Use when: Reading a page's or a chat reply's Markdown source into blocks.\nNot for: Drawing them; use page-blocks.\nGuide: https://github.com/zyx-tw/ui/blob/main/registry/zyx/page/SPEC.md",
+      "meta": {
+        "useWhen": "Reading a page's or a chat reply's Markdown source into blocks.",
+        "notFor": "Drawing them; use page-blocks.",
+        "related": ["page-blocks"]
+      },
+      "files": [
+        {
+          "path": "registry/zyx/page/parse.ts",
+          "type": "registry:lib",
+          "target": "lib/page/parse.ts"
+        }
+      ]
+    },
+    {
+      "name": "page-blocks",
+      "type": "registry:component",
+      "title": "Page Blocks",
+      "description": "Draws the blocks of a page tree (Page format v1): text, pictures, tables, cards, stats, links, sources and comparison options, with unknown blocks shown as code.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["content", "page"],
+      "docs": "Use when: Drawing a dev.zyx.tw page or a rich chat reply from its tree.\nNot for: Writing the source; see the page format spec.\nGuide: https://ui.zyx.tw/page-blocks.md",
+      "meta": {
+        "useWhen": "Drawing a dev.zyx.tw page or a rich chat reply from its tree.",
+        "notFor": "Writing the source; see the page format spec.",
+        "related": ["page-format", "table"]
+      },
+      "dependencies": ["lucide-react", "react-markdown", "remark-gfm"],
+      "registryDependencies": [
+        "https://ui.zyx.tw/r/utils.json",
+        "https://ui.zyx.tw/r/badge.json",
+        "https://ui.zyx.tw/r/progress.json",
+        "https://ui.zyx.tw/r/table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/zyx/components/page-blocks.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "rows",
       "type": "registry:component",
       "title": "Rows",
