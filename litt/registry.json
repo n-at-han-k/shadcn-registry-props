@@ -444,6 +444,7 @@
           "--litt-device-legend-quiet": "#5c6068",
           "--litt-device-select": "#3c50cf",
           "--litt-device-select-ink": "#ffffff",
+          "--litt-device-window-rim": "0 0 0 0 transparent",
           "--litt-device-glass-sheen": "linear-gradient(158deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 38.2%)",
           "--litt-device-screen-canvas": "#ffffff",
           "--litt-device-screen-well": "#f5f5f5",
@@ -718,6 +719,24 @@
           "--litt-notch": "rgba(13, 16, 20, 0.28)",
           "--litt-notch-home": "rgba(13, 16, 20, 0.6)"
         },
+        ":root[data-finish=\"silver\"]:not([data-theme=\"dark\"], .dark)": {
+          "--litt-device-fg-muted": "#45484e",
+          "--litt-device-fg-subtle": "#45484e",
+          "--litt-device-legend-quiet": "#45484e",
+          "--litt-device-tray": "#c2c5cb",
+          "--litt-device-tray-shade": "inset 0 1px 2px rgba(0, 0, 0, 0.12), inset 0 0 0 1px rgba(0, 0, 0, 0.05), 0 1px 0 rgba(255, 255, 255, 0.55)",
+          "--litt-device-slot": "#b9bcc2",
+          "--litt-device-slot-shade": "inset 0 1px 2px rgba(0, 0, 0, 0.2), inset 0 0 0 1px rgba(0, 0, 0, 0.07), 0 1px 0 rgba(255, 255, 255, 0.55)",
+          "--litt-device-block": "#f7f8f9",
+          "--litt-device-block-lift": "inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 0 0 #a3a7ae, 0 3px 6px -2px rgba(0, 0, 0, 0.18)",
+          "--litt-device-key-lift": "inset 0 1px 0 rgba(255, 255, 255, 1), 0 0 0 1px rgba(0, 0, 0, 0.14), 0 2px 0 0 #a3a7ae, 0 3px 6px -2px rgba(0, 0, 0, 0.18)",
+          "--litt-device-block-press": "inset 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.16), 0 0 0 0 #a3a7ae, 0 1px 2px -1px rgba(0, 0, 0, 0.14)",
+          "--litt-device-plate-face": "linear-gradient(180deg, #d9dce0 0%, #cdd0d5 55%, #c0c3c9 100%)",
+          "--litt-device-plate-edge": "inset 0 1px 0 rgba(255, 255, 255, 0.75), inset 0 0 0 1px rgba(0, 0, 0, 0.06)",
+          "--litt-device-plate-grain": "1",
+          "--litt-device-engrave": "0 1px 0 rgba(255, 255, 255, 0.55)",
+          "--litt-device-window-rim": "0 0 0 0.32em #0d0d0e"
+        },
         "[data-theme=\"dark\"], .dark": {
           "--litt-canvas": "#08090b",
           "--litt-well": "#0e1013",
@@ -860,6 +879,7 @@
           "--litt-device-legend-quiet": "#9a9ea6",
           "--litt-device-select": "#384ecb",
           "--litt-device-select-ink": "#ffffff",
+          "--litt-device-window-rim": "0 0 0 0 transparent",
           "--litt-device-glass-sheen": "linear-gradient(158deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 38%, transparent 38.2%)",
           "--litt-device-screen-canvas": "#171717",
           "--litt-device-screen-well": "#111111",
@@ -1135,7 +1155,7 @@
           "--litt-notch-home": "rgba(255, 255, 255, 0.5)"
         },
         "@media (prefers-color-scheme: dark)": {
-          ":root:not([data-theme=\"light\"], .light)": {
+          ":root:not([data-theme=\"light\"], .light), :root[data-finish=\"silver\"]:not([data-theme], .dark, .light)": {
             "--litt-canvas": "#08090b",
             "--litt-well": "#0e1013",
             "--litt-surface-1": "#0e1013",
@@ -1277,6 +1297,7 @@
             "--litt-device-legend-quiet": "#9a9ea6",
             "--litt-device-select": "#384ecb",
             "--litt-device-select-ink": "#ffffff",
+            "--litt-device-window-rim": "0 0 0 0 transparent",
             "--litt-device-glass-sheen": "linear-gradient(158deg, rgba(255, 255, 255, 0.06) 0%, rgba(255, 255, 255, 0.015) 38%, transparent 38.2%)",
             "--litt-device-screen-canvas": "#171717",
             "--litt-device-screen-well": "#111111",
@@ -1850,6 +1871,7 @@
           "--litt-legend-quiet": "var(--litt-device-legend-quiet)",
           "--litt-select": "var(--litt-device-select)",
           "--litt-select-ink": "var(--litt-device-select-ink)",
+          "--litt-window-rim": "var(--litt-device-window-rim)",
           "--litt-glass-sheen": "var(--litt-device-glass-sheen)",
           "--litt-radius-plate": "1.25em",
           "--litt-radius-well": "1.05em",
@@ -2570,8 +2592,8 @@
       },
       "docs": "Added to your global CSS: --litt-* variables, Tailwind names such as bg-litt-surface-1 and rounded-litt-control, and the litt-glass class and its siblings. Nothing of yours is changed. Dark follows .dark, [data-theme=\"dark\"] or the system setting. For Monochrome or Pink instead of Blue 4, set data-accent=\"mono\" or \"pink\" on <html>. For Flat instead of the press material, set data-material=\"flat\" on <html>.",
       "meta": {
-        "version": "2026.12.08",
-        "released": "2026-12-08",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       }
     },
@@ -2636,15 +2658,15 @@
           "color-scheme": "dark"
         },
         "@media (prefers-color-scheme: dark)": {
-          ":root:not([data-theme=\"light\"], .light)": {
+          ":root:not([data-theme=\"light\"], .light), :root[data-finish=\"silver\"]:not([data-theme], .dark, .light)": {
             "color-scheme": "dark"
           }
         }
       },
       "docs": "This one restyles your whole app: the html font, heading weight, button and input radius and the focus outline. No component needs it. Skip it if you only want the components.",
       "meta": {
-        "version": "2026.11.23",
-        "released": "2026-11-23",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       }
     },
@@ -2927,8 +2949,8 @@
       ],
       "docs": "Needs data-material=\"flat\" on <html>. Tap Run again to step through the turn and stream the draft, or fold steps behind Hide steps.",
       "meta": {
-        "version": "2026.11.27",
-        "released": "2026-11-27",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -2936,6 +2958,11 @@
           "path": "registry/litt/ui/agent-run.tsx",
           "type": "registry:ui",
           "target": "components/litt/agent-run.tsx"
+        },
+        {
+          "path": "registry/litt/ui/bodies/agent-run.device.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/bodies/agent-run.device.tsx"
         }
       ]
     },
@@ -2953,8 +2980,8 @@
       ],
       "docs": "Needs data-material=\"flat\" on <html>. Pass phase, a label sentence, and step and steps for the pills; tie paused to your run so the mark moves only while the work does.",
       "meta": {
-        "version": "2026.12.01",
-        "released": "2026-12-01",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -2962,6 +2989,11 @@
           "path": "registry/litt/ui/agent-shapes.tsx",
           "type": "registry:ui",
           "target": "components/litt/agent-shapes.tsx"
+        },
+        {
+          "path": "registry/litt/ui/bodies/agent-shapes.device.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/bodies/agent-shapes.device.tsx"
         }
       ]
     },
@@ -3803,8 +3835,8 @@
       ],
       "docs": "Import CodeInput from components/litt/code-input. Give it a label and check the code in onComplete; show what was wrong in error.",
       "meta": {
-        "version": "2026.11.23",
-        "released": "2026-11-23",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -4140,8 +4172,8 @@
       ],
       "docs": "Needs data-material=\"device\" or \"flat\" on <html>. Pass the text to copy; it says Copied for a moment and goes back. Under reduced motion the line changes at once.",
       "meta": {
-        "version": "2026.12.12",
-        "released": "2026-12-12",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -4149,6 +4181,11 @@
           "path": "registry/litt/ui/copy-button.tsx",
           "type": "registry:ui",
           "target": "components/litt/copy-button.tsx"
+        },
+        {
+          "path": "registry/litt/ui/bodies/copy-button.device.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/bodies/copy-button.device.tsx"
         },
         {
           "path": "registry/litt/ui/bodies/copy-button.flat.tsx",
@@ -4497,8 +4534,8 @@
       ],
       "docs": "Needs data-material=\"device\" on <html>. Import EventTape from components/litt/event-tape.",
       "meta": {
-        "version": "2026.12.10",
-        "released": "2026-12-10",
+        "version": "2026.12.12",
+        "released": "2026-12-12",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -4546,8 +4583,8 @@
       ],
       "docs": "Needs data-material=\"device\" on <html>. Import FileBrowser, WaveformGlyph and WaveformPreview from components/litt/file-browser.",
       "meta": {
-        "version": "2026.12.08",
-        "released": "2026-12-08",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -5455,8 +5492,8 @@
       ],
       "docs": "Needs data-material=\"device\" on <html>. Import MemoryBank from components/litt/memory-bank.",
       "meta": {
-        "version": "2026.12.11",
-        "released": "2026-12-11",
+        "version": "2026.12.12",
+        "released": "2026-12-12",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -5538,8 +5575,8 @@
       ],
       "docs": "Installed in lib/litt/motion. The components use it for you, and it needs no provider. Fun mode, a trial, is a <FunMode> around the app: springier motion, the same at rest. Under Device, useSound() answers a hand with synthesized Web Audio voices; wrap in <SoundProvider muted> to mute.",
       "meta": {
-        "version": "2026.11.21",
-        "released": "2026-11-21",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -7437,8 +7474,8 @@
       ],
       "docs": "Needs data-material=\"flat\" on <html>. Pass messages ({ id, text, tone? }) oldest first and append as they arrive; messages there at mount show whole. Hover or focus holds it.",
       "meta": {
-        "version": "2026.11.27",
-        "released": "2026-11-27",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md"
       },
       "files": [
@@ -7446,6 +7483,11 @@
           "path": "registry/litt/ui/ticker.tsx",
           "type": "registry:ui",
           "target": "components/litt/ticker.tsx"
+        },
+        {
+          "path": "registry/litt/ui/bodies/ticker.device.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/bodies/ticker.device.tsx"
         }
       ]
     },
@@ -7948,8 +7990,8 @@
       ],
       "docs": "Import VerifyDemo from components/litt/examples/code-input-demo, or read it for how @litt/code-input is used. Import CodeInput from components/litt/code-input. Give it a label and check the code in onComplete; show what was wrong in error.",
       "meta": {
-        "version": "2026.11.23",
-        "released": "2026-11-23",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/code-input"
       },
@@ -10273,8 +10315,8 @@
       ],
       "docs": "Import NotifyDemo from components/litt/examples/ticker-demo, or read it for how @litt/ticker is used. Needs data-material=\"flat\" on <html>. Pass messages ({ id, text, tone? }) oldest first and append as they arrive; messages there at mount show whole. Hover or focus holds it.",
       "meta": {
-        "version": "2026.11.27",
-        "released": "2026-11-27",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/ticker"
       },
@@ -10462,8 +10504,8 @@
       ],
       "docs": "Import SpringIssueDemo from components/litt/examples/agent-run-demo, or read it for how @litt/agent-run is used. Needs data-material=\"flat\" on <html>. Tap Run again to step through the turn and stream the draft, or fold steps behind Hide steps.",
       "meta": {
-        "version": "2026.11.27",
-        "released": "2026-11-27",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/agent-run"
       },
@@ -10487,8 +10529,8 @@
       ],
       "docs": "Import RunDemo from components/litt/examples/agent-shapes-demo, or read it for how @litt/agent-shapes is used. Needs data-material=\"flat\" on <html>. Pass phase, a label sentence, and step and steps for the pills; tie paused to your run so the mark moves only while the work does.",
       "meta": {
-        "version": "2026.12.01",
-        "released": "2026-12-01",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/agent-shapes"
       },
@@ -10814,8 +10856,8 @@
       ],
       "docs": "Import LiveTapeDemo from components/litt/examples/event-tape-demo, or read it for how @litt/event-tape is used. Needs data-material=\"device\" on <html>. Import EventTape from components/litt/event-tape.",
       "meta": {
-        "version": "2026.12.10",
-        "released": "2026-12-10",
+        "version": "2026.12.12",
+        "released": "2026-12-12",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/event-tape"
       },
@@ -10824,29 +10866,6 @@
           "path": "registry/litt/examples/event-tape-demo.tsx",
           "type": "registry:example",
           "target": "components/litt/examples/event-tape-demo.tsx"
-        }
-      ]
-    },
-    {
-      "name": "file-browser-demo",
-      "type": "registry:example",
-      "title": "File browser example",
-      "description": "A working file browser: SessionBrowserDemo, the first demo on its page (https://littmd.vercel.app/#file-browser). It installs the components it uses.",
-      "registryDependencies": [
-        "https://littmd.vercel.app/r/file-browser.json"
-      ],
-      "docs": "Import SessionBrowserDemo from components/litt/examples/file-browser-demo, or read it for how @litt/file-browser is used. Needs data-material=\"device\" on <html>. Import FileBrowser, WaveformGlyph and WaveformPreview from components/litt/file-browser.",
-      "meta": {
-        "version": "2026.12.08",
-        "released": "2026-12-08",
-        "changelog": "https://littmd.vercel.app/changelog.md",
-        "example": "@litt/file-browser"
-      },
-      "files": [
-        {
-          "path": "registry/litt/examples/file-browser-demo.tsx",
-          "type": "registry:example",
-          "target": "components/litt/examples/file-browser-demo.tsx"
         }
       ]
     },
@@ -10885,8 +10904,8 @@
       ],
       "docs": "Import StudioMemoryDemo from components/litt/examples/memory-bank-demo, or read it for how @litt/memory-bank is used. Needs data-material=\"device\" on <html>. Import MemoryBank from components/litt/memory-bank.",
       "meta": {
-        "version": "2026.12.11",
-        "released": "2026-12-11",
+        "version": "2026.12.12",
+        "released": "2026-12-12",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/memory-bank"
       },
@@ -11265,8 +11284,8 @@
       ],
       "docs": "Import InstallDemo from components/litt/examples/copy-button-demo, or read it for how @litt/copy-button is used. Needs data-material=\"device\" or \"flat\" on <html>. Pass the text to copy; it says Copied for a moment and goes back. Under reduced motion the line changes at once.",
       "meta": {
-        "version": "2026.12.12",
-        "released": "2026-12-12",
+        "version": "2026.12.13",
+        "released": "2026-12-13",
         "changelog": "https://littmd.vercel.app/changelog.md",
         "example": "@litt/copy-button"
       },
