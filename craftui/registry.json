@@ -2526,6 +2526,229 @@
       }
     },
     {
+      "name": "team-section-05",
+      "type": "registry:block",
+      "title": "My Teams",
+      "description": "An editorial about section: a serif headline with faces set into it, and a team roster where a portrait card glides after the pointer and drops in each person's photo like a curtain.",
+      "categories": [
+        "company",
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/sections/team-section-05/team-section-05.tsx",
+          "type": "registry:block",
+          "target": "components/sections/team-section-05/team-section-05.tsx"
+        },
+        {
+          "path": "registry/sections/team-section-05/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/team-section-05/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "SEC-X78Q1H",
+        "library": "templates",
+        "types": [
+          "team"
+        ],
+        "styles": [
+          "motion",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-07",
+        "useCases": [
+          "About and company pages",
+          "Team pages for small startups and studios",
+          "Editorial brand sites that lead with people",
+          "Careers pages that introduce the team"
+        ],
+        "a11y": {
+          "reducedMotion": "The portrait card sits right at the pointer instead of gliding after it, only fades in and out (no arc or scale), and portraits swap instantly with no curtain. Rows still dim when one is pointed at.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Passes over the section: it has no links or buttons. Add your own links (to a profile or careers page) if you need them."
+            }
+          ],
+          "notes": [
+            "The headline is an h2 with the eyebrow as a paragraph above it; the roster is an ordered list labelled “Team”, one item per person with name, role, city and the year they joined as text.",
+            "The faces in the headline, the phone thumbnails and the floating portrait card are decorative (empty alt, aria-hidden card): every name is already in the roster.",
+            "The portrait card only shows for a mouse or pen from the lg breakpoint; on touch screens and below lg each row shows its own small portrait instead.",
+            "Text colour comes from the `ink` prop on the `paper` background. With the defaults, names measure 15.2:1, the role and city (65% ink) 5.1:1, and the eyebrow, numbers and years (70% ink) 6.0:1."
+          ],
+          "gaps": [
+            "While one row is pointed at, the others dim to 50%: their names stay readable as large text (3.2:1), but their role and city drop to about 2:1 until the pointer leaves. (WCAG 1.4.3 Contrast (Minimum))"
+          ]
+        },
+        "motion": [
+          "Pointing at the roster brings in a portrait card along a small arc as it grows to full size; it then glides after the pointer and settles softly.",
+          "Moving to another person drops their portrait in like a curtain, from the top when you move down the list and from below when you move up; a quick sweep makes it quicker.",
+          "Leaving the list sends the card away along the mirrored arc as it shrinks and fades.",
+          "With reduced motion the card sits at the pointer, only fades in and out, and portraits swap instantly."
+        ]
+      }
+    },
+    {
+      "name": "team-section-06",
+      "type": "registry:block",
+      "title": "Our Team",
+      "description": "A team section laid out as a photographer's contact sheet: black and white portraits on film strips, picks circled in grease pencil, and a “Know more” tag on every frame that opens the photo into a card with the person's details sliding out from behind it.",
+      "categories": [
+        "company",
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/sections/team-section-06/team-section-06.tsx",
+          "type": "registry:block",
+          "target": "components/sections/team-section-06/team-section-06.tsx"
+        },
+        {
+          "path": "registry/sections/team-section-06/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/team-section-06/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "SEC-YQ33HQ",
+        "library": "templates",
+        "types": [
+          "team"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-08",
+        "useCases": [
+          "About and company pages",
+          "Team pages for creative studios and agencies",
+          "Photography and film brands introducing their crew",
+          "Careers pages that introduce the team"
+        ],
+        "a11y": {
+          "reducedMotion": "The strips and the pencil circles are simply there on arrival; the card opens and closes at once with no flight, and moving along the roll inside the card swaps the photo and text instantly.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Reaches the sheet as one stop (the last focused frame); a pencil tick marks the frame."
+            },
+            {
+              "keys": "Arrow keys",
+              "action": "Move between frames on the sheet; up and down move a whole strip."
+            },
+            {
+              "keys": "Home / End",
+              "action": "Jump to the first or last frame."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Open the focused frame's card."
+            },
+            {
+              "keys": "Left / Right arrows",
+              "action": "Inside the open card, move to the previous or next person without closing."
+            },
+            {
+              "keys": "Escape",
+              "action": "Close the card; focus returns to the frame it came from."
+            }
+          ],
+          "notes": [
+            "Each frame is a button named with the person's name, role and city (and “Circled as a pick” for picks), with aria-haspopup=“dialog”; the “Know more” tag is decorative.",
+            "The open card is a modal dialog (role=dialog, aria-modal) labelled by the person's name; the sheet behind it is inert and the page stops scrolling while it is open.",
+            "Focus moves into the card when it opens and back to the frame when it closes. On phones a Close button is also pinned at the top, since the card can be taller than the screen.",
+            "Portraits and the edge printing are decorative (empty alt, aria-hidden): every name, role and city is in the frame's label and in the card."
+          ]
+        },
+        "motion": [
+          "When the section scrolls in, each strip winds in from the right like film through a camera, its sprocket holes leading, and the picks are then circled in grease pencil one after the other.",
+          "Opening a frame lifts its own photo out of the film and grows it into a card; the details slide out from behind the photo as one block. Frames farther from the card get a little more time.",
+          "Closing runs the same motion backwards; the details tuck away a little sooner when the photo flies back toward their side.",
+          "Inside the card, moving to the next or previous person slides the photo and the text along the roll, the same way, without moving the layout.",
+          "With reduced motion everything is simply there: the card opens and closes at once and swaps are instant."
+        ]
+      }
+    },
+    {
+      "name": "team-section-07",
+      "type": "registry:block",
+      "title": "Team masthead",
+      "description": "A team section set like a magazine spread: a big black and white portrait with a pull quote on the feature page, and the staff masthead beside it as the index. Picking a name sends a vermilion dot hopping to it, opens the new portrait as a growing circle, and inks the new quote in word by word.",
+      "categories": [
+        "company",
+        "marketing"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/sections/team-section-07/team-section-07.tsx",
+          "type": "registry:block",
+          "target": "components/sections/team-section-07/team-section-07.tsx"
+        },
+        {
+          "path": "registry/sections/team-section-07/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/team-section-07/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "SEC-192807",
+        "library": "templates",
+        "types": [
+          "team"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-08",
+        "useCases": [
+          "About and company pages",
+          "Team pages for studios, agencies and editorial brands",
+          "Careers pages that introduce the people you'd work with",
+          "Press and media kits that list the team"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the spread is simply there, the dot sits beside the chosen name, the portrait and quote change instantly, and there is no ripple.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the names in the masthead, in order; each one puts that person on the feature page as it gets focus."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Puts the focused person on the feature page (on phones it also scrolls back up to the portrait)."
+            }
+          ],
+          "notes": [
+            "The headline is an h2; the masthead is a labelled complementary region with an h3 per team and one button per person, named with their name, role and city.",
+            "The shown person is marked aria-current, and each button points at the feature with aria-controls.",
+            "A polite live region announces the person and their quote on click or focus only, never on hover.",
+            "Letters and words that animate are hidden from screen readers; each line is also present once as whole text, so names and quotes are read normally.",
+            "Every quote and caption is laid out invisibly in one cell, so changing person never shifts the page (0 layout shift).",
+            "Contrast: light theme grey 4.63:1 and vermilion 4.51:1 on the newsprint; dark theme grey 6.3:1 and vermilion 6.0:1."
+          ]
+        },
+        "motion": [
+          "When the spread scrolls into view it is set in reading order: the kicker, then the headline's words rising one by one, the portrait uncovered from the bottom, and the masthead set line by line; a vermilion dot pops in beside the first name.",
+          "Picking a name sends the dot hopping to it along a short arc, while the new portrait opens over the old one as a growing circle on the same timing.",
+          "When the dot lands it sends a small ripple through the name's letters, and the new quote inks in word by word after it.",
+          "With reduced motion everything is simply there and changes instantly."
+        ]
+      }
+    },
+    {
       "name": "arc-carousel",
       "type": "registry:block",
       "title": "Arc carousel",
@@ -3137,6 +3360,146 @@
           "The status follows the person in colour, easing out in 250ms: Editing, Refunding…, Refunded or Denied; Approve never moves.",
           "Decided, the card becomes a receipt without changing height: in their reserved slots the Refund row fades in and the dock cross-fades into the outcome, opacity only.",
           "With reduced motion each beat simply appears."
+        ]
+      }
+    },
+    {
+      "name": "agent-inbox",
+      "type": "registry:block",
+      "title": "Agent inbox",
+      "description": "An inbox for AI agents' background runs: one list with status and time filters, runs that need you first; open one to see the question, the evidence and what happens next beside what the agent did, decide, and the next waiting run opens.",
+      "categories": [
+        "ai",
+        "dashboard"
+      ],
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "select",
+        "sheet"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/agent-inbox/agent-inbox.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/agent-inbox/agent-inbox.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/run-list.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-inbox/run-list.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/run-detail.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-inbox/run-detail.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/decision-card.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-inbox/decision-card.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/run-trail.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-inbox/run-trail.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/status-button.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-inbox/status-button.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/app-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/agent-inbox/app-shell.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/use-inbox.ts",
+          "type": "registry:hook",
+          "target": "components/blocks/agent-inbox/use-inbox.ts"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/motion.tsx",
+          "type": "registry:lib",
+          "target": "components/blocks/agent-inbox/motion.tsx"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/inbox-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/agent-inbox/inbox-data.ts"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/surface.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/agent-inbox/surface.ts"
+        },
+        {
+          "path": "registry/blocks/agent-inbox/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/agent-inbox/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BLK-YTKXY0",
+        "library": "blocks",
+        "types": [
+          "cards"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-07",
+        "useCases": [
+          "Human-in-the-loop approvals for AI agents",
+          "Support, finance and sales automation dashboards",
+          "Reviewing what an agent did before it acts",
+          "Ops inboxes for background jobs that can fail and retry",
+          "Internal tools where agents draft and people approve"
+        ],
+        "a11y": {
+          "reducedMotion": "Rows, the open run, the decision and new trail steps fade in 150 to 220ms instead of folding or rising; the approve label cross-fades and every spinner holds still.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the status filter, the time filter, through the runs and into the open run's actions"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a filter, opens it (arrows move, Enter picks); on a run, opens it"
+            },
+            {
+              "keys": "Enter",
+              "action": "In the amount field, approves with that amount"
+            },
+            {
+              "keys": "Esc",
+              "action": "In the amount field or the filter, closes it; the amount is restored and focus returns to Edit amount"
+            }
+          ],
+          "notes": [
+            "The runs list sits under two filters named “Show runs” and “From”; the open row has aria-current and new arrivals read “New,” first.",
+            "A polite live region announces runs that start needing you, each decision, its result and the next run that opens.",
+            "Each step in the trail starts with Done, Now, Next or Failed for screen readers, so its state never rests on the mark alone.",
+            "After a decision focus moves to the run's headline, then to the next run's headline when it opens; on phones Back returns focus to the row."
+          ],
+          "gaps": [
+            "Background steps keep their timing loosely: a step due while the inbox was off screen moves soon after it comes back."
+          ]
+        },
+        "motion": [
+          "Approve and the button rolls to a spinner, the decision folds away, and the agent's next steps join its trail and run one by one.",
+          "A decided run holds on its result for a beat, then slides into Done, and the next run that needs you opens, unless you've opened another.",
+          "Running runs move a step every few seconds, only while the inbox is on screen; one that starts asking slides in at the top of Needs you with a blue dot.",
+          "Edit amount folds a field open under the evidence, and the approve button names the new amount.",
+          "With reduced motion everything simply fades, and spinners hold still."
         ]
       }
     },
@@ -3900,6 +4263,169 @@
           "target": "components/blocks/security-settings/DESIGN.md"
         }
       ]
+    },
+    {
+      "name": "api-keys",
+      "type": "registry:block",
+      "title": "API keys",
+      "description": "An API keys page with usage on every row: requests over 30 days with a trend line, error rate and last use, nudges for keys that expire soon or sit unused, a usage chart per key stacked by model, and create with scoped access and expiry, roll and revoke, with the secret shown once.",
+      "categories": [
+        "settings-api-keys"
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "motion",
+        "react-use-measure"
+      ],
+      "registryDependencies": [
+        "button",
+        "dialog",
+        "input",
+        "sheet",
+        "toggle-group"
+      ],
+      "files": [
+        {
+          "path": "registry/blocks/api-keys/api-keys.tsx",
+          "type": "registry:block",
+          "target": "components/blocks/api-keys/api-keys.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/keys-table.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/keys-table.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/key-detail.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/key-detail.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/create-key-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/create-key-dialog.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/key-dialogs.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/key-dialogs.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/dialog-frame.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/dialog-frame.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/secret-reveal.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/secret-reveal.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/ui.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/ui.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/status-button.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/status-button.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/app-shell.tsx",
+          "type": "registry:component",
+          "target": "components/blocks/api-keys/app-shell.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/motion.tsx",
+          "type": "registry:lib",
+          "target": "components/blocks/api-keys/motion.tsx"
+        },
+        {
+          "path": "registry/blocks/api-keys/key-data.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/api-keys/key-data.ts"
+        },
+        {
+          "path": "registry/blocks/api-keys/surface.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/api-keys/surface.ts"
+        },
+        {
+          "path": "registry/blocks/api-keys/palette.ts",
+          "type": "registry:lib",
+          "target": "components/blocks/api-keys/palette.ts"
+        },
+        {
+          "path": "registry/blocks/api-keys/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/blocks/api-keys/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BLK-VS1505",
+        "library": "blocks",
+        "types": [
+          "tables",
+          "settings"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-07",
+        "useCases": [
+          "API key pages for AI, data and developer platforms",
+          "Finding stale or unused keys to revoke",
+          "Creating keys with scoped, least-privilege access",
+          "Rolling a leaked key without downtime",
+          "Developer settings inside a SaaS dashboard"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing folds, scales, rises, blurs or turns: rows, details and dialog steps only fade, the chevron flips at once, the segmented pill and the bars jump, and the spinner holds still.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the sidebar, Create key, each key's name, any stale Revoke link, and the open detail's controls"
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On a key's name, opens or closes its usage detail"
+            },
+            {
+              "keys": "← / →",
+              "action": "In a segmented group (range, environment, access, expiry, a resource's level), moves between options"
+            },
+            {
+              "keys": "Enter",
+              "action": "In the Name field, creates the key"
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the open dialog, unless a create, roll or revoke is running"
+            }
+          ],
+          "notes": [
+            "Each key name is a button with aria-expanded; its detail is a row whose cell spans every column and is named for the key.",
+            "The usage chart is one image whose name gives the range's requests, failures and busiest hour or day; sparklines are hidden.",
+            "A polite region announces created, rolled, revoked and deleted keys, and failures in the dialogs; the secret step moves focus to Copy.",
+            "Status is never colour alone: expiry and expired pills carry words, and the high error rate and stale icons come with text.",
+            "Model colours are checked for colour blindness and never stand alone: the By model list names each model beside its dot, and failures sit on top of each bar and are named in the readout."
+          ],
+          "gaps": [
+            "Per-hour and per-day values under the chart show on hover only; keyboard users get the chart's summary of totals, failures and the busiest point. (WCAG 2.1.1 Keyboard, partly met)"
+          ]
+        },
+        "motion": [
+          "Opening a key folds its usage open under the row in 260ms and shut in 180ms, and its bars, stacked by model, grow once from the baseline.",
+          "Create, roll and revoke share one dialog that grows or shrinks to fit the next step: the form becomes the secret without a second dialog opening.",
+          "A new key unfolds at the top of the table as its dialog closes, with a soft tint that fades so you can spot it; a revoked key folds away the same way.",
+          "Busy buttons roll their label to a spinner and back without changing width, and switching 24h, 7d and 30d slides the picked option and cross-fades the chart.",
+          "With reduced motion every change simply fades or happens at once."
+        ]
+      }
     },
     {
       "name": "billing-settings",
