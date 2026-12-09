@@ -79,6 +79,7 @@
           "--control-height-lg": "2.5rem",
           "--control-padding": "0.625rem",
           "--row-padding": "1rem",
+          "--cell-padding": "0.375rem",
           "--surface-padding": "1rem",
           "--surface-padding-lg": "1.25rem",
           "--surface-gap": "1rem"
@@ -90,6 +91,7 @@
           "--control-height-lg": "2.25rem",
           "--control-padding": "0.5rem",
           "--row-padding": "0.625rem",
+          "--cell-padding": "0.25rem",
           "--surface-padding": "0.75rem",
           "--surface-padding-lg": "1rem",
           "--surface-gap": "0.75rem"
@@ -101,6 +103,7 @@
           "--control-height-lg": "2.75rem",
           "--control-padding": "0.875rem",
           "--row-padding": "1.25rem",
+          "--cell-padding": "0.5rem",
           "--surface-padding": "1.25rem",
           "--surface-padding-lg": "1.5rem",
           "--surface-gap": "1.25rem"
@@ -478,10 +481,27 @@
       ]
     },
     {
+      "name": "filter",
+      "type": "registry:lib",
+      "title": "Filter",
+      "description": "One filter for a list, as a tree a person builds and a server can run: conditions on fields, such as a status that is one of several or a date in the last 7 days, joined by and or or, with groups one level deep. It tests a row, words each condition for a chip and lists the operators each kind of field takes. The Table data reads it.",
+      "registryDependencies": [
+        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/number-format.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/filter.ts",
+          "type": "registry:lib",
+          "target": "@lib/filter.ts"
+        }
+      ]
+    },
+    {
       "name": "table-data",
       "type": "registry:lib",
       "title": "Table data",
-      "description": "The data behind a Table: sorting by one column or several, searching, filtering by picked values or a range, pages, picked rows across pages with Shift for a range, and hidden columns, in the browser or on a server. TanStack Table works it out; the hook hands back plain values for the Table’s parts. The Table installs it.",
+      "description": "The data behind a Table: sorting by one column or several, searching, filtering with one filter of conditions joined by and or or, pages, picked rows across pages with Shift for a range, and hidden columns, in the browser or on a server. TanStack Table works it out; the hook hands back plain values for the Table’s parts. The Table installs it.",
       "dependencies": [
         "@tanstack/react-table@~9.3.1"
       ],
@@ -489,6 +509,7 @@
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/controllable.json",
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/filter.json",
         "https://kinoui.com/r/pages.json"
       ],
       "files": [
@@ -503,7 +524,7 @@
       "name": "applied-filters",
       "type": "registry:lib",
       "title": "Applied filters",
-      "description": "The filters applied to a list, such as a table’s rows or a shop’s products: each a chip that takes itself off, arriving and leaving in place, with Clear all once there are two. The Table toolbar, the Product grid and Reviews share it.",
+      "description": "The filters applied to a list, such as a table’s rows or a shop’s products: each a chip that takes itself off, arriving and leaving in place, with Clear all once there are two. The Table toolbar, the Product grid and Reviews share it, and the Filter builder its filter icon.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -524,7 +545,7 @@
       "name": "table-toolbar",
       "type": "registry:lib",
       "title": "Table toolbar",
-      "description": "The row of controls above a Table on the table data: a search that counts what it finds, a filter menu for picked values or for ranges, a menu that shows and hides columns, and the filters applied as chips that remove them, with Clear all.",
+      "description": "The row of controls above a Table on the table data: a search that counts what it finds, a filter menu for picked values or for ranges, a menu that shows and hides columns, and each condition applied as a chip that removes it, with Clear all.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -532,7 +553,7 @@
         "https://kinoui.com/r/applied-filters.json",
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/button.json",
-        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/filter.json",
         "https://kinoui.com/r/flow.json",
         "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/number-format.json",
@@ -575,6 +596,20 @@
           "path": "registry/lib/settle.ts",
           "type": "registry:lib",
           "target": "@lib/settle.ts"
+        }
+      ]
+    },
+    {
+      "name": "download",
+      "type": "registry:lib",
+      "title": "Download",
+      "description": "Saves text or a blob as a file, made only when asked, so its contents sit in no link on the page.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/download.ts",
+          "type": "registry:lib",
+          "target": "@lib/download.ts"
         }
       ]
     },
@@ -1606,6 +1641,44 @@
           "path": "registry/lib/pill.ts",
           "type": "registry:lib",
           "target": "@lib/pill.ts"
+        }
+      ]
+    },
+    {
+      "name": "picker-box",
+      "type": "registry:lib",
+      "title": "Picker box",
+      "description": "The field box a picker is typed into: the box, the invalid mark at its end, a Clear button that fades in while there is something to clear, and the calendar button. The Date picker and the Date and time range picker share it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/input.json",
+        "https://kinoui.com/r/input-group.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/picker-box.tsx",
+          "type": "registry:lib",
+          "target": "@lib/picker-box.tsx"
+        }
+      ]
+    },
+    {
+      "name": "preset-group",
+      "type": "registry:lib",
+      "title": "Preset group",
+      "description": "A column of presets beside a calendar, drawn as a vertical Segmented control: the pill slides to the preset the value matches and a backdrop follows the pointer. The Date picker and the Date and time range picker share it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/pill.json",
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/preset-group.tsx",
+          "type": "registry:lib",
+          "target": "@lib/preset-group.tsx"
         }
       ]
     },
@@ -4740,9 +4813,9 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/dates.json",
         "https://kinoui.com/r/field-control.json",
-        "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/picker-box.json",
         "https://kinoui.com/r/popup.json",
-        "https://kinoui.com/r/pill.json",
+        "https://kinoui.com/r/preset-group.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roomy.json",
         "https://kinoui.com/r/theme.json"
@@ -15650,6 +15723,8 @@
         "https://kinoui.com/r/pagination.json",
         "https://kinoui.com/r/table.json",
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/download.json",
+        "https://kinoui.com/r/filter.json",
         "https://kinoui.com/r/table-data.json",
         "https://kinoui.com/r/table-toolbar.json"
       ],
@@ -15679,6 +15754,7 @@
         "https://kinoui.com/r/pagination.json",
         "https://kinoui.com/r/table.json",
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/filter.json",
         "https://kinoui.com/r/table-data.json",
         "https://kinoui.com/r/table-toolbar.json"
       ],
