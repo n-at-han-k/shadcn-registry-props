@@ -172,27 +172,39 @@
       }
     },
     {
-      "name": "blue-peter",
+      "name": "bedsheet",
       "type": "registry:block",
-      "title": "Blue Peter",
-      "description": "A closing call to action set on the signal flag a ship hoists before she sails: the panel is the flag's white, and the pointer's wind sends folds from hoist to fly.",
-      "dependencies": [],
+      "title": "Bedsheet",
+      "description": "A showreel that really plays, thrown on a bedsheet pegged to a line at dusk: the hand presses the cloth from behind, the queue is the other laundry and the hem is the scrub bar.",
+      "dependencies": [
+        "ogl@1.0.11"
+      ],
       "devDependencies": [],
       "registryDependencies": [
         "https://reactmotionkit.com/r/fx-runtime.json",
         "https://reactmotionkit.com/r/motion-kit.json",
         "https://reactmotionkit.com/r/motion-presets.json",
-        "https://reactmotionkit.com/r/number-ticker.json",
-        "https://reactmotionkit.com/r/shimmer-button.json",
+        "https://reactmotionkit.com/r/section-runtime.json",
         "https://reactmotionkit.com/r/status-badge.json",
+        "https://reactmotionkit.com/r/tooltip.json",
         "https://reactmotionkit.com/r/use-prefers-reduced-motion.json",
         "utils"
       ],
       "files": [
         {
-          "path": "components/sections/blue-peter.tsx",
+          "path": "components/sections/bedsheet.tsx",
           "type": "registry:component",
-          "target": "components/sections/blue-peter.tsx"
+          "target": "components/sections/bedsheet.tsx"
+        },
+        {
+          "path": "components/sections/bedsheet-films.ts",
+          "type": "registry:component",
+          "target": "components/sections/bedsheet-films.ts"
+        },
+        {
+          "path": "components/sections/bedsheet-gl.ts",
+          "type": "registry:component",
+          "target": "components/sections/bedsheet-gl.ts"
         }
       ],
       "categories": [
@@ -202,58 +214,103 @@
         "tier": "free",
         "collection": "sections",
         "needsImage": false,
-        "mobile": "stack",
-        "section": "cta",
+        "mobile": "swipe",
+        "section": "media",
         "addedAt": "2026-11-18",
         "tags": [
-          "cta"
+          "media",
+          "video",
+          "player",
+          "webgl",
+          "carousel"
         ],
         "tech": [
+          "webgl",
           "canvas"
         ],
         "presets": [],
         "variants": [
-          "frame",
-          "halves",
-          "swallowtail"
+          "line",
+          "single",
+          "pair"
         ],
         "keyboard": [],
-        "reducedMotion": "The flag at rest with three soft folds near the fly; the count shows its final number and the button keeps a static glow.",
-        "heavy": false,
+        "reducedMotion": "The sheet hangs flat with two fixed folds and no hand; switching films cross-fades, stills cut without pushing in, and nothing autoplays.",
+        "heavy": true,
         "ai": {
-          "summary": "Closing call to action section with one main action, a second link and an optional places-left count",
+          "summary": "Showreel section with a video player, a film queue and a scrub bar for a portfolio or studio page",
           "useCases": [
-            "Last ask on a landing page: sign up before a date",
-            "Closing section of an event or trip page with limited places",
-            "Call to action with a short reassurance line and a remaining-count"
+            "Showreel of a film studio or production company",
+            "Programme of two or three short films on a festival page",
+            "Product video section with a few alternative cuts"
           ],
-          "whenToUse": "Use it as the last section before the footer. It takes content (headline, lede, action, second link, reassurance, an optional count that counts down when seen) and a two-colour pair; onAction makes the action a button. Variants frame, halves, swallowtail.",
-          "whenNotToUse": "For a call to action that is an email sign-up form use `cortina` or `portero`. For the first screen of a page use a hero such as `parasol`.",
+          "whenToUse": "Use it where the video player itself should carry the page. It takes 1 to 6 films (title, year, length, src video or poster still), plus autoPlay; variants line, single, pair.",
+          "whenNotToUse": "For a background video behind a hero use a plain video hero. For a project list without playback use `handscroll`.",
           "pairsWith": [
-            "cured",
-            "after-rain",
-            "baseline"
+            "gummed",
+            "inlay"
           ],
           "contexts": [
-            "landing",
-            "marketing-site"
+            "portfolio",
+            "marketing-site",
+            "landing"
           ],
           "keywords": [
-            "call to action",
-            "cta",
-            "cta section",
-            "closing section",
-            "sign up",
-            "banner",
-            "countdown",
-            "places left",
-            "conversion"
+            "video",
+            "showreel",
+            "media",
+            "player",
+            "film",
+            "reel",
+            "scrub bar",
+            "portfolio",
+            "playlist",
+            "video section"
           ],
           "triggers": [
             "hover",
+            "click",
+            "drag",
             "load"
           ]
         }
+      }
+    },
+    {
+      "name": "bg-canvas",
+      "type": "registry:lib",
+      "title": "Background canvas",
+      "description": "Shared base of the simple backgrounds: a sized canvas layer under the content, theme-aware colours, eased pointer with ghost hand, shape sprites, still frame for reduced motion.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://reactmotionkit.com/r/fx-runtime.json",
+        "https://reactmotionkit.com/r/shape.json",
+        "https://reactmotionkit.com/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "lib/bg-canvas.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "categories": [
+        "internal"
+      ],
+      "meta": {
+        "tier": "free",
+        "collection": "interface",
+        "needsImage": false,
+        "addedAt": "2026-12-07",
+        "tags": [
+          "background",
+          "canvas",
+          "runtime"
+        ],
+        "tech": [],
+        "presets": [],
+        "keyboard": [],
+        "heavy": false
       }
     },
     {
@@ -541,7 +598,7 @@
             "Landing page where three short lines carry the message"
           ],
           "whenToUse": "Use it for one launch headline of up to three painted lines that fills a section, with the top and bottom bars marked data-wall so the wall reads between them. The pointer carries an oval that shows the same mural in a second colour set, and a press opens it.",
-          "whenNotToUse": "Not for body text, dense data screens or forms, and not for more than three short lines of copy. For a heading inside a product screen use `pop-up-line`.",
+          "whenNotToUse": "Not for body text, dense data screens or forms, and not for more than three short lines of copy. For a heading inside a product screen use `tittle-hop`.",
           "pairsWith": [
             "morphing-navbar",
             "waitlist-ticket"
@@ -868,6 +925,10 @@
             "click",
             "value"
           ]
+        },
+        "sizeBudget": {
+          "bytes": 11900,
+          "reason": "Free since the 2 December catalogue choice (written as Pro, to the 15 kB limit): the figure counts the shared ball, beats, morph and roll, which the tour's travelling spotlight and card use."
         }
       }
     },
@@ -1099,6 +1160,10 @@
             "typing",
             "focus"
           ]
+        },
+        "sizeBudget": {
+          "bytes": 12500,
+          "reason": "Free since the 2 December catalogue choice (written as Pro, to the 15 kB limit): the figure counts the shared pill, morph and beats used by the chips and the list."
         }
       }
     },
@@ -1297,9 +1362,8 @@
             "Dashboard clock to a launch or cutoff"
           ],
           "whenToUse": "Use it for an absolute deadline people act on. One countdown per screen is enough. Server rendering is safe: pass the server's time as now so the first render matches.",
-          "whenNotToUse": "For a date that is days away and changes no decision, write the date. For one door per day use `advent-calendar`.",
+          "whenNotToUse": "For a date that is days away and changes no decision, write the date.",
           "pairsWith": [
-            "advent-calendar",
             "status-badge",
             "fireworks"
           ],
@@ -1393,8 +1457,7 @@
           "whenToUse": "Use it for a release note, a campaign page or a hero where one picture should be seen through the page. image is optional (painted shapes show without it); the cut drifts by itself and follows the pointer.",
           "whenNotToUse": "Too much for dense data screens, forms or long text, since the content is rendered twice and must not rely on ids. For a quiet hero use a plain still image behind the headline.",
           "pairsWith": [
-            "morphing-navbar",
-            "folding-rule"
+            "morphing-navbar"
           ],
           "contexts": [
             "landing",
@@ -1773,6 +1836,10 @@
             "drag",
             "click"
           ]
+        },
+        "sizeBudget": {
+          "bytes": 8900,
+          "reason": "Free since the 2 December catalogue choice (written as Pro, to the 15 kB limit): snap points, drag to dismiss and the nested stack share one file; the figure counts the shared beats."
         }
       }
     },
@@ -1918,6 +1985,41 @@
           "effects",
           "runtime",
           "webgl"
+        ],
+        "tech": [],
+        "presets": [],
+        "keyboard": [],
+        "heavy": false
+      }
+    },
+    {
+      "name": "inflate",
+      "type": "registry:lib",
+      "title": "Inflate",
+      "description": "Turns a flat silhouette (SVG path or word) into a puffed 3D volume of points for particle forms, plus a Hilbert ordering for morphs.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://reactmotionkit.com/r/particle-form.json"
+      ],
+      "files": [
+        {
+          "path": "lib/inflate.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "categories": [
+        "internal"
+      ],
+      "meta": {
+        "tier": "free",
+        "collection": "interface",
+        "needsImage": false,
+        "addedAt": "2026-12-08",
+        "tags": [
+          "particles",
+          "geometry",
+          "runtime"
         ],
         "tech": [],
         "presets": [],
@@ -2170,10 +2272,9 @@
             "Three notes at once in the triptych variant"
           ],
           "whenToUse": "Use it as the testimonials of a warm place with regulars. It takes content.testimonials (quote, name, locker, detail), a title, and a view image; variants pane, triptych, porthole.",
-          "whenNotToUse": "For a quote carousel that can auto-advance use `lane-four`. For testimonials about one shared event (an incident, a launch day) use `s-minus-p`.",
+          "whenNotToUse": "For a quote carousel that can auto-advance use `lane-four`.",
           "pairsWith": [
             "landfall",
-            "blue-peter",
             "baseline"
           ],
           "contexts": [
@@ -2416,10 +2517,100 @@
       }
     },
     {
+      "name": "on-foot",
+      "type": "registry:block",
+      "title": "On foot",
+      "description": "Walking-time map maker, Valparaíso street plan, vermilion ink wicks from the pin",
+      "dependencies": [
+        "@radix-ui/react-slider"
+      ],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://reactmotionkit.com/r/fx-runtime.json",
+        "https://reactmotionkit.com/r/section-runtime.json",
+        "https://reactmotionkit.com/r/use-prefers-reduced-motion.json",
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "components/sections/on-foot.tsx",
+          "type": "registry:component",
+          "target": "components/sections/on-foot.tsx"
+        },
+        {
+          "path": "components/sections/on-foot-plan.ts",
+          "type": "registry:component",
+          "target": "components/sections/on-foot-plan.ts"
+        }
+      ],
+      "categories": [
+        "sections"
+      ],
+      "meta": {
+        "tier": "free",
+        "collection": "sections",
+        "needsImage": false,
+        "mobile": "stack",
+        "section": "hero",
+        "addedAt": "2026-11-12",
+        "tags": [
+          "hero",
+          "webgl"
+        ],
+        "tech": [
+          "canvas"
+        ],
+        "presets": [],
+        "variants": [
+          "streets",
+          "ascensor"
+        ],
+        "keyboard": [],
+        "reducedMotion": "One still reach from the default pin; slider changes cross-fade the ink.",
+        "heavy": true,
+        "ai": {
+          "summary": "Hero section for a mapping or mobility product with a walking-time slider over a street plan",
+          "useCases": [
+            "Top of the landing page of a walking-distance or isochrone map product",
+            "Hero of a city-mobility or real-estate site that sells reach in minutes",
+            "Let a visitor try 5 to 20 minutes on the scale bar before signing up"
+          ],
+          "whenToUse": "Use it as the hero of a mapping, mobility or city product. It takes a content object (brand, legend nav, headline with {minutes}, lede, one action, slider and legend labels), colors and fonts. Variants streets and ascensor; minutes can be controlled.",
+          "whenNotToUse": "The street plan is a fixed drawing of Valparaiso, so it cannot show your own city. For a hero without a map use `parasol`.",
+          "pairsWith": [
+            "overlay",
+            "steep"
+          ],
+          "contexts": [
+            "landing",
+            "marketing-site"
+          ],
+          "keywords": [
+            "hero section",
+            "hero",
+            "map",
+            "walking time",
+            "isochrone",
+            "city",
+            "mobility",
+            "slider",
+            "landing hero",
+            "street plan"
+          ],
+          "triggers": [
+            "hover",
+            "drag",
+            "load",
+            "value"
+          ]
+        }
+      }
+    },
+    {
       "name": "parasol",
       "type": "registry:block",
       "title": "Parasol",
-      "description": "A hero seen from above at two in the afternoon: a café parasol tilts toward the hand and its shadow, whose rim bounds the copy, follows a beat later.",
+      "description": "A hero seen from above at two in the afternoon: a café parasol tilts toward the hand and its shadow, whose rim bounds the copy, slides with it and further.",
       "dependencies": [],
       "devDependencies": [],
       "registryDependencies": [
@@ -2471,8 +2662,7 @@
           "whenNotToUse": "Not for a December campaign with a countdown: use `paper-star`. For a sale hero with discount tiers use `price-dots`.",
           "pairsWith": [
             "dappled",
-            "misted",
-            "blue-peter"
+            "misted"
           ],
           "contexts": [
             "landing",
@@ -2495,6 +2685,43 @@
             "hover"
           ]
         }
+      }
+    },
+    {
+      "name": "particle-form",
+      "type": "registry:lib",
+      "title": "Particle form",
+      "description": "Shared base of the particle shapes: a 3D form drawn as thousands of GPU points that turns toward the hand, with depth cues, theme colours, touch ghost and a still frame for reduced motion.",
+      "dependencies": [],
+      "devDependencies": [],
+      "registryDependencies": [
+        "https://reactmotionkit.com/r/fx-glsl.json",
+        "https://reactmotionkit.com/r/fx-runtime.json",
+        "https://reactmotionkit.com/r/use-prefers-reduced-motion.json"
+      ],
+      "files": [
+        {
+          "path": "lib/particle-form.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "categories": [
+        "internal"
+      ],
+      "meta": {
+        "tier": "free",
+        "collection": "interface",
+        "needsImage": false,
+        "addedAt": "2026-12-08",
+        "tags": [
+          "particles",
+          "webgl",
+          "runtime"
+        ],
+        "tech": [],
+        "presets": [],
+        "keyboard": [],
+        "heavy": false
       }
     },
     {
@@ -2533,100 +2760,6 @@
         "presets": [],
         "keyboard": [],
         "heavy": false
-      }
-    },
-    {
-      "name": "planisphere",
-      "type": "registry:block",
-      "title": "Planisphere",
-      "description": "Observatory booking on a card star wheel: the disc is the date picker, the oval window is the night you book",
-      "dependencies": [],
-      "devDependencies": [],
-      "registryDependencies": [
-        "https://reactmotionkit.com/r/fx-runtime.json",
-        "https://reactmotionkit.com/r/section-runtime.json",
-        "https://reactmotionkit.com/r/use-prefers-reduced-motion.json",
-        "utils"
-      ],
-      "files": [
-        {
-          "path": "components/sections/planisphere.tsx",
-          "type": "registry:component",
-          "target": "components/sections/planisphere.tsx"
-        },
-        {
-          "path": "components/sections/planisphere-sky.ts",
-          "type": "registry:component",
-          "target": "components/sections/planisphere-sky.ts"
-        }
-      ],
-      "categories": [
-        "sections"
-      ],
-      "meta": {
-        "tier": "free",
-        "collection": "sections",
-        "needsImage": false,
-        "mobile": "stack",
-        "section": "contact",
-        "addedAt": "2026-11-12",
-        "tags": [
-          "contact",
-          "webgl"
-        ],
-        "tech": [
-          "canvas"
-        ],
-        "presets": [],
-        "variants": [
-          "sleeve",
-          "day-print",
-          "slot"
-        ],
-        "keyboard": [],
-        "reducedMotion": "The star wheel rests on the chosen night with the sky drawn in full; turning it to another night jumps there without the spin, and the stamp lands without motion.",
-        "heavy": true,
-        "ai": {
-          "summary": "Booking form section where a star wheel is the date picker, for an observatory or night tour",
-          "useCases": [
-            "Booking page of an observatory, dark-sky lodge or night tour",
-            "Pick a night on a wheel and see seats left, Moon phase and the sky",
-            "Hold a place with name, email, guests and a session"
-          ],
-          "whenToUse": "Use it as the booking section of a stargazing page. It takes latitude, longitude, UTC offset, closed weekdays, a placesLeft function, prices, sessions and texts, and onSubmit, which may return a reference. Variants sleeve, day-print and slot.",
-          "whenNotToUse": "The wheel shows the night sky, so it only suits stargazing. For a booking with a few dated slots and an email use `take-one`; for a general contact form use `punched`.",
-          "pairsWith": [
-            "landfall",
-            "morphing-navbar"
-          ],
-          "contexts": [
-            "marketing-site",
-            "landing",
-            "forms"
-          ],
-          "keywords": [
-            "contact form",
-            "booking",
-            "reservation",
-            "date picker",
-            "observatory",
-            "stars",
-            "night tour",
-            "calendar",
-            "wheel",
-            "booking form"
-          ],
-          "triggers": [
-            "drag",
-            "click",
-            "hover",
-            "load"
-          ]
-        },
-        "sizeBudget": {
-          "bytes": 22000,
-          "reason": "Ships the star catalogue, constellation figures, Milky Way and Magellanic Cloud stipple, Moon phase and sidereal-time maths that draw a true sky for any latitude."
-        }
       }
     },
     {
@@ -2797,7 +2930,7 @@
             "Empty state with one big word and an action"
           ],
           "whenToUse": "Use it on a 404, a title page or a release note where one word or number deserves the whole plate. A slow raking light moves across the impression on its own and eases toward the pointer; content you place inside stays readable and focusable.",
-          "whenNotToUse": "Not for long text, dense data screens or forms. For a heading inside a product screen use `pop-up-line`.",
+          "whenNotToUse": "Not for long text, dense data screens or forms. For a heading inside a product screen use `tittle-hop`.",
           "pairsWith": [
             "shimmer-button"
           ],
@@ -3574,6 +3707,10 @@
             "ambient",
             "value"
           ]
+        },
+        "sizeBudget": {
+          "bytes": 8400,
+          "reason": "Free since the 2 December catalogue choice (written as Pro, to the 15 kB limit): the shimmer, the content swap and the shape presets share one file."
         }
       }
     },
@@ -4101,6 +4238,10 @@
             "value",
             "load"
           ]
+        },
+        "sizeBudget": {
+          "bytes": 8700,
+          "reason": "Free since the 2 December catalogue choice (written as Pro, to the 15 kB limit): the seven-piece letter shapes are data in the file."
         }
       }
     },
@@ -4194,7 +4335,7 @@
             "Upload page headline that grows heavier while a file is dragged"
           ],
           "whenToUse": "Use it as the empty state of a media library or first-run screen, with a photo of the future content inside the letters. Hairline letters swell toward Black under the pointer, a press widens the swell; set lift during a drag and full after a drop.",
-          "whenNotToUse": "Not for headings on screens that already hold data, body text or forms. For a heading inside a product screen use `pop-up-line`.",
+          "whenNotToUse": "Not for headings on screens that already hold data, body text or forms. For a heading inside a product screen use `tittle-hop`.",
           "pairsWith": [
             "dropzone",
             "sidebar"
@@ -4469,6 +4610,10 @@
             "click",
             "value"
           ]
+        },
+        "sizeBudget": {
+          "bytes": 12000,
+          "reason": "Free since the 2 December catalogue choice (written as Pro, to the 15 kB limit): the figure counts the checkbox registry dependency and the shared ball and beats used by selection and the guide."
         }
       }
     },

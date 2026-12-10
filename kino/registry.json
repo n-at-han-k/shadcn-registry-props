@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:item",
       "title": "Theme",
-      "description": "Kino's rules for a project's global CSS: the feels that time every motion role, the density tokens that size controls, rows and surfaces, the shape tokens that round their corners, the edge fades' variables, the print rules that print a block marked data-print-page alone, and the success and warning colours. The feels, density and shape are each set with data-feel, data-density or data-shape on the page or on any part of it.",
+      "description": "Kino's rules for a project's global CSS: the feels that time every motion role, the density tokens that size controls, rows and surfaces, the shape tokens that round their corners, the print rules that print a block marked data-print-page alone, and the success and warning colours. The feels, density and shape are each set with data-feel, data-density or data-shape on the page or on any part of it.",
       "css": {
         ":root, [data-feel='crisp']": {
           "--motion-press-duration": "400ms",
@@ -130,30 +130,6 @@
           "--surface-radius-lg": "2rem",
           "--mark-radius-share": "0.5"
         },
-        "@property --scroll-fade-left": {
-          "syntax": "'*'",
-          "inherits": "false"
-        },
-        "@property --scroll-fade-top": {
-          "syntax": "'*'",
-          "inherits": "false"
-        },
-        "@property --scroll-fade-bottom": {
-          "syntax": "'*'",
-          "inherits": "false"
-        },
-        "@property --scroll-fade-right": {
-          "syntax": "'*'",
-          "inherits": "false"
-        },
-        "@property --scroll-fade-start": {
-          "syntax": "'*'",
-          "inherits": "false"
-        },
-        "@property --scroll-fade-end": {
-          "syntax": "'*'",
-          "inherits": "false"
-        },
         "@media print": {
           ":root:has([data-print-page]) body :not([data-print-page], [data-print-page] *, :has([data-print-page]))": {
             "display": "none !important"
@@ -191,6 +167,11 @@
           },
           "[data-print-page] tr, [data-print-page] [data-print-keep]": {
             "break-inside": "avoid"
+          }
+        },
+        "@layer base": {
+          ":is(button, [role='button'])[aria-disabled='true'][aria-disabled], button[aria-readonly='true'][aria-readonly]": {
+            "cursor": "default"
           }
         }
       },
@@ -348,13 +329,48 @@
       "name": "roomy",
       "type": "registry:lib",
       "title": "Roomy",
-      "description": "Whether the screen is wider than a phone, so a part can show less, or open as a bottom sheet, where there is no room.",
+      "description": "Whether the screen is wider than a phone, so a part can show less, or open as a bottom sheet, where there is no room, and whether its main pointer is a mouse.",
       "dependencies": [],
       "files": [
         {
           "path": "registry/lib/roomy.ts",
           "type": "registry:lib",
           "target": "@lib/roomy.ts"
+        }
+      ]
+    },
+    {
+      "name": "focus-within",
+      "type": "registry:lib",
+      "title": "Focus within",
+      "description": "Whether focus is inside an element, followed as it moves.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/focus-within.ts",
+          "type": "registry:lib",
+          "target": "@lib/focus-within.ts"
+        }
+      ]
+    },
+    {
+      "name": "keyboard-dock",
+      "type": "registry:lib",
+      "title": "Keyboard dock",
+      "description": "A bar docked above a phone’s keyboard, such as an editor’s formatting bar: it rises above the keyboard on the layout role, follows at once as the page pans, shows only on a touch screen while focus is inside what it serves, and leaves focus where it is when pressed.",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/focus-within.json",
+        "https://kinoui.com/r/roomy.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/keyboard-dock.tsx",
+          "type": "registry:lib",
+          "target": "@lib/keyboard-dock.tsx"
         }
       ]
     },
@@ -366,6 +382,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/controllable.json",
+        "https://kinoui.com/r/focus-lost.json",
         "https://kinoui.com/r/keys.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roomy.json",
@@ -376,6 +393,20 @@
           "path": "registry/lib/dock.ts",
           "type": "registry:lib",
           "target": "@lib/dock.ts"
+        }
+      ]
+    },
+    {
+      "name": "focus-lost",
+      "type": "registry:lib",
+      "title": "Focus lost",
+      "description": "Whether focus fell from a control a change removed, hid or turned off, so a part hands it to what took its place.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/focus-lost.ts",
+          "type": "registry:lib",
+          "target": "@lib/focus-lost.ts"
         }
       ]
     },
@@ -809,12 +840,29 @@
       ]
     },
     {
+      "name": "client-value",
+      "type": "registry:lib",
+      "title": "Client value",
+      "description": "A value only the browser knows and that doesn't change while the page is open, such as its locale or whether it can pick a colour from the screen: the server's stand-in until the page hydrates, then the browser's.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/client-value.ts",
+          "type": "registry:lib",
+          "target": "@lib/client-value.ts"
+        }
+      ]
+    },
+    {
       "name": "keys",
       "type": "registry:lib",
       "title": "Keys",
       "description": "What a key is called, how each platform draws and orders it (Mod is ⌘ on a Mac and Ctrl elsewhere), what a screen reader says for it, and which keys are held now, from one listener for the whole page; and ui-sdk's shortcuts as a React hook and an `aria-keyshortcuts` ref.",
       "dependencies": [
         "@ui-sdk/core"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/client-value.json"
       ],
       "files": [
         {
@@ -853,6 +901,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/client-value.json",
         "https://kinoui.com/r/number-format.json"
       ],
       "files": [
@@ -967,10 +1016,27 @@
       ]
     },
     {
+      "name": "menu-form",
+      "type": "registry:lib",
+      "title": "Menu form",
+      "description": "The Menu's parts, handed down to a control that draws itself as a menu row, such as a Toolbar item in its More menu.",
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/menu-form.tsx",
+          "type": "registry:lib",
+          "target": "@lib/menu-form.tsx"
+        }
+      ]
+    },
+    {
       "name": "number-format",
       "type": "registry:lib",
       "title": "Number format",
-      "description": "One number formatter for each locale and set of options, made once, so every Kino component writes numbers the same way, and a duration format that writes seconds as 2m 14s wherever a format is taken.",
+      "description": "One number formatter for each locale and set of options, made once, so every Kino component writes numbers the same way, a duration format that writes seconds as 2m 14s wherever a format is taken, and a player’s clock (4:51) with the same time as a screen reader says it.",
       "dependencies": [
         "@ui-sdk/core"
       ],
@@ -1342,6 +1408,38 @@
       ]
     },
     {
+      "name": "prose",
+      "type": "registry:lib",
+      "title": "Prose",
+      "description": "How written text looks in Kino: the classes for a document’s headings, links, inline code, quotes, lists and task items, which the Markdown and the Rich text editor both draw with, so what is written reads as what is shown.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/prose.ts",
+          "type": "registry:lib",
+          "target": "@lib/prose.ts"
+        }
+      ]
+    },
+    {
+      "name": "safe-href",
+      "type": "registry:lib",
+      "title": "Safe href",
+      "description": "A link’s address when a page may open it: web, mail, phone or relative, read as a browser reads it, never `javascript:` or `data:`.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/safe-href.ts",
+          "type": "registry:lib",
+          "target": "@lib/safe-href.ts"
+        }
+      ]
+    },
+    {
       "name": "mark-lights",
       "type": "registry:lib",
       "title": "Mark lights",
@@ -1686,7 +1784,7 @@
       "name": "scroll",
       "type": "registry:lib",
       "title": "Scroll",
-      "description": "What a box that scrolls shows about it: its edges fade while content is hidden past them, a row keeps its picked or focused item in view, an item held at the top while what is above it closes, it takes focus as a named region while its content is larger than it, and a move linked to the page’s scroll. Tabs, the Segmented control, the Accordion, the panels, Table, Scroll area and the Hero blocks share it.",
+      "description": "What a box that scrolls shows about it: which sides hide content past them, a row keeps its picked or focused item in view, an item held at the top while what is above it closes, it takes focus as a named region while its content is larger than it, and a move linked to the page’s scroll. Tabs, the Segmented control, the Accordion, the panels, Table, Scroll area and the Hero blocks share it.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/theme.json",
@@ -1697,6 +1795,23 @@
           "path": "registry/lib/scroll.ts",
           "type": "registry:lib",
           "target": "@lib/scroll.ts"
+        }
+      ]
+    },
+    {
+      "name": "virtual",
+      "type": "registry:lib",
+      "title": "Virtual",
+      "description": "A long list that draws only the rows in view, on UI SDK’s virtualizer, connected while its box is on the page and started again when what it reads changes. The Filter list, the Emoji picker and the Data grid share it.",
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/virtual.ts",
+          "type": "registry:lib",
+          "target": "@lib/virtual.ts"
         }
       ]
     },
@@ -1868,14 +1983,14 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/panel.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/select.json",
         "https://kinoui.com/r/list-rows.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/resize.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/theme.json",
+        "https://kinoui.com/r/virtual.json"
       ],
       "files": [
         {
@@ -2195,7 +2310,6 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/list-rows.json",
         "https://kinoui.com/r/resize.json",
@@ -2482,6 +2596,8 @@
         "https://kinoui.com/r/table.json",
         "https://kinoui.com/r/markdown-parse.json",
         "https://kinoui.com/r/mark-lights.json",
+        "https://kinoui.com/r/prose.json",
+        "https://kinoui.com/r/safe-href.json",
         "https://kinoui.com/r/syntax.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -2614,6 +2730,7 @@
         "https://kinoui.com/r/spinner.json",
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/focus-step.json",
+        "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
@@ -3029,12 +3146,62 @@
       ]
     },
     {
+      "name": "done-mark",
+      "type": "registry:lib",
+      "title": "Done mark",
+      "description": "A success tile whose tick draws once the surface it sits on has come in, for a task done, such as a payment or a booking.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/checkbox.json",
+        "https://kinoui.com/r/icon-tile.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/done-mark.tsx",
+          "type": "registry:lib",
+          "target": "@lib/done-mark.tsx"
+        }
+      ]
+    },
+    {
+      "name": "names",
+      "type": "registry:lib",
+      "title": "Names",
+      "description": "A person’s first name from their whole name, for “Thanks, Maya.”",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/names.ts",
+          "type": "registry:lib",
+          "target": "@lib/names.ts"
+        }
+      ]
+    },
+    {
+      "name": "email",
+      "type": "registry:lib",
+      "title": "Email",
+      "description": "Whether what someone typed reads as an email address, and what a form says when it is missing or doesn’t.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/email.ts",
+          "type": "registry:lib",
+          "target": "@lib/email.ts"
+        }
+      ]
+    },
+    {
       "name": "newsletter",
       "type": "registry:lib",
       "title": "Newsletter",
       "description": "A form that signs an email address up for letters, as the Footer’s newsletter and the Changelog’s release emails do: the box and its button, the wait while it sends, the line that says where the letters will go, and a way back to use another address.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/email.json",
         "https://kinoui.com/r/auth-screen.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/field.json",
@@ -3127,6 +3294,7 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/menu-form.json",
         "https://kinoui.com/r/pill.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/scroll.json",
@@ -3144,7 +3312,7 @@
       "name": "toolbar",
       "type": "registry:component",
       "title": "Toolbar",
-      "description": "Buttons, toggles, groups, menus and a field in one row that Tab reaches once and the arrow keys move through. Each item is the Kino control it names, drawn and moving as it does alone.",
+      "description": "Buttons, toggles, groups, menus and a field in one row that Tab reaches once and the arrow keys move through. Each item is the Kino control it names, drawn and moving as it does alone. Out of room, the row wraps, or its end items leave for a More menu.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -3155,8 +3323,11 @@
         "https://kinoui.com/r/theme.json",
         "https://kinoui.com/r/flow.json",
         "https://kinoui.com/r/input.json",
+        "https://kinoui.com/r/menu.json",
+        "https://kinoui.com/r/menu-form.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/separator.json",
+        "https://kinoui.com/r/spinner.json",
         "https://kinoui.com/r/toggle.json"
       ],
       "files": [
@@ -3545,7 +3716,7 @@
       "name": "table",
       "type": "registry:component",
       "title": "Table",
-      "description": "Rows of records with their numbers lined up, plain or with the data work a list in an app needs: sorting, search, filters, pages, picked rows and hidden columns, in the browser or on a server, through `useTableData`. One highlight glides from row to row, picked rows join into one block, and rows glide to their new places as they are sorted, filtered, added or removed, while the box follows the table’s height. A wide table scrolls sideways and a tall one under a sticky header. A lined variant draws hairlines between rows.",
+      "description": "Rows of records with their numbers lined up, plain or with the data work a list in an app needs: sorting, search, filters, pages, picked rows and hidden columns, in the browser or on a server, through `useTableData`. A tinted band holds the header and the total, with a hairline between rows, framed by the card it sits in, a border of its own, or nothing in a document. One highlight glides from row to row, and rows glide to their new places as they are sorted, filtered, added or removed, while the box follows the table’s height. A wide table scrolls sideways and a tall one under a sticky header.",
       "dependencies": [
         "@ui-sdk/react",
         "class-variance-authority"
@@ -3675,7 +3846,7 @@
       "name": "scroll-area",
       "type": "registry:component",
       "title": "Scroll area",
-      "description": "A box that scrolls with thin scrollbars of its own over its edge, which fade in while the pointer is over it or it scrolls and fade out once it rests. Each edge fades while there is more past it, as the Tabs and Table do, and a Jump to end button can show while the view is away from its end.",
+      "description": "A box that scrolls with thin scrollbars of its own over its edge, which fade in while the pointer is over it or it scrolls and fade out once it rests. A Jump to end button can show while the view is away from its end.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -3798,6 +3969,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/client-value.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/theme.json",
@@ -3992,7 +4164,7 @@
       "name": "slider",
       "type": "registry:component",
       "title": "Slider",
-      "description": "A slider with one thumb or a range of two. The thumb glides to where you press, and its number rises above it while you hover, drag or use the arrow keys.",
+      "description": "A slider with one thumb or a range of two. The thumb glides to where you press, and its number rises above it while you hover, drag or use the arrow keys. A track can show gaps at marks, such as chapters, spans under the value, such as what has loaded, a pill that follows the pointer with the value under it, and a waveform.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core",
@@ -4054,6 +4226,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/client-value.json",
         "https://kinoui.com/r/collapsible.json",
         "https://kinoui.com/r/select.json",
         "https://kinoui.com/r/input.json",
@@ -4241,6 +4414,7 @@
         "https://kinoui.com/r/grip.json",
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/roomy.json",
         "https://kinoui.com/r/sheet-physics.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -4266,7 +4440,6 @@
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/refs.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -4289,7 +4462,6 @@
       "registryDependencies": [
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/cut.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/list-rows.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/popup.json",
@@ -4314,7 +4486,6 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/label.json",
@@ -4370,10 +4541,8 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/filter-list.json",
         "https://kinoui.com/r/popup.json",
-        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/textarea.json"
       ],
       "files": [
@@ -4393,7 +4562,6 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/filter-list.json",
         "https://kinoui.com/r/list-rows.json",
@@ -4401,7 +4569,6 @@
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/swap.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/dialog.json",
         "https://kinoui.com/r/input.json",
@@ -4424,7 +4591,6 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/list-rows.json",
         "https://kinoui.com/r/button.json",
@@ -5053,7 +5219,6 @@
         "https://kinoui.com/r/placeholder.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roll.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/spinner.json",
         "https://kinoui.com/r/theme.json",
         "https://kinoui.com/r/tooltip.json"
@@ -5477,6 +5642,7 @@
       "registryDependencies": [
         "https://kinoui.com/r/glide.json",
         "https://kinoui.com/r/kbd.json",
+        "https://kinoui.com/r/menu-form.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/refs.json"
       ],
@@ -5498,7 +5664,6 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/glide.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/theme.json"
@@ -5526,7 +5691,6 @@
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/refs.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -5571,7 +5735,6 @@
       "registryDependencies": [
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/resize.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/glide.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/popup.json",
@@ -5653,6 +5816,7 @@
       "description": "A sign-in screen built from the ways in your app offers: an email and password a password manager fills and submits, a 6-digit code by email, and Google, GitHub or Apple. When one moves on, the others fold away, and the card takes each step's height.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/email.json",
         "https://kinoui.com/r/icon-tile.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/field.json",
@@ -5705,6 +5869,7 @@
       "description": "A sign-up screen built from the ways in your app offers: a name, an email, a password with its strength and rules, and the terms, checked as each field is left, or Google, GitHub and Apple. Once the account is made, the card asks the person to check their email.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/email.json",
         "https://kinoui.com/r/icon-tile.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/checkbox.json",
@@ -6206,6 +6371,7 @@
       "description": "One customer’s quote at a time, in large type, with the others as faces to pick from; the room the quote takes follows on the layout role.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/names.json",
         "https://kinoui.com/r/controllable.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/section-heading.json",
@@ -6532,7 +6698,6 @@
         "https://kinoui.com/r/consent.json",
         "https://kinoui.com/r/cookie-consent-parts.json",
         "https://kinoui.com/r/panel.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/skeleton.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -6557,7 +6722,6 @@
         "https://kinoui.com/r/cookie-consent-parts.json",
         "https://kinoui.com/r/island.json",
         "https://kinoui.com/r/panel.json",
-        "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/skeleton.json",
         "https://kinoui.com/r/theme.json"
@@ -7282,7 +7446,7 @@
       "name": "calendar-12",
       "type": "registry:example",
       "title": "Calendar: Cancel a change",
-      "description": "Every callback gets ui-sdk’s change details: details.cancel() keeps the value, and onFocusedChange follows the day with focus, to say why a day can’t be picked.",
+      "description": "Every callback gets UI SDK’s change details: details.cancel() keeps the value, and onFocusedChange follows the day with focus, to say why a day can’t be picked.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/avatar.json",
@@ -11190,7 +11354,7 @@
       "name": "image-cropper-5",
       "type": "registry:example",
       "title": "Image cropper: Circle",
-      "description": "With shape=\"circle\" the crop is round, and ui-sdk's cropImage saves it as a PNG with clear corners.",
+      "description": "With shape=\"circle\" the crop is round, and UI SDK's cropImage saves it as a PNG with clear corners.",
       "dependencies": [
         "@ui-sdk/core"
       ],
@@ -14092,7 +14256,7 @@
       "name": "preferences-1",
       "type": "registry:example",
       "title": "Preferences: Appearance settings",
-      "description": "Put <Preferences> at the top of the page with the ready-made colour scheme, density, feel, shape and motion preferences, read each with ui-sdk’s usePreference and change it with its set. Here the card keeps its own, so the rest of the page stays as it is.",
+      "description": "Put <Preferences> at the top of the page with the ready-made colour scheme, density, feel, shape and motion preferences, read each with UI SDK’s usePreference and change it with its set. Here the card keeps its own, so the rest of the page stays as it is.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",
@@ -14119,7 +14283,7 @@
       "name": "preferences-2",
       "type": "registry:example",
       "title": "Preferences: Your own preference",
-      "description": "Make one with ui-sdk’s createPreference and style what it wraps by its attribute, here a list or a grid that stays as it was left.",
+      "description": "Make one with UI SDK’s createPreference and style what it wraps by its attribute, here a list or a grid that stays as it was left.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react",
@@ -14600,7 +14764,7 @@
       "name": "scroll-area-1",
       "type": "registry:example",
       "title": "Scroll area: Default",
-      "description": "Give it a height and it scrolls what is taller. Its scrollbar shows while the pointer is over it, and the bottom edge fades while there is more below.",
+      "description": "Give it a height and it scrolls what is taller. Its scrollbar shows while the pointer is over it or it scrolls.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/avatar.json",
@@ -15143,6 +15307,42 @@
           "path": ".registry-examples/slider-6.tsx",
           "type": "registry:component",
           "target": "@components/slider-6.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider-7",
+      "type": "registry:example",
+      "title": "Slider: Marks, spans and preview",
+      "description": "Pass marks to cut a gap in the track at each, such as where a chapter starts, and spans to draw parts of it lighter under the value, such as what has loaded. With preview, a pill follows the pointer over the track with the value under it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/slider.json",
+        "https://kinoui.com/r/number-format.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/slider-7.tsx",
+          "type": "registry:component",
+          "target": "@components/slider-7.tsx"
+        }
+      ]
+    },
+    {
+      "name": "slider-8",
+      "type": "registry:example",
+      "title": "Slider: Waveform",
+      "description": "Set variant='waveform' and pass levels, the loudness along the sound from 0 to 1, and the track is drawn as bars with a line for the thumb.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/slider.json",
+        "https://kinoui.com/r/number-format.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/slider-8.tsx",
+          "type": "registry:component",
+          "target": "@components/slider-8.tsx"
         }
       ]
     },
@@ -15834,21 +16034,20 @@
       ]
     },
     {
-      "name": "table-7",
+      "name": "table-9",
       "type": "registry:example",
-      "title": "Table: Lined",
-      "description": "variant=\"lined\" draws a hairline between rows and a square highlight, for dense records read across.",
+      "title": "Table: Own frame",
+      "description": "frame=\"own\" gives a table that stands alone, as in an answer or a page of docs, a border and corners of its own.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/avatar.json",
-        "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/table.json"
       ],
       "files": [
         {
-          "path": ".registry-examples/table-7.tsx",
+          "path": ".registry-examples/table-9.tsx",
           "type": "registry:component",
-          "target": "@components/table-7.tsx"
+          "target": "@components/table-9.tsx"
         }
       ]
     },
@@ -16275,7 +16474,7 @@
       "name": "tabs-8",
       "type": "registry:example",
       "title": "Tabs: More tabs than fit",
-      "description": "A list wider than its column scrolls. An edge fades while tabs are hidden past it.",
+      "description": "A list wider than its column scrolls, and the picked or focused tab scrolls into view.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/tabs.json"
@@ -17100,7 +17299,7 @@
       "name": "toolbar-1",
       "type": "registry:example",
       "title": "Toolbar: Default",
-      "description": "A Toggle group, a group of buttons, a toggle, a menu and a field in one row. Each looks and moves as it does on its own.",
+      "description": "A Toggle group, a group of buttons, a toggle and a menu in one row. Each looks and moves as it does on its own.",
       "dependencies": [
         "lucide-react"
       ],
@@ -17180,6 +17379,28 @@
           "path": ".registry-examples/toolbar-4.tsx",
           "type": "registry:component",
           "target": "@components/toolbar-4.tsx"
+        }
+      ]
+    },
+    {
+      "name": "toolbar-5",
+      "type": "registry:example",
+      "title": "Toolbar: More menu",
+      "description": "With overflow=\"menu\", the tools that don’t fit leave for a More menu at the end, from the last, and come back as the row grows. Each is a menu row there: a toggle a checkbox, a button an item.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/avatar.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/toggle.json",
+        "https://kinoui.com/r/toolbar.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/toolbar-5.tsx",
+          "type": "registry:component",
+          "target": "@components/toolbar-5.tsx"
         }
       ]
     },

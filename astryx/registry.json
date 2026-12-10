@@ -9177,7 +9177,7 @@
       "name": "example-app-shell-with-banner",
       "type": "registry:block",
       "title": "AppShell — With Banner",
-      "description": "Full layout with TopNav, SideNav, and a dismissable info banner between the nav and content.",
+      "description": "Full layout with TopNav, SideNav, and a dismissable info banner above the top nav.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -11600,7 +11600,7 @@
       "name": "example-card-callout",
       "type": "registry:block",
       "title": "Card — Callout",
-      "description": "Muted-variant cards for tips, notes, or supplementary information. Use when content should be visually distinct but not prominent. The muted variant uses a wash background instead of the elevated default, making it feel recessed rather than raised. Works well in sidebars, help panels, or inline callouts.",
+      "description": "Muted-variant cards for tips, notes, or supplementary information. Use when content should be visually distinct but not prominent. The muted variant uses the muted background instead of the default card background, so it reads as recessed. Works well in sidebars, help panels, or inline callouts.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -11690,7 +11690,7 @@
       "name": "example-card-layout",
       "type": "registry:block",
       "title": "Card — Layout",
-      "description": "A card with a structured header, content area, and footer with action buttons. Use for forms, dialogs, or settings panels that need clear sections. Pair Card with Layout to get automatic dividers between header, content, and footer. The footer aligns actions to the right by default.",
+      "description": "A card with a structured header, content area, and footer with action buttons. Use for forms, dialogs, or settings panels that need clear sections. Pair Card with Layout for the sections. Set hasDivider on LayoutHeader and LayoutFooter to draw dividers, and align footer actions to the end with HStack hAlign=\"end\".",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -12139,8 +12139,12 @@
         "category": "components/ChatComposer",
         "componentsUsed": [
           "ChatComposer",
+          "Button",
+          "DropdownMenu",
+          "Icon",
           "Layout",
-          "Text"
+          "Text",
+          "Toast"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -12616,6 +12620,142 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-chat-dictation-button-in-composer",
+      "type": "registry:block",
+      "title": "ChatDictationButton — In Composer",
+      "description": "Dictation button placed in the sendActions slot of a chat composer. Shows the recommended integration point for voice input alongside the send button.",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-chat-dictation-button-in-composer/ChatDictationDictationInComposer.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/ChatDictationDictationInComposer.tsx"
+        },
+        {
+          "path": "registry/example-chat-dictation-button-in-composer/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-chat-dictation-button-in-composer.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/chat-dictation/button-in-composer",
+        "aliases": [],
+        "exampleFor": "ChatDictation",
+        "category": "components/ChatDictation",
+        "componentsUsed": [
+          "ChatDictationButton",
+          "ChatComposer",
+          "Layout",
+          "Text"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-chat-dictation-button-in-composer.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-chat-dictation-button-sizes",
+      "type": "registry:block",
+      "title": "ChatDictationButton — Sizes",
+      "description": "Small and medium dictation buttons side by side. Use small in compact composer densities and medium for standard layouts.",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-chat-dictation-button-sizes/ChatDictationSizes.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/ChatDictationSizes.tsx"
+        },
+        {
+          "path": "registry/example-chat-dictation-button-sizes/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-chat-dictation-button-sizes.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/chat-dictation/button-sizes",
+        "aliases": [],
+        "exampleFor": "ChatDictation",
+        "category": "components/ChatDictation",
+        "componentsUsed": [
+          "ChatDictationButton",
+          "Layout",
+          "Text"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-chat-dictation-button-sizes.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-chat-dictation-button-states",
+      "type": "registry:block",
+      "title": "ChatDictationButton — States",
+      "description": "Dictation button in idle, listening, and speaking states side by side. Shows the three visual phases of a voice input interaction.",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-chat-dictation-button-states/ChatDictationDictationStates.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/ChatDictationDictationStates.tsx"
+        },
+        {
+          "path": "registry/example-chat-dictation-button-states/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-chat-dictation-button-states.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/chat-dictation/button-states",
+        "aliases": [],
+        "exampleFor": "ChatDictation",
+        "category": "components/ChatDictation",
+        "componentsUsed": [
+          "ChatDictationButton",
+          "Layout",
+          "Text"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-chat-dictation-button-states.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "example-chat-tool-calls-expandable",
       "type": "registry:block",
       "title": "ChatToolCalls — Expandable",
@@ -12839,7 +12979,7 @@
       "name": "example-checkbox-input-status",
       "type": "registry:block",
       "title": "CheckboxInput — Status",
-      "description": "Checkboxes with error, warning, and success validation messages. Use the status prop to show feedback after form validation: errors block submission, warnings inform, and success confirms.",
+      "description": "Checkboxes with error, warning, and success validation messages. Use the status prop to show feedback after form validation: an error marks the box invalid (aria-invalid), a warning informs, and success confirms. Status does not block submission; check the value yourself, or use isRequired for a box that must be checked.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -13504,7 +13644,7 @@
       "name": "example-code-text-sizes",
       "type": "registry:block",
       "title": "Code — Text Sizes",
-      "description": "Inline code rendered inside heading, body, supporting, and label text. Code automatically matches the font size of its parent text element.",
+      "description": "Inline code rendered inside heading, body, supporting, and label text. With size=\"inherit\", Code matches the font size and line height of its parent text element.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -14371,7 +14511,7 @@
       "name": "example-complex-selector-deadline-picker",
       "type": "registry:block",
       "title": "Complex Selector — Deadline Picker",
-      "description": "A multi-step deadline field: pick a preset like Today or Next week, or switch to a custom date and time before applying. The popup stays open until the user commits, so the content owns the Apply action.",
+      "description": "A multi-step deadline field: pick a preset like Today or Next week, or switch to a custom date and time before applying. Edits stay in a draft until Apply commits them and closes the popup; dismissing the popup discards them.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -14886,8 +15026,7 @@
         "category": "components/DateInput",
         "componentsUsed": [
           "DateInput",
-          "Layout",
-          "Text"
+          "Layout"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -15846,53 +15985,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "example-dropdown-menu-adaptive-presentation",
-      "type": "registry:block",
-      "title": "DropdownMenu — Adaptive presentation",
-      "description": "Chooses a bottom sheet for compact touch surfaces and an anchored popover otherwise. The media query is product policy, while DropdownMenu owns both presentations.",
-      "author": "Astryx",
-      "dependencies": [
-        "@astryxdesign/core@0.7.22",
-        "@heroicons/react@2.2.0",
-        "@stylexjs/stylex@0.19.1"
-      ],
-      "css": {
-        "@import \"@astryxdesign/core/reset.css\"": {},
-        "@import \"@astryxdesign/core/astryx.css\"": {}
-      },
-      "files": [
-        {
-          "path": "registry/example-dropdown-menu-adaptive-presentation/DropdownMenuBottomSheet.tsx",
-          "type": "registry:block",
-          "target": "components/astryx/examples/DropdownMenuBottomSheet.tsx"
-        },
-        {
-          "path": "registry/example-dropdown-menu-adaptive-presentation/astryx-receipt.json",
-          "type": "registry:file",
-          "target": "components/astryx/examples/.astryx/example-dropdown-menu-adaptive-presentation.json"
-        }
-      ],
-      "astryx": {
-        "kind": "example",
-        "path": "examples/dropdown-menu/adaptive-presentation",
-        "aliases": [],
-        "exampleFor": "DropdownMenu",
-        "category": "components/DropdownMenu",
-        "componentsUsed": [
-          "DropdownMenu",
-          "Stack",
-          "Text",
-          "useMediaQuery"
-        ],
-        "precompiledStylex": false,
-        "receipt": {
-          "schemaVersion": 2,
-          "target": "components/astryx/examples/.astryx/example-dropdown-menu-adaptive-presentation.json"
-        }
-      }
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "example-dropdown-menu-disabled",
       "type": "registry:block",
       "title": "DropdownMenu — Disabled",
@@ -16076,6 +16168,55 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-dropdown-menu-presentation-by-media-query",
+      "type": "registry:block",
+      "title": "DropdownMenu — Presentation by media query",
+      "description": "Runs its own media query and passes presentation=\"bottom-sheet\" on compact touch surfaces and presentation=\"popover\" otherwise. presentation=\"adaptive\" makes this choice built in; use your own query like this one only when product policy needs a different rule.",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@heroicons/react@2.2.0",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-dropdown-menu-presentation-by-media-query/DropdownMenuBottomSheet.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/DropdownMenuBottomSheet.tsx"
+        },
+        {
+          "path": "registry/example-dropdown-menu-presentation-by-media-query/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-dropdown-menu-presentation-by-media-query.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/dropdown-menu/presentation-by-media-query",
+        "aliases": [
+          "examples/dropdown-menu/adaptive-presentation"
+        ],
+        "exampleFor": "DropdownMenu",
+        "category": "components/DropdownMenu",
+        "componentsUsed": [
+          "DropdownMenu",
+          "Stack",
+          "Text",
+          "useMediaQuery"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-dropdown-menu-presentation-by-media-query.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "example-dropdown-menu-sections",
       "type": "registry:block",
       "title": "DropdownMenu — Sections",
@@ -16124,7 +16265,7 @@
       "name": "example-dropdown-menu-submenu",
       "type": "registry:block",
       "title": "DropdownMenu — Submenu",
-      "description": "Action menu with a nested submenu. Hover or Right arrow opens the flyout; Left arrow / Escape closes it. Use to group related destinations or secondary actions without crowding the top level.",
+      "description": "Action menu with a nested submenu. Hover, Right arrow, Enter or Space opens the flyout; Left arrow / Escape closes it. When a compact touch display (a narrow or short viewport with a coarse pointer) opened the menu, the submenu drills in with a Back row instead of a flyout. Use to group related destinations or secondary actions without crowding the top level.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -16247,7 +16388,6 @@
         "componentsUsed": [
           "EmptyState",
           "Button",
-          "Layout",
           "Icon"
         ],
         "precompiledStylex": false,
@@ -16306,51 +16446,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "example-field-description",
-      "type": "registry:block",
-      "title": "Field — Description",
-      "description": "Fields with helper text below the label. Use descriptions to explain format requirements, constraints, or what happens with the data, like \"At least 8 characters\" or \"We will send a confirmation link\".",
-      "author": "Astryx",
-      "dependencies": [
-        "@astryxdesign/core@0.7.22",
-        "@stylexjs/stylex@0.19.1"
-      ],
-      "css": {
-        "@import \"@astryxdesign/core/reset.css\"": {},
-        "@import \"@astryxdesign/core/astryx.css\"": {}
-      },
-      "files": [
-        {
-          "path": "registry/example-field-description/FieldWithDescription.tsx",
-          "type": "registry:block",
-          "target": "components/astryx/examples/FieldWithDescription.tsx"
-        },
-        {
-          "path": "registry/example-field-description/astryx-receipt.json",
-          "type": "registry:file",
-          "target": "components/astryx/examples/.astryx/example-field-description.json"
-        }
-      ],
-      "astryx": {
-        "kind": "example",
-        "path": "examples/field/description",
-        "aliases": [],
-        "exampleFor": "Field",
-        "category": "components/Field",
-        "componentsUsed": [
-          "TextInput",
-          "Layout",
-          "Text"
-        ],
-        "precompiledStylex": false,
-        "receipt": {
-          "schemaVersion": 2,
-          "target": "components/astryx/examples/.astryx/example-field-description.json"
-        }
-      }
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "example-field-label-basic",
       "type": "registry:block",
       "title": "FieldLabel — Basic",
@@ -16396,51 +16491,6 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "example-field-required-optional",
-      "type": "registry:block",
-      "title": "Field — Required & Optional",
-      "description": "Required and optional field indicators side by side. Use isRequired on fields the user must fill in, and isOptional to clarify which fields can be skipped.",
-      "author": "Astryx",
-      "dependencies": [
-        "@astryxdesign/core@0.7.22",
-        "@stylexjs/stylex@0.19.1"
-      ],
-      "css": {
-        "@import \"@astryxdesign/core/reset.css\"": {},
-        "@import \"@astryxdesign/core/astryx.css\"": {}
-      },
-      "files": [
-        {
-          "path": "registry/example-field-required-optional/FieldRequired.tsx",
-          "type": "registry:block",
-          "target": "components/astryx/examples/FieldRequired.tsx"
-        },
-        {
-          "path": "registry/example-field-required-optional/astryx-receipt.json",
-          "type": "registry:file",
-          "target": "components/astryx/examples/.astryx/example-field-required-optional.json"
-        }
-      ],
-      "astryx": {
-        "kind": "example",
-        "path": "examples/field/required-optional",
-        "aliases": [],
-        "exampleFor": "Field",
-        "category": "components/Field",
-        "componentsUsed": [
-          "TextInput",
-          "Layout",
-          "Text"
-        ],
-        "precompiledStylex": false,
-        "receipt": {
-          "schemaVersion": 2,
-          "target": "components/astryx/examples/.astryx/example-field-required-optional.json"
-        }
-      }
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "example-field-status-basic",
       "type": "registry:block",
       "title": "FieldStatus — Basic",
@@ -16480,50 +16530,6 @@
         "receipt": {
           "schemaVersion": 2,
           "target": "components/astryx/examples/.astryx/example-field-status-basic.json"
-        }
-      }
-    },
-    {
-      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "example-field-validation-states",
-      "type": "registry:block",
-      "title": "Field — Validation States",
-      "description": "All three validation states: error, warning, and success. Use error for invalid input, warning for potential issues like reserved names, and success to confirm valid entries like API keys.",
-      "author": "Astryx",
-      "dependencies": [
-        "@astryxdesign/core@0.7.22",
-        "@stylexjs/stylex@0.19.1"
-      ],
-      "css": {
-        "@import \"@astryxdesign/core/reset.css\"": {},
-        "@import \"@astryxdesign/core/astryx.css\"": {}
-      },
-      "files": [
-        {
-          "path": "registry/example-field-validation-states/FieldStatusVariants.tsx",
-          "type": "registry:block",
-          "target": "components/astryx/examples/FieldStatusVariants.tsx"
-        },
-        {
-          "path": "registry/example-field-validation-states/astryx-receipt.json",
-          "type": "registry:file",
-          "target": "components/astryx/examples/.astryx/example-field-validation-states.json"
-        }
-      ],
-      "astryx": {
-        "kind": "example",
-        "path": "examples/field/validation-states",
-        "aliases": [],
-        "exampleFor": "Field",
-        "category": "components/Field",
-        "componentsUsed": [
-          "TextInput",
-          "Layout"
-        ],
-        "precompiledStylex": false,
-        "receipt": {
-          "schemaVersion": 2,
-          "target": "components/astryx/examples/.astryx/example-field-validation-states.json"
         }
       }
     },
@@ -16983,7 +16989,7 @@
       "name": "example-heading-card-grid",
       "type": "registry:block",
       "title": "Heading — Card Grid",
-      "description": "Responsive card grid with truncated headings and descriptions for uniform layout",
+      "description": "A card with a heading and a description clamped to two lines.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -17207,7 +17213,7 @@
       "name": "example-hover-card-profile-preview",
       "type": "registry:block",
       "title": "HoverCard — Profile Preview",
-      "description": "Shows a user profile summary on hover with name, role, and bio. Use on usernames, avatars, or mentions to let users preview a profile without navigating away.",
+      "description": "Shows a user profile summary on hover with avatar, handle, bio, and join date. Use on usernames, avatars, or mentions to let users preview a profile without navigating away.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -17238,7 +17244,9 @@
         "category": "components/HoverCard",
         "componentsUsed": [
           "HoverCard",
+          "Avatar",
           "Button",
+          "Icon",
           "Layout",
           "Text"
         ],
@@ -20325,8 +20333,7 @@
         "exampleFor": "MultiSelector",
         "category": "components/MultiSelector",
         "componentsUsed": [
-          "MultiSelector",
-          "Center"
+          "MultiSelector"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -20370,7 +20377,6 @@
         "category": "components/MultiSelector",
         "componentsUsed": [
           "MultiSelector",
-          "Center",
           "VStack"
         ],
         "precompiledStylex": false,
@@ -20459,8 +20465,7 @@
         "exampleFor": "MultiSelector",
         "category": "components/MultiSelector",
         "componentsUsed": [
-          "MultiSelector",
-          "Center"
+          "MultiSelector"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -20503,8 +20508,7 @@
         "exampleFor": "MultiSelector",
         "category": "components/MultiSelector",
         "componentsUsed": [
-          "MultiSelector",
-          "Center"
+          "MultiSelector"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -20592,8 +20596,7 @@
         "exampleFor": "NumberInput",
         "category": "components/NumberInput",
         "componentsUsed": [
-          "NumberInput",
-          "Center"
+          "NumberInput"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -20636,8 +20639,7 @@
         "exampleFor": "NumberInput",
         "category": "components/NumberInput",
         "componentsUsed": [
-          "NumberInput",
-          "Center"
+          "NumberInput"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -20681,8 +20683,7 @@
         "category": "components/NumberInput",
         "componentsUsed": [
           "NumberInput",
-          "VStack",
-          "Center"
+          "VStack"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -20725,8 +20726,7 @@
         "exampleFor": "NumberInput",
         "category": "components/NumberInput",
         "componentsUsed": [
-          "NumberInput",
-          "Center"
+          "NumberInput"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -21783,7 +21783,6 @@
         "category": "components/ProgressBar",
         "componentsUsed": [
           "ProgressBar",
-          "Center",
           "VStack",
           "Text"
         ],
@@ -21828,8 +21827,7 @@
         "exampleFor": "ProgressBar",
         "category": "components/ProgressBar",
         "componentsUsed": [
-          "ProgressBar",
-          "Center"
+          "ProgressBar"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -21873,7 +21871,6 @@
         "category": "components/ProgressBar",
         "componentsUsed": [
           "ProgressBar",
-          "Center",
           "VStack"
         ],
         "precompiledStylex": false,
@@ -21917,8 +21914,7 @@
         "exampleFor": "ProgressBar",
         "category": "components/ProgressBar",
         "componentsUsed": [
-          "ProgressBar",
-          "Center"
+          "ProgressBar"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -22908,8 +22904,7 @@
         "exampleFor": "Selector",
         "category": "components/Selector",
         "componentsUsed": [
-          "Selector",
-          "Center"
+          "Selector"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -22997,8 +22992,7 @@
         "exampleFor": "Selector",
         "category": "components/Selector",
         "componentsUsed": [
-          "Selector",
-          "Center"
+          "Selector"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -23134,7 +23128,6 @@
         "category": "components/Selector",
         "componentsUsed": [
           "Selector",
-          "Center",
           "VStack"
         ],
         "precompiledStylex": false,
@@ -23374,7 +23367,7 @@
       "name": "example-side-nav-nested-items",
       "type": "registry:block",
       "title": "SideNav — Nested Items",
-      "description": "Side navigation with collapsible nested items for settings or hierarchical menus.",
+      "description": "Side navigation with collapsible nested items for settings or hierarchical menus. An item with children is collapsible by default and starts expanded, so no collapsible prop is needed.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -23713,8 +23706,7 @@
         "category": "components/Slider",
         "componentsUsed": [
           "Slider",
-          "VStack",
-          "Center"
+          "VStack"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -24219,7 +24211,7 @@
       "name": "example-step-indicator",
       "type": "registry:block",
       "title": "Step — Indicator",
-      "description": "Everything the indicator prop accepts: the auto default, an always-number badge, a custom ReactNode, and none, each on its own completed Step so the prop is the only difference between them. Every variant occupies the same 16px box, so a step swapping its number for a check as it completes never shifts the label beside it. The last cell shows that a custom node can be live rather than static: a Spinner on a step that is in progress, shaded `inherit` so it picks up the step's own tint like any other glyph.",
+      "description": "Everything the indicator prop accepts: the auto default, an always-number badge, a custom ReactNode, and none, each on its own completed Step so the prop is the only difference between them. The auto, number and custom indicators share one 16px box, so a step swapping its number for a check as it completes never shifts the label beside it; none removes the indicator and its gutter, so that label starts at the edge of the step. The last cell shows that a custom node can be live rather than static: a Spinner on a step that is in progress, shaded `inherit` so it picks up the step's own tint like any other glyph.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -25646,7 +25638,7 @@
       "name": "example-table-sortable-columns",
       "type": "registry:block",
       "title": "Table — Sortable Columns",
-      "description": "Table with sortable columns, click headers to sort ascending or descending.",
+      "description": "Table with sortable columns. It opens sorted by name. Each click on a header moves that column through ascending, descending and unsorted.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -25732,7 +25724,7 @@
       "name": "example-text-area-character-count",
       "type": "registry:block",
       "title": "TextArea — Character Count",
-      "description": "Textareas with maxLength and a live character counter. The counter turns red when the limit is exceeded.",
+      "description": "A textarea with maxLength and a live character counter. Type past the limit to see the counter turn red.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -25775,7 +25767,7 @@
       "name": "example-text-area-icon",
       "type": "registry:block",
       "title": "TextArea — Icon",
-      "description": "Textareas with a leading icon that hints at the expected content, like a chat bubble for messages or a pencil for notes.",
+      "description": "A textarea with a leading icon that hints at the expected content, like a pencil for notes.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -25907,7 +25899,7 @@
       "name": "example-text-colors",
       "type": "registry:block",
       "title": "Text — Colors",
-      "description": "All text color options (primary, secondary, disabled, placeholder, active) applied to body text to show their intended use.",
+      "description": "Text color options (primary, secondary, accent, disabled, placeholder) applied to body text to show their intended use.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26035,6 +26027,53 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-text-input-description",
+      "type": "registry:block",
+      "title": "TextInput — Description",
+      "description": "Fields with helper text below the label. Use descriptions to explain format requirements, constraints, or what happens with the data, like \"At least 8 characters\" or \"We will send a confirmation link\".",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-text-input-description/FieldWithDescription.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/FieldWithDescription.tsx"
+        },
+        {
+          "path": "registry/example-text-input-description/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-text-input-description.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/text-input/description",
+        "aliases": [
+          "examples/field/description"
+        ],
+        "exampleFor": "TextInput",
+        "category": "components/Field",
+        "componentsUsed": [
+          "TextInput",
+          "Layout",
+          "Text"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-text-input-description.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
       "name": "example-text-input-icon",
       "type": "registry:block",
       "title": "TextInput — Icon",
@@ -26075,6 +26114,53 @@
         "receipt": {
           "schemaVersion": 2,
           "target": "components/astryx/examples/.astryx/example-text-input-icon.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-text-input-required-optional",
+      "type": "registry:block",
+      "title": "TextInput — Required & Optional",
+      "description": "Required and optional field indicators side by side. Use isRequired on fields the user must fill in, and isOptional to clarify which fields can be skipped.",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-text-input-required-optional/FieldRequired.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/FieldRequired.tsx"
+        },
+        {
+          "path": "registry/example-text-input-required-optional/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-text-input-required-optional.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/text-input/required-optional",
+        "aliases": [
+          "examples/field/required-optional"
+        ],
+        "exampleFor": "TextInput",
+        "category": "components/Field",
+        "componentsUsed": [
+          "TextInput",
+          "Layout",
+          "Text"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-text-input-required-optional.json"
         }
       }
     },
@@ -26172,7 +26258,7 @@
       "name": "example-text-input-states",
       "type": "registry:block",
       "title": "TextInput — States",
-      "description": "Error, warning, and success validation states with status messages. Use to show users what went wrong and how to fix it.",
+      "description": "Error, warning, and success statuses with messages, an error without a message, and disabled and loading fields. Use status messages to show users what went wrong and how to fix it.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26216,7 +26302,7 @@
       "name": "example-text-input-status-variant",
       "type": "registry:block",
       "title": "TextInput — Status variant",
-      "description": "The statusVariant prop controls whether the status message is attached to the bordered input (default, overlapping directly below) or detached from it (floating below as a separate element with spacing).",
+      "description": "The statusVariant prop controls whether the status message is attached to the bordered input (default, overlapping directly below) or detached from it (floating below as a separate element with spacing). A third value, tooltip, moves the message into a tooltip on the status icon.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26261,7 +26347,7 @@
       "name": "example-text-input-types",
       "type": "registry:block",
       "title": "TextInput — Types",
-      "description": "Text, password, and email types plus field-level features: tooltip, required, optional, description, disabled, and loading.",
+      "description": "Text, password, and email types plus field-level features: tooltip, required, optional, and description.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26297,6 +26383,52 @@
         "receipt": {
           "schemaVersion": 2,
           "target": "components/astryx/examples/.astryx/example-text-input-types.json"
+        }
+      }
+    },
+    {
+      "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+      "name": "example-text-input-validation-states",
+      "type": "registry:block",
+      "title": "TextInput — Validation States",
+      "description": "All three validation states: error, warning, and success. Use error for invalid input, warning for potential issues like reserved names, and success to confirm valid entries like API keys.",
+      "author": "Astryx",
+      "dependencies": [
+        "@astryxdesign/core@0.7.22",
+        "@stylexjs/stylex@0.19.1"
+      ],
+      "css": {
+        "@import \"@astryxdesign/core/reset.css\"": {},
+        "@import \"@astryxdesign/core/astryx.css\"": {}
+      },
+      "files": [
+        {
+          "path": "registry/example-text-input-validation-states/FieldStatusVariants.tsx",
+          "type": "registry:block",
+          "target": "components/astryx/examples/FieldStatusVariants.tsx"
+        },
+        {
+          "path": "registry/example-text-input-validation-states/astryx-receipt.json",
+          "type": "registry:file",
+          "target": "components/astryx/examples/.astryx/example-text-input-validation-states.json"
+        }
+      ],
+      "astryx": {
+        "kind": "example",
+        "path": "examples/text-input/validation-states",
+        "aliases": [
+          "examples/field/validation-states"
+        ],
+        "exampleFor": "TextInput",
+        "category": "components/Field",
+        "componentsUsed": [
+          "TextInput",
+          "Layout"
+        ],
+        "precompiledStylex": false,
+        "receipt": {
+          "schemaVersion": 2,
+          "target": "components/astryx/examples/.astryx/example-text-input-validation-states.json"
         }
       }
     },
@@ -26348,7 +26480,7 @@
       "name": "example-text-types",
       "type": "registry:block",
       "title": "Text — Types",
-      "description": "All 5 semantic text types (body, large, label, supporting, code) with their default styling from the theme.",
+      "description": "The five body-scale text types (body, large, label, supporting, code) with their default styling from the theme, plus strikethrough and tabular numbers.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26669,7 +26801,7 @@
       "name": "example-thumbnail-disabled",
       "type": "registry:block",
       "title": "Thumbnail — Disabled",
-      "description": "Thumbnails in the disabled state with reduced opacity. The open and remove buttons stay focusable and announced as disabled, and call nothing.",
+      "description": "Thumbnails in the disabled state with reduced opacity. The remove buttons stay focusable and announced as disabled, and call nothing.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26714,7 +26846,7 @@
       "name": "example-thumbnail-gallery",
       "type": "registry:block",
       "title": "Thumbnail — Gallery",
-      "description": "A row of clickable thumbnails with labels that open a detail view. Use for image attachment lists where users need to preview and manage uploads.",
+      "description": "A row of clickable, removable thumbnails with labels; clicking one reports which was selected. Use for image attachment lists where users need to preview and manage uploads.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26759,7 +26891,7 @@
       "name": "example-thumbnail-removable",
       "type": "registry:block",
       "title": "Thumbnail — Removable",
-      "description": "Thumbnails with a remove button overlay. The close button uses APCA luminance detection to stay visible on both dark and light images.",
+      "description": "Thumbnails with a remove button overlay. The close button sits on a fixed overlay scrim, so it stays visible on dark and light images.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26893,7 +27025,7 @@
       "name": "example-time-input-formats",
       "type": "registry:block",
       "title": "TimeInput — Formats",
-      "description": "12-hour, 24-hour, and seconds formats side by side. Use 12h for US-centric UIs, 24h for international or technical contexts, and seconds for precise timing.",
+      "description": "24-hour and with-seconds formats side by side. Use hourFormat='24h' only when the field needs a fixed format, such as a technical context (otherwise the field follows the locale's hour cycle), and hasSeconds for precise timing.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -26982,7 +27114,7 @@
       "name": "example-time-input-states",
       "type": "registry:block",
       "title": "TimeInput — States",
-      "description": "Default, disabled, error, warning, and success states. Use status messages to give users clear feedback about their time selection.",
+      "description": "Disabled, error, warning, and success states. Use status messages to give users clear feedback about their time selection.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -27205,7 +27337,7 @@
       "name": "example-timestamp-colors",
       "type": "registry:block",
       "title": "Timestamp — Colors",
-      "description": "Timestamp rendered in each available color variant: primary, secondary, disabled, and active.",
+      "description": "Timestamp rendered in the primary, secondary, disabled, and accent colors.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -27250,7 +27382,7 @@
       "name": "example-timestamp-formats",
       "type": "registry:block",
       "title": "Timestamp — Formats",
-      "description": "All display formats side by side: date, date_time, time, and their system equivalents. Use date and date_time for user-facing UI, system variants for logs and dev tools.",
+      "description": "Absolute display formats side by side: date, date_long, date_weekday, date_time, time, and the system_* variants. Use date and date_time for user-facing UI, system variants for logs and dev tools.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -28354,7 +28486,7 @@
       "name": "example-tokenizer-max-entries",
       "type": "registry:block",
       "title": "Tokenizer — Max Entries",
-      "description": "Tokenizer with a maximum selection limit. The input hides automatically when the limit is reached, preventing further additions.",
+      "description": "Tokenizer with a maximum selection limit. At the limit the input is visually hidden but stays focusable, so no more items can be added and Backspace still removes the last token.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -28585,7 +28717,7 @@
       "name": "example-toolbar-sizes",
       "type": "registry:block",
       "title": "Toolbar — Sizes",
-      "description": "Small, medium, and large toolbars side by side. The size prop cascades to child buttons and inputs automatically. Use small in dense UIs like cards, medium for most cases, and large for spacious layouts.",
+      "description": "Small, medium, and large toolbars stacked one above the other. The size prop cascades to child buttons and inputs automatically. Use small in dense UIs like cards, medium for most cases, and large for spacious layouts.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -28791,7 +28923,7 @@
       "name": "example-tooltip-hook-usage",
       "type": "registry:block",
       "title": "Tooltip — Hook Usage",
-      "description": "Tooltip using the useTooltip hook for programmatic control.",
+      "description": "The useTooltip hook wired to a custom trigger without the Tooltip wrapper: the hook supplies the ref, aria-describedby and the rendered tooltip.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -28820,7 +28952,6 @@
         "exampleFor": "Tooltip",
         "category": "components/Tooltip",
         "componentsUsed": [
-          "Tooltip",
           "Button",
           "Center"
         ],
@@ -28912,7 +29043,10 @@
         "componentsUsed": [
           "TopNav",
           "NavIcon",
-          "Button"
+          "Button",
+          "TopNavHeading",
+          "TopNavItem",
+          "Icon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -28958,7 +29092,10 @@
         "componentsUsed": [
           "TopNav",
           "NavIcon",
-          "Button"
+          "Button",
+          "TopNavHeading",
+          "TopNavItem",
+          "Icon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -29051,7 +29188,10 @@
           "TopNav",
           "TopNavMenu",
           "NavIcon",
-          "Button"
+          "Button",
+          "TopNavHeading",
+          "TopNavItem",
+          "Icon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -29110,7 +29250,7 @@
       "name": "example-top-nav-mega-menu",
       "type": "registry:block",
       "title": "TopNav — Mega Menu",
-      "description": "Marketing-style navigation with a full-width mega menu featuring product items and a promotional featured card. Astryx replaced 1 demo media reference with marked placeholders; put your own content there.",
+      "description": "Marketing-style navigation with a wide mega menu (up to 960px) featuring product items and a promotional featured card. Astryx replaced 1 demo media reference with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -29143,7 +29283,12 @@
           "TopNav",
           "TopNavMegaMenu",
           "NavIcon",
-          "Button"
+          "Button",
+          "TopNavHeading",
+          "TopNavItem",
+          "TopNavMegaMenuItem",
+          "TopNavMegaMenuFeaturedCard",
+          "Icon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -29371,7 +29516,11 @@
         "category": "components/TopNav",
         "componentsUsed": [
           "TopNav",
-          "TopNavMenu"
+          "TopNavMenu",
+          "TopNavHeading",
+          "TopNavItem",
+          "NavIcon",
+          "Icon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -29417,7 +29566,10 @@
         "componentsUsed": [
           "TopNav",
           "NavIcon",
-          "Button"
+          "Button",
+          "TopNavHeading",
+          "TopNavItem",
+          "Icon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -30842,7 +30994,7 @@
         "exampleFor": "useHoverCard",
         "category": "components/HoverCard",
         "componentsUsed": [
-          "HoverCard",
+          "useHoverCard",
           "Button",
           "Text",
           "Layout",
@@ -32454,10 +32606,10 @@
     },
     {
       "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-      "name": "example-use-table-row-expansion-tree-table",
+      "name": "example-use-table-row-expansion-order-details",
       "type": "registry:block",
-      "title": "useTableRowExpansion — Tree Table",
-      "description": "A tree table using useTableRowExpansion with inherited columns. Child rows use the same columns as parents, indented by depth. Click the chevron or right-click to expand/collapse.",
+      "title": "useTableRowExpansion — Order Details",
+      "description": "Orders whose chevron (or right-click) opens a full-width detail panel listing the order's line items. For nested rows that reuse the parent columns, see the useTableTreeData tree table.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -32469,20 +32621,22 @@
       },
       "files": [
         {
-          "path": "registry/example-use-table-row-expansion-tree-table/TableRowExpansionTable.tsx",
+          "path": "registry/example-use-table-row-expansion-order-details/TableRowExpansionTable.tsx",
           "type": "registry:block",
           "target": "components/astryx/examples/TableRowExpansionTable.tsx"
         },
         {
-          "path": "registry/example-use-table-row-expansion-tree-table/astryx-receipt.json",
+          "path": "registry/example-use-table-row-expansion-order-details/astryx-receipt.json",
           "type": "registry:file",
-          "target": "components/astryx/examples/.astryx/example-use-table-row-expansion-tree-table.json"
+          "target": "components/astryx/examples/.astryx/example-use-table-row-expansion-order-details.json"
         }
       ],
       "astryx": {
         "kind": "example",
-        "path": "examples/use-table-row-expansion/tree-table",
-        "aliases": [],
+        "path": "examples/use-table-row-expansion/order-details",
+        "aliases": [
+          "examples/use-table-row-expansion/tree-table"
+        ],
         "exampleFor": "useTableRowExpansion",
         "category": "components/Table",
         "componentsUsed": [
@@ -32491,7 +32645,7 @@
         "precompiledStylex": false,
         "receipt": {
           "schemaVersion": 2,
-          "target": "components/astryx/examples/.astryx/example-use-table-row-expansion-tree-table.json"
+          "target": "components/astryx/examples/.astryx/example-use-table-row-expansion-order-details.json"
         }
       }
     },
@@ -33556,7 +33710,7 @@
       "name": "showcase-avatar-default",
       "type": "registry:block",
       "title": "Avatar",
-      "description": "Avatars at every size with an image, initials fallback, and a status dot. A quick visual reference for choosing the right size. Astryx replaced 4 demo media references with marked placeholders; put your own content there.",
+      "description": "Four extra-large avatars with profile photos, two of them with a status dot (online and busy). Astryx replaced 4 demo media references with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -34425,7 +34579,7 @@
       "name": "showcase-checkbox-input-default",
       "type": "registry:block",
       "title": "Checkbox Input",
-      "description": "Interactive checkboxes showing checked, unchecked, and indeterminate states with descriptions.",
+      "description": "A checked and an unchecked interactive checkbox.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -35423,7 +35577,7 @@
       "name": "showcase-date-time-input-default",
       "type": "registry:block",
       "title": "Date Time Input",
-      "description": "A combined date and time picker. Desktop opens a calendar popover with a time input; touch devices open a Date/Time bottom sheet.",
+      "description": "A combined date and time picker. Desktop opens a calendar popover with a time input; touch devices use the browser/OS date and time pickers.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -35699,7 +35853,7 @@
       "name": "showcase-dropdown-menu-default",
       "type": "registry:block",
       "title": "Dropdown Menu",
-      "description": "A button that opens a dropdown menu with action items. The menu starts open for preview.",
+      "description": "A button that opens a dropdown menu with action items.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -35877,7 +36031,7 @@
       "name": "showcase-field-default",
       "type": "registry:block",
       "title": "Field",
-      "description": "A form field wrapping a text input with a label, description, and validation status.",
+      "description": "A Field around a native email input, a control with no field shell of its own: Field adds the label, description, required marker, and validation status, and the input points at them with its id and aria-describedby.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -35889,9 +36043,14 @@
       },
       "files": [
         {
-          "path": "registry/showcase-field-default/FieldShowcase.tsx",
+          "path": "registry/showcase-field-default/FieldShowcase.jsx",
           "type": "registry:block",
-          "target": "components/astryx/showcases/FieldShowcase.tsx"
+          "target": "components/astryx/showcases/FieldShowcase.jsx"
+        },
+        {
+          "path": "registry/showcase-field-default/astryx-types.d.mts",
+          "type": "registry:file",
+          "target": "components/astryx/showcases/FieldShowcase.astryx.d.mts"
         },
         {
           "path": "registry/showcase-field-default/astryx-receipt.json",
@@ -35907,10 +36066,9 @@
         "category": "components/Field",
         "componentsUsed": [
           "Field",
-          "TextInput",
           "Layout"
         ],
-        "precompiledStylex": false,
+        "precompiledStylex": true,
         "receipt": {
           "schemaVersion": 2,
           "target": "components/astryx/showcases/.astryx/showcase-field-default.json"
@@ -35966,7 +36124,7 @@
       "name": "showcase-field-status-default",
       "type": "registry:block",
       "title": "Field Status",
-      "description": "Field status messages in error, warning, and success states with attached and detached variants.",
+      "description": "Detached field status messages in error, warning, and success states.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -36053,7 +36211,7 @@
       "name": "showcase-form-layout-default",
       "type": "registry:block",
       "title": "Form Layout",
-      "description": "A vertical form layout with text input fields.",
+      "description": "A vertical form layout with nested horizontal rows for paired fields.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -36274,7 +36432,7 @@
       "name": "showcase-hover-card-default",
       "type": "registry:block",
       "title": "Hover Card",
-      "description": "A hover card that shows a user profile preview when hovering over a trigger button. Starts open for preview.",
+      "description": "A hover card that shows a user profile preview when hovering over or focusing a trigger button.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -36843,7 +37001,8 @@
         "exampleFor": "Lightbox",
         "category": "components/Lightbox",
         "componentsUsed": [
-          "Lightbox"
+          "Lightbox",
+          "Button"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -37610,7 +37769,7 @@
       "name": "showcase-pagination-variants",
       "type": "registry:block",
       "title": "Pagination — Variants",
-      "description": "All four display variants stacked: dots, compact, count, and pages. A quick visual reference for choosing the right variant.",
+      "description": "Four of the six display variants stacked: dots, compact, count, and pages. The input and none variants are not shown; see the Pagination variant prop.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -38643,7 +38802,7 @@
       "name": "showcase-stack-directions",
       "type": "registry:block",
       "title": "Stack — Directions",
-      "description": "Badges arranged horizontally and vertically in side-by-side cards.",
+      "description": "Tokens arranged horizontally (HStack) and vertically (VStack) side by side.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -38673,8 +38832,7 @@
         "category": "components/Stack",
         "componentsUsed": [
           "Layout",
-          "Badge",
-          "Text"
+          "Token"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -38732,7 +38890,7 @@
       "name": "showcase-status-dot-default",
       "type": "registry:block",
       "title": "Status Dot",
-      "description": "A positive status dot indicator.",
+      "description": "Status dots in all five semantic variants.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -39705,7 +39863,7 @@
       "name": "showcase-toolbar-three-slot",
       "type": "registry:block",
       "title": "Toolbar — Three Slot",
-      "description": "A toolbar with start, center, and end content using the three-column grid layout. Use when you need a centered title or heading with navigation and actions on either side.",
+      "description": "A toolbar with start, center, and end content using the three-lane layout: the title stays centered, and the lanes wrap when they do not fit. Use when you need a centered title or heading with navigation and actions on either side.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -39830,7 +39988,10 @@
         "componentsUsed": [
           "Button",
           "Icon",
-          "TopNav"
+          "TopNav",
+          "TopNavHeading",
+          "TopNavItem",
+          "NavIcon"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -39979,7 +40140,7 @@
       "name": "showcase-top-nav-mega-menu-featured-card-default",
       "type": "registry:block",
       "title": "Top Nav Mega Menu Featured Card",
-      "description": "Demonstrates TopNavMegaMenuFeaturedCard with a title, description, and CTA link inside a mega menu.",
+      "description": "Demonstrates TopNavMegaMenuFeaturedCard with a title, description, and CTA link.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -40008,10 +40169,7 @@
         "exampleFor": "TopNavMegaMenuFeaturedCard",
         "category": "components/TopNavMegaMenuFeaturedCard",
         "componentsUsed": [
-          "TopNav",
-          "TopNavMegaMenu",
-          "TopNavMegaMenuFeaturedCard",
-          "TopNavMegaMenuItem"
+          "TopNavMegaMenuFeaturedCard"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -40025,7 +40183,7 @@
       "name": "showcase-top-nav-mega-menu-item-default",
       "type": "registry:block",
       "title": "Top Nav Mega Menu Item",
-      "description": "Demonstrates TopNavMegaMenuItem with icons, titles, and descriptions inside a mega menu.",
+      "description": "Demonstrates TopNavMegaMenuItem with icons, titles, and descriptions in a two-column grid, as the mega menu panel lays them out.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -40054,9 +40212,8 @@
         "exampleFor": "TopNavMegaMenuItem",
         "category": "components/TopNavMegaMenuItem",
         "componentsUsed": [
-          "TopNav",
-          "TopNavMegaMenu",
-          "TopNavMegaMenuItem"
+          "TopNavMegaMenuItem",
+          "Grid"
         ],
         "precompiledStylex": false,
         "receipt": {
@@ -40473,7 +40630,7 @@
       "name": "template-centered-hero",
       "type": "registry:page",
       "title": "Centered Hero",
-      "description": "Symmetrical centered stack (headline, short blurb, paired call-to-action buttons) resting on one wide full-bleed picture, with nothing on either flank competing. Astryx replaced 1 demo media reference with marked placeholders; put your own content there.",
+      "description": "Symmetrical centered stack (headline, short blurb, paired call-to-action buttons) resting on one wide, rounded 16:9 picture (at most 1200px), with nothing on either flank competing. Astryx replaced 1 demo media reference with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -40557,7 +40714,7 @@
       "name": "template-classic-gallery",
       "type": "registry:page",
       "title": "Classic Gallery",
-      "description": "Uniform grid of equal-ratio media tiles under a centered intro, with filter tabs that narrow the set in place. Regular rhythm, unlike the variable-height masonry variant. Astryx replaced 10 demo media references with marked placeholders; put your own content there.",
+      "description": "Uniform grid of equal-ratio media tiles under a centered intro, with filter tabs that narrow the set in place. Regular rhythm, unlike the mixed-size featured variant. Astryx replaced 10 demo media references with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -40682,7 +40839,7 @@
       "name": "template-dashboard",
       "type": "registry:page",
       "title": "Analytics Dashboard",
-      "description": "Three-band analytics: a row of headline tiles, then charts, then supporting tables, all re-reading from one global filter bar. Breadth over depth, a summary surface rather than a drill-down.",
+      "description": "Three-band analytics: an active-users chart and a row of headline tiles with sparklines, then demographic bars, then top-pages and top-events tables. Breadth over depth, a summary surface rather than a drill-down.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -40869,7 +41026,7 @@
       "name": "template-dashboard-composition",
       "type": "registry:page",
       "title": "Portfolio Dashboard",
-      "description": "Analytics for a value-over-time question: balance and change tiles above a stacked area chart of composition through time, closing on a ranked table of the largest contributors.",
+      "description": "Analytics for a value-over-time question: balance and change tiles above a portfolio-value area chart beside a top-assets list, then market-today cards and a trending-stocks table.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -41008,7 +41165,7 @@
       "name": "template-detail-page",
       "type": "registry:page",
       "title": "Order Detail",
-      "description": "Single-record detail in two columns: a summary header with status and actions, a repeating line-item list, a totals block that sums it, and a chronological activity timeline in the rail. The shape for any record holding children plus a history: a customer order with shipping, an invoice, a transaction, or a job. Astryx replaced 5 demo media references with marked placeholders; put your own content there.",
+      "description": "Single-record detail in two columns: a summary header with status and actions, a repeating line-item list, a totals block that sums it, a chronological activity timeline below them, and a rail of notes, customer and fraud details. The shape for any record holding children plus a history: a customer order with shipping, an invoice, a transaction, or a job. Astryx replaced 5 demo media references with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -41222,7 +41379,7 @@
       "name": "template-file-explorer",
       "type": "registry:page",
       "title": "File Explorer",
-      "description": "Hierarchical browser that drills through nested levels as adjacent columns rather than replacing the list each time, with breadcrumb history, switchable list and grid density, and a metadata pane for the selected node.",
+      "description": "Hierarchical browser that drills through nested levels as adjacent columns rather than replacing the list each time, with back navigation and a metadata pane for the selected file. The view switch is a demo stub: only the column view exists.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -41264,7 +41421,7 @@
       "name": "template-form-two-column",
       "type": "registry:page",
       "title": "Two-column Form",
-      "description": "Form split into two columns beneath a hero header: inputs on one flank, a persistent context panel opposite that stays put while the fields scroll. Flat, single submit, no steps. Astryx replaced 1 demo media reference with marked placeholders; put your own content there.",
+      "description": "Form split into two columns: a heading, blurb and illustration on one flank beside the form card on the other, stacked on narrow screens. Flat, single submit, no steps. Astryx replaced 1 demo media reference with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -41471,7 +41628,7 @@
       "name": "template-gallery-hero",
       "type": "registry:page",
       "title": "Gallery Hero",
-      "description": "Centered stack (headline, short blurb, call-to-action buttons) resolving into a multi-image photo grid rather than one wide full-bleed picture, so the imagery reads as a set. Astryx replaced 3 demo media references with marked placeholders; put your own content there.",
+      "description": "Centered stack (headline, short blurb, call-to-action buttons) resolving into a multi-image photo grid rather than one wide picture, so the imagery reads as a set. Astryx replaced 3 demo media references with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -41644,7 +41801,7 @@
       "name": "template-library",
       "type": "registry:page",
       "title": "Card Grid",
-      "description": "Searchable, browsable card grid with filter tabs and a real empty state: uniform tiles organized by topic, narrowing in place, with no detail surface behind them. Astryx replaced 30 demo media references with marked placeholders; put your own content there.",
+      "description": "Searchable, browsable card grid with category toggle buttons and a no-results message: uniform tiles organized by topic, narrowing in place, with no detail surface behind them. Astryx replaced 30 demo media references with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -41896,7 +42053,7 @@
       "name": "template-mixed-gallery",
       "type": "registry:page",
       "title": "Mixed Gallery",
-      "description": "Masonry grid of variable-height tiles that pack against each other instead of cropping to a shared ratio, captioned per tile. Irregular rhythm, unlike the uniform gallery. Astryx replaced 5 demo media references with marked placeholders; put your own content there.",
+      "description": "Featured grid: one wide 3:1 hero beside a 3:2 tile, over a row of three 3:2 tiles, with no captions. Mixed tile sizes, unlike the uniform gallery. Astryx replaced 5 demo media references with marked placeholders; put your own content there.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
@@ -42063,7 +42220,7 @@
       "name": "template-settings",
       "type": "registry:page",
       "title": "Settings Form",
-      "description": "Preferences as one continuously scrolling form, sections stacked in order with no navigation between them. The simplest settings shape: everything reachable by scrolling.",
+      "description": "Preferences in three scrolling sections that each save on their own, beside a rail of settings pages, with a settings search in the header. The rail becomes tabs on narrow screens, and only the Profile page has its sections.",
       "author": "Astryx",
       "dependencies": [
         "@astryxdesign/core@0.7.22",
