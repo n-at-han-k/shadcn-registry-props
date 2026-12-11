@@ -192,9 +192,9 @@
           "--litt-type-caption-size": "0.75rem",
           "--litt-type-caption-leading": "1rem",
           "--litt-type-caption-tracking": "-0.005em",
-          "--litt-type-figure-size": "var(--litt-type-h1-size)",
-          "--litt-type-figure-leading": "var(--litt-type-h1-leading)",
-          "--litt-type-figure-tracking": "var(--litt-type-h1-tracking)",
+          "--litt-type-figure-size": "1.75rem",
+          "--litt-type-figure-leading": "1.1",
+          "--litt-type-figure-tracking": "-0.03em",
           "--litt-type-figure-lg-size": "var(--litt-type-figure-size)",
           "--litt-type-display-weight": "var(--litt-weight-title)",
           "--litt-type-h1-weight": "var(--litt-weight-title)",
@@ -327,6 +327,8 @@
           "--litt-flat-fg-muted": "#676767",
           "--litt-flat-fg-subtle": "#676767",
           "--litt-flat-fg-disabled": "#9e9e9e",
+          "--litt-flat-success": "#047857",
+          "--litt-flat-danger": "#c81e2b",
           "--litt-flat-ground": "var(--litt-flat-surface-3)",
           "--litt-flat-paper": "var(--litt-flat-surface-1)",
           "--litt-flat-data-blue": "#3688f0",
@@ -762,6 +764,8 @@
           "--litt-flat-fg-muted": "#c6c6c6",
           "--litt-flat-fg-subtle": "#c6c6c6",
           "--litt-flat-fg-disabled": "#656565",
+          "--litt-flat-success": "#3ec58f",
+          "--litt-flat-danger": "#f2566b",
           "--litt-flat-ground": "var(--litt-flat-surface-2)",
           "--litt-flat-paper": "var(--litt-flat-canvas)",
           "--litt-flat-data-blue": "#4792fe",
@@ -1180,6 +1184,8 @@
             "--litt-flat-fg-muted": "#c6c6c6",
             "--litt-flat-fg-subtle": "#c6c6c6",
             "--litt-flat-fg-disabled": "#656565",
+            "--litt-flat-success": "#3ec58f",
+            "--litt-flat-danger": "#f2566b",
             "--litt-flat-ground": "var(--litt-flat-surface-2)",
             "--litt-flat-paper": "var(--litt-flat-canvas)",
             "--litt-flat-data-blue": "#4792fe",
@@ -1656,6 +1662,8 @@
           "--litt-line-control": "var(--litt-flat-line-control)",
           "--litt-fg": "var(--litt-flat-fg)",
           "--litt-fg-muted": "var(--litt-flat-fg-muted)",
+          "--litt-success": "var(--litt-flat-success)",
+          "--litt-danger": "var(--litt-flat-danger)",
           "--litt-fg-subtle": "var(--litt-flat-fg-subtle)",
           "--litt-fg-disabled": "var(--litt-flat-fg-disabled)",
           "--litt-accent": "var(--litt-fg)",
@@ -2592,8 +2600,8 @@
       },
       "docs": "Added to your global CSS: --litt-* variables, Tailwind names such as bg-litt-surface-1 and rounded-litt-control, and the litt-glass class and its siblings. Nothing of yours is changed. Dark follows .dark, [data-theme=\"dark\"] or the system setting. For Monochrome or Pink instead of Blue 4, set data-accent=\"mono\" or \"pink\" on <html>. For Flat instead of the press material, set data-material=\"flat\" on <html>.",
       "meta": {
-        "version": "2026.12.13",
-        "released": "2026-12-13",
+        "version": "2026.12.17",
+        "released": "2026-12-17",
         "changelog": "https://littmd.vercel.app/changelog.md"
       }
     },
@@ -2665,8 +2673,8 @@
       },
       "docs": "This one restyles your whole app: the html font, heading weight, button and input radius and the focus outline. No component needs it. Skip it if you only want the components.",
       "meta": {
-        "version": "2026.12.13",
-        "released": "2026-12-13",
+        "version": "2026.12.14",
+        "released": "2026-12-14",
         "changelog": "https://littmd.vercel.app/changelog.md"
       }
     },
@@ -3020,6 +3028,33 @@
           "path": "registry/litt/ui/agent-status.tsx",
           "type": "registry:ui",
           "target": "components/litt/agent-status.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-swarm",
+      "type": "registry:ui",
+      "title": "Agent swarm",
+      "description": "One question fanned out to parallel agents, a line each on one Flat paper: reports lift off into the findings below, a claim two agents back rises to the top in full ink, pointing at a finding lights its agents, a looping agent says so and offers Stop, and Answer now previews who it stops before it answers. A Flat part.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://littmd.vercel.app/r/litt.json",
+        "https://littmd.vercel.app/r/icons.json",
+        "https://littmd.vercel.app/r/motion.json"
+      ],
+      "docs": "Needs data-material=\"flat\" on <html>. Pass agents and findings from your run, stop an agent on onStop and answer on onAnswer by setting answer; reports fly from an agent's line to its finding as new ids appear in a finding's by.",
+      "meta": {
+        "version": "2026.12.17",
+        "released": "2026-12-17",
+        "changelog": "https://littmd.vercel.app/changelog.md"
+      },
+      "files": [
+        {
+          "path": "registry/litt/ui/agent-swarm.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/agent-swarm.tsx"
         }
       ]
     },
@@ -3745,6 +3780,33 @@
           "path": "registry/litt/ui/checkpoint-rail.tsx",
           "type": "registry:ui",
           "target": "components/litt/checkpoint-rail.tsx"
+        }
+      ]
+    },
+    {
+      "name": "checkpoint-rewind",
+      "type": "registry:ui",
+      "title": "Checkpoint rewind",
+      "description": "An agent's turns as checkpoints, a line each on one Flat paper, and a Now line you pull back up through them: a figure says how many turns a rewind undoes, each turn it passes turns muted and struck through and turns its mark back, the turn it lands on takes the one tint, the footer names what comes back, and Rewind and Redo apply it. A Flat part.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://littmd.vercel.app/r/litt.json",
+        "https://littmd.vercel.app/r/icons.json",
+        "https://littmd.vercel.app/r/motion.json"
+      ],
+      "docs": "Needs data-material=\"flat\" on <html>. Pass checkpoints oldest first; drag Now or use the arrow keys on it, then restore on onRewind and reapply on onRedo.",
+      "meta": {
+        "version": "2026.12.17",
+        "released": "2026-12-17",
+        "changelog": "https://littmd.vercel.app/changelog.md"
+      },
+      "files": [
+        {
+          "path": "registry/litt/ui/checkpoint-rewind.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/checkpoint-rewind.tsx"
         }
       ]
     },
@@ -7952,6 +8014,33 @@
           "path": "registry/litt/ui/working-loader.tsx",
           "type": "registry:ui",
           "target": "components/litt/working-loader.tsx"
+        }
+      ]
+    },
+    {
+      "name": "worktree-merge",
+      "type": "registry:ui",
+      "title": "Worktree merge",
+      "description": "Parallel agent worktrees landing on one branch, a line each on one Flat paper: an overlap opens in place with a two-line diff and a previewed fix, and holding the merge pulls the rows together into one stacked commit. A Flat part.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://littmd.vercel.app/r/litt.json",
+        "https://littmd.vercel.app/r/icons.json",
+        "https://littmd.vercel.app/r/motion.json"
+      ],
+      "docs": "Needs data-material=\"flat\" on <html>. Pass worktrees from your agents and re-run one on onResolve; hold the pill by pointer, touch, or Space/Enter to merge, and press the commit to fan its worktrees out.",
+      "meta": {
+        "version": "2026.12.17",
+        "released": "2026-12-17",
+        "changelog": "https://littmd.vercel.app/changelog.md"
+      },
+      "files": [
+        {
+          "path": "registry/litt/ui/worktree-merge.tsx",
+          "type": "registry:ui",
+          "target": "components/litt/worktree-merge.tsx"
         }
       ]
     },

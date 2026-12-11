@@ -14998,6 +14998,1250 @@
           "target": "components/backgrounds/spotlight/DESIGN.md"
         }
       ]
+    },
+    {
+      "name": "dither-gradient",
+      "type": "registry:component",
+      "title": "Dither gradient",
+      "description": "A slow gradient drawn in one ink as small squares that thin out, for the top of a pricing card, a feature card or a CTA band: one WebGL shader in your theme’s primary colour.",
+      "categories": [
+        "dither"
+      ],
+      "meta": {
+        "id": "BGD-DZSQ0S",
+        "free": true,
+        "library": "backgrounds",
+        "types": [
+          "pricing",
+          "cards",
+          "features",
+          "cta"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "The top of the highlighted plan on a pricing page",
+          "Feature cards on a home page",
+          "Call-to-action bands and footers",
+          "Behind a product shot in a feature section"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the pattern holds where it starts. One still frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a still checkerboard of the ink shows instead, drawn in CSS, with the same fade."
+          ],
+          "gaps": [
+            "With normal motion the pattern drifts without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "At full `strength` the pattern is two colours at full contrast, so text over the inked parts is hard to read. Keep text on the part that fades out, lower `strength`, or put the text on a solid card."
+          ]
+        },
+        "motion": [
+          "Two slow waves carry the gradient across the box, so squares switch on and off along its edges. Each wave takes 13 to 17 seconds to pass.",
+          "It draws at most 30 times a second: squares switch, they do not glide.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/dither-gradient/dither-gradient.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/dither-gradient/dither-gradient.tsx"
+        },
+        {
+          "path": "registry/backgrounds/dither-gradient/dither-gradient-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/dither-gradient/dither-gradient-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/dither-gradient/dither-gradient-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/dither-gradient/dither-gradient-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/dither-gradient/dither-gradient-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/dither-gradient/dither-gradient-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/dither-gradient/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/dither-gradient/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "halftone",
+      "type": "registry:component",
+      "title": "Halftone",
+      "description": "A lit form printed in dots, like a newspaper photograph: a ball, travelling rings or a folded wave in your primary colour. One WebGL shader for the picture area of a feature card; the light follows the cursor.",
+      "categories": [
+        "dither"
+      ],
+      "meta": {
+        "id": "BGD-DPNMC9",
+        "free": true,
+        "library": "backgrounds",
+        "types": [
+          "cards",
+          "features",
+          "hero"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "The picture area of a feature card that has no illustration",
+          "A bento grid where each card needs its own abstract picture",
+          "Beside the copy in a feature section",
+          "A hero visual for a print or editorial look"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the form holds still, lit from the upper left, and the light does not follow the pointer. One still frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "The picture is decoration: it carries no information, so screen-reader, keyboard and touch users miss nothing.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a still grid of dots shows instead, drawn in CSS, with the same fade."
+          ],
+          "gaps": [
+            "With normal motion the light turns without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "It is a picture, not a texture: text placed over the form is hard to read. Put text beside or under it, or use `fade` so the form runs out before the text starts."
+          ]
+        },
+        "motion": [
+          "The light turns slowly round the form, once in about 16 seconds, so the bright side moves across it.",
+          "The wave's folds drift and the ripple's rings travel outward, about one ring every six seconds.",
+          "Over the box the light stands where the pointer is, and closes most of the gap in under half a second, so the bright side of the form faces the pointer.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame and the light does not follow the pointer."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/halftone/halftone.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/halftone/halftone.tsx"
+        },
+        {
+          "path": "registry/backgrounds/halftone/halftone-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/halftone/halftone-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/halftone/halftone-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/halftone/halftone-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/halftone/halftone-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/halftone/halftone-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/halftone/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/halftone/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "particle-wave",
+      "type": "registry:component",
+      "title": "Particle wave",
+      "description": "A floor of dots in 3D perspective that rolls toward you like a slow sea and fades into the distance, swelling under the cursor. One WebGL draw call for the lower half of a hero, a CTA band or a footer.",
+      "categories": [
+        "particles"
+      ],
+      "meta": {
+        "id": "BGD-CWD7CY",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "footer"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Under a hero headline, filling the lower half of the screen",
+          "Behind a call-to-action band",
+          "The base of a footer",
+          "Developer, data and AI product pages"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the waves hold still and there is no swell under the pointer. One still frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "The swell under the pointer is decoration: nothing is shown or hidden by it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, still rows of dots show instead in the lower part of the box, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion the waves roll without end and there is no visible pause control; `paused` holds them, and they stop off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The upper part of the box is clear, but dots run behind anything in the lower half: keep small text above the horizon, or lower `strength`."
+          ]
+        },
+        "motion": [
+          "Four swells of different lengths roll through the floor of dots; the main one comes toward you and passes in about 11 seconds.",
+          "Crests are bright and troughs dim, so the light moves with the waves.",
+          "Under the pointer the floor rises into a round swell over about half a second, follows the pointer, and settles when it leaves.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/particle-wave/particle-wave.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/particle-wave/particle-wave.tsx"
+        },
+        {
+          "path": "registry/backgrounds/particle-wave/particle-wave-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/particle-wave/particle-wave-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/particle-wave/particle-wave-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/particle-wave/particle-wave-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/particle-wave/particle-wave-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/particle-wave/particle-wave-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/particle-wave/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/particle-wave/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "gravity-well",
+      "type": "registry:component",
+      "title": "Gravity well",
+      "description": "A sheet of dots in 3D, dented the way a rubber sheet is by a weight: two masses on a real Kepler orbit drag their wells across it, and your cursor is a third. One WebGL draw call for a hero, a CTA band or a footer.",
+      "categories": [
+        "particles"
+      ],
+      "meta": {
+        "id": "BGD-DPYYB2",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "footer"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Under a hero headline, filling the lower part of the screen",
+          "Behind a call-to-action band",
+          "The base of a footer",
+          "Physics, data, AI and infrastructure product pages"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the two masses hold their places and the pointer does not dent the sheet. One still frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "What the pointer does is decoration: nothing is shown or hidden by it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, still rows of dots show instead in the lower part of the box, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it moves without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The upper part of the box is clear, but dots run behind anything in the lower half: keep small text above the horizon, or lower `strength`."
+          ]
+        },
+        "motion": [
+          "Two masses circle their shared centre once in 18 seconds on an ellipse: they rush past each other when close and drift when far apart.",
+          "Each drags a well across the sheet, and the rows of dots bend toward it.",
+          "The pointer is a third mass: its well grows over about half a second, follows the pointer and fills in when it leaves.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/gravity-well/gravity-well.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/gravity-well/gravity-well.tsx"
+        },
+        {
+          "path": "registry/backgrounds/gravity-well/gravity-well-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/gravity-well/gravity-well-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/gravity-well/gravity-well-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/gravity-well/gravity-well-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/gravity-well/gravity-well-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/gravity-well/gravity-well-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/gravity-well/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/gravity-well/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "strange-attractor",
+      "type": "registry:component",
+      "title": "Strange attractor",
+      "description": "The Lorenz attractor drawn in 36,000 dots: the two-winged figure a simple weather model traces and never repeats, turning in 3D while pulses of light run along its path. One WebGL draw call for a hero or feature visual.",
+      "categories": [
+        "particles"
+      ],
+      "meta": {
+        "id": "BGD-7635HQ",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "features"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "The visual beside a hero headline",
+          "Feature sections about data, models or prediction",
+          "A centrepiece for AI, research and developer product pages",
+          "A square or wide box of its own, with text beside it"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the figure holds one view with the pulses where they start, and the pointer does not turn it. One still frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "What the pointer does is decoration: nothing is shown or hidden by it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, two soft wings of dots show instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it moves without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "It is a picture, not a texture: text placed over the figure is hard to read. Put text beside it, or lower `strength`."
+          ]
+        },
+        "motion": [
+          "The figure turns on its upright axis, once round in about 50 seconds.",
+          "Twenty-four pulses of light run along the path, fast round the outside of each wing and slow where the wings meet, as the system itself moves.",
+          "The pointer turns the view by up to 40 degrees and tips it a little; it eases back when the pointer leaves.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/strange-attractor/strange-attractor.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/strange-attractor/strange-attractor.tsx"
+        },
+        {
+          "path": "registry/backgrounds/strange-attractor/strange-attractor-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/strange-attractor/strange-attractor-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/strange-attractor/strange-attractor-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/strange-attractor/strange-attractor-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/strange-attractor/strange-attractor-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/strange-attractor/strange-attractor-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/strange-attractor/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/strange-attractor/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "spiral",
+      "type": "registry:component",
+      "title": "Spiral",
+      "description": "A spiral galaxy in 30,000 dots, seen at a tilt in 3D: stars near the middle go round in seconds, stars at the rim take a minute, and the arms are a wave of brightness they pass through. One WebGL draw call for a hero or a CTA.",
+      "categories": [
+        "particles"
+      ],
+      "meta": {
+        "id": "BGD-JQQSFG",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "A hero centrepiece, with the headline over or above it",
+          "Behind a call to action",
+          "Launch, scale and platform pages",
+          "Dark pages, where the dots read as light"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the stars hold their places and the pointer does not turn the view. One still frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "What the pointer does is decoration: nothing is shown or hidden by it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a soft oval of dots shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it moves without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The middle of the disc is dense and bright: text over it needs a large size or a solid backing. The corners of the box are clear."
+          ]
+        },
+        "motion": [
+          "Every star goes round the middle at the same speed, so one close in laps in a few seconds and one at the rim takes about a minute.",
+          "The arms turn as one, more slowly, about once in 90 seconds: stars brighten as they enter an arm and dim as they leave.",
+          "The pointer turns the view by up to 30 degrees and tips it a little; it eases back when the pointer leaves.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/spiral/spiral.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/spiral/spiral.tsx"
+        },
+        {
+          "path": "registry/backgrounds/spiral/spiral-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/spiral/spiral-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/spiral/spiral-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/spiral/spiral-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/spiral/spiral-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/spiral/spiral-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/spiral/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/spiral/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "pixel-grid",
+      "type": "registry:component",
+      "title": "Pixel grid",
+      "description": "A grid of small, faint squares where a few blink on in your primary and accent colours, the middle stays empty for a headline, and squares wake under the cursor: one WebGL shader for a CTA band, a hero or a footer.",
+      "categories": [
+        "dither"
+      ],
+      "meta": {
+        "id": "BGD-DJ0JN1",
+        "library": "backgrounds",
+        "types": [
+          "cta",
+          "hero",
+          "footer"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Call-to-action bands with a headline in the middle",
+          "The sides of a hero, behind a centred headline",
+          "Footers and closing sections",
+          "Sign-up and waitlist sections"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the grid holds with the squares that are lit at the start, and the cursor wakes nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "By default the middle of the box is empty, so a headline and a button have nothing behind them.",
+            "No square comes on in under 0.3 seconds or blinks more than once every four seconds, so nothing flashes.",
+            "Without WebGL, the same faint grid shows instead, drawn in CSS, with nothing lit."
+          ],
+          "gaps": [
+            "With normal motion squares blink without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "With `clear=\"none\"` lit squares can sit behind text at full colour. Keep the default empty middle, or put the text on a solid card."
+          ]
+        },
+        "motion": [
+          "Each square has its own clock of 4 to 7 seconds. When it lights, it eases in over about 0.4 seconds, holds for over a second, and eases out more slowly.",
+          "Squares within about five cells of the cursor light up, and the cursor's path fades behind it over about a second.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/pixel-grid/pixel-grid.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/pixel-grid/pixel-grid.tsx"
+        },
+        {
+          "path": "registry/backgrounds/pixel-grid/pixel-grid-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/pixel-grid/pixel-grid-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/pixel-grid/pixel-grid-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/pixel-grid/pixel-grid-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/pixel-grid/pixel-grid-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/pixel-grid/pixel-grid-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/pixel-grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/pixel-grid/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "dither-image",
+      "type": "registry:component",
+      "title": "Dither image",
+      "description": "Your own photo drawn in one ink as small 1-bit squares, like an old Mac screen, while a slow band of light crosses it and the cursor carries a pool of light. One WebGL shader for a hero or a feature card’s picture.",
+      "categories": [
+        "dither"
+      ],
+      "meta": {
+        "id": "BGD-1Q0N6W",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "features",
+          "cards"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "A hero with a company or product photograph behind it",
+          "The picture area of a feature card",
+          "About and company sections",
+          "Team or office photos in the brand colour"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the picture is drawn once, with no band of light and no light under the pointer, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The picture is decoration and has no alt text.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Before the first frame, without WebGL, or when the picture can’t be read, the plain picture shows instead, in grey and held back."
+          ],
+          "gaps": [
+            "With normal motion the band of light keeps crossing and there is no visible pause control; `paused` or `speed={0}` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "At full `strength` the picture is two colours at full contrast, so text over it is hard to read. Put text on a solid panel or lower `strength`.",
+            "A picture that carries meaning needs its own text on the page; this one is hidden from assistive technology."
+          ]
+        },
+        "motion": [
+          "The picture never moves. A slanted band of light crosses it in about 8 seconds, then rests for about 6; squares along it switch as it passes.",
+          "The pointer carries a soft pool of light that follows with a short lag and dies away when it leaves.",
+          "It draws at most 30 times a second, stops off screen or in a hidden tab, and with `speed` 0 sleeps until the pointer moves.",
+          "With reduced motion it shows one still frame."
+        ],
+        "cardProps": {
+          "src": "/images/backgrounds/dither-image-ridges.webp"
+        }
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/dither-image/dither-image.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/dither-image/dither-image.tsx"
+        },
+        {
+          "path": "registry/backgrounds/dither-image/dither-image-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/dither-image/dither-image-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/dither-image/dither-image-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/dither-image/dither-image-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/dither-image/dither-image-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/dither-image/dither-image-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/dither-image/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/dither-image/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "particle-form",
+      "type": "registry:component",
+      "title": "Particle form",
+      "description": "A hollow shell of small dots in 3D that turns slowly and morphs from sphere to ring to helix to cube, each dot flying to its next place, with the middle left clear for a headline. One WebGL draw call for a hero, a CTA or a feature visual.",
+      "categories": [
+        "particles"
+      ],
+      "meta": {
+        "id": "BGD-0QR4Z0",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "features"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "A hero centrepiece with a short headline inside the form",
+          "Behind a call to action",
+          "The picture area of a feature section",
+          "One form per step or tab, morphing as the step changes"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the dots rest on one whole form, never mid-morph, and the pointer does not turn the view. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "What the pointer does is decoration: nothing is shown or hidden by it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a hollow ring of dots shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it moves without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "Dots pass behind text in the middle, most on the helix, whose rungs cross it: keep the headline large, or hold the sphere or ring with `shape`."
+          ]
+        },
+        "motion": [
+          "The form turns slowly by itself, once in about 45 seconds.",
+          "A form is held for 6 seconds, then morphs over 2.5: every dot flies to its place on the next, setting off at its own moment and swinging out round the middle.",
+          "Changing `shape` morphs from the form it is on to the new one.",
+          "The pointer turns the view by up to 40 degrees and tips it a little; it eases back when the pointer leaves.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame of a whole form."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/particle-form/particle-form.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/particle-form/particle-form.tsx"
+        },
+        {
+          "path": "registry/backgrounds/particle-form/particle-form-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/particle-form/particle-form-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/particle-form/particle-form-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/particle-form/particle-form-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/particle-form/particle-form-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/particle-form/particle-form-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/particle-form/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/particle-form/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "murmuration",
+      "type": "registry:component",
+      "title": "Murmuration",
+      "description": "A flock of starlings in 2,400 dots: each bird steers by its seven nearest neighbours, so the flock folds, stretches and closes on its own, and parts round your cursor like a hawk. One WebGL draw call for the sky of a hero or a CTA.",
+      "categories": [
+        "particles"
+      ],
+      "meta": {
+        "id": "BGD-3RNT9T",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "The sky of a hero, with the headline at the bottom",
+          "Behind a call to action",
+          "Agent, swarm, network and community products",
+          "Light pages, where the birds read as ink"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the flock is formed once and held, and the pointer does nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop. The pointer is read on the box with passive listeners, so links and buttons inside it work as usual.",
+            "What the pointer does is decoration: nothing is shown or hidden by it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a soft cloud of dots shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it moves without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The flock crosses the upper half of the box: text there needs a large size or a solid backing. The lower third stays clear."
+          ]
+        },
+        "motion": [
+          "Each bird steers by its seven nearest neighbours: it moves apart from one too close, turns to fly their way and moves toward their middle.",
+          "The flock chases a point that wanders the upper part of the box, so it stretches into ribbons, folds over itself and never settles.",
+          "The pointer is a hawk: birds near it fly from it, the flock bends round it and closes when it leaves.",
+          "It flies in fixed steps of a sixtieth of a second, so it looks the same at any frame rate.",
+          "It stops where it is when off screen, paused or in a hidden tab, and carries on from there.",
+          "With reduced motion it shows one still frame of a formed flock."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/murmuration/murmuration.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/murmuration/murmuration.tsx"
+        },
+        {
+          "path": "registry/backgrounds/murmuration/murmuration-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/murmuration/murmuration-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/murmuration/murmuration-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/murmuration/murmuration-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/murmuration/murmuration-flock.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/murmuration/murmuration-flock.ts"
+        },
+        {
+          "path": "registry/backgrounds/murmuration/murmuration-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/murmuration/murmuration-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/murmuration/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/murmuration/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "glass-blobs",
+      "type": "registry:component",
+      "title": "Glass blobs",
+      "description": "A few large bodies of clear glass drifting in 3D over a wash of colour: they bend the colour behind them, split it at their edges and merge where they meet, and one follows the pointer. One WebGL shader, with no textures.",
+      "categories": [
+        "shapes"
+      ],
+      "meta": {
+        "id": "BGD-RQAD6G",
+        "library": "backgrounds",
+        "types": [
+          "cta",
+          "hero"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Call-to-action bands at the end of a landing page",
+          "Hero backgrounds for AI and creative products",
+          "Launch and campaign pages",
+          "Sign-up bands with one headline and one button"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the bodies don't grow in or drift, nothing follows the pointer, and the grain holds still. One settled frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The pointer is read on the box, so links and buttons inside stay clickable.",
+            "The body that follows the pointer is decoration: it shows and does nothing a keyboard or screen reader user needs.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a still gradient of the colours with four pale rings shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion the bodies drift without end and there is no visible pause control; `paused` holds them, and they stop off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "Colour and glass pass behind your content: check the contrast of text over them in both themes, lower `strength`, or put text on a solid card."
+          ]
+        },
+        "motion": [
+          "The first time it comes on screen the bodies grow in over about 1.4 seconds, each a moment after the one before.",
+          "After that each drifts round its own spot, across, up and in depth, taking 30 to 55 seconds to go round. Where two come near, a neck grows between them and they become one shape, then part again.",
+          "One more body grows under the pointer, trails well behind it and joins the bodies it passes. It shrinks away when the pointer leaves, half as fast as it came.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one settled, still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/glass-blobs/glass-blobs.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/glass-blobs/glass-blobs.tsx"
+        },
+        {
+          "path": "registry/backgrounds/glass-blobs/glass-blobs-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/glass-blobs/glass-blobs-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/glass-blobs/glass-blobs-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/glass-blobs/glass-blobs-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/glass-blobs/glass-blobs-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/glass-blobs/glass-blobs-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/glass-blobs/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/glass-blobs/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "aurora",
+      "type": "registry:component",
+      "title": "Aurora",
+      "description": "The northern lights behind your content: curtains of light hang across the top of the box in slow folds, each with a thin bright hem and long rays above it, seen from below in perspective. One WebGL shader that leaves the lower third clear for a headline.",
+      "categories": [
+        "light"
+      ],
+      "meta": {
+        "id": "BGD-5PV9YN",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "auth",
+          "cta"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Dark hero sections with the headline set low",
+          "Sign-in and sign-up pages, behind the card",
+          "Launch, waitlist and changelog pages",
+          "Call-to-action bands on dark landing pages"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the curtains don't come up, their folds don't travel, and the grain holds still. One settled frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "By default the lowest third of the box has no light behind it, so a headline there keeps its full contrast.",
+            "Without WebGL, two still bands of the palette show instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion the folds travel without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The hems are the brightest lines in the frame: text over one loses contrast. Keep text below the horizon, or put it on a solid card."
+          ]
+        },
+        "motion": [
+          "The first time it comes on screen each curtain's rays grow up from its hem over about 1.8 seconds, each curtain a beat after the one before.",
+          "After that the folds travel slowly along each curtain on a seamless 36-second loop, while the rays shimmer and their height swells and settles.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one settled, still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/aurora/aurora.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/aurora/aurora.tsx"
+        },
+        {
+          "path": "registry/backgrounds/aurora/aurora-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/aurora/aurora-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/aurora/aurora-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/aurora/aurora-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/aurora/aurora-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/aurora/aurora-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/aurora/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/aurora/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "petals",
+      "type": "registry:component",
+      "title": "Petals",
+      "description": "A flower of light opens from the bottom edge, like a lotus seen from the side: nine translucent petals in three layers, crisp at the rim, that slowly open and close below your headline. One WebGL shader on a seamless loop.",
+      "categories": [
+        "light"
+      ],
+      "meta": {
+        "id": "BGD-VAQ3PG",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "auth",
+          "footer"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Hero sections, with the headline above the flower",
+          "Wellness, growth and creative product pages",
+          "Launch and waitlist pages",
+          "Sign-in pages and closing call-to-action bands"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the flower doesn't open or breathe, and the grain holds still. One open, still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "The upper 40% of the box has no light in it, so a headline there sits on the bare page colour.",
+            "Without WebGL, three still ovals of the palette show instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion the petals breathe without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "In a short band the flower reaches the middle of the box: check the contrast of text over it, lower `size`, or keep text to the top."
+          ]
+        },
+        "motion": [
+          "The first time it comes on screen the flower opens from a bud over about 1.8 seconds: each petal grows from the base and swings out, the back ones first.",
+          "After that it breathes on a seamless 12-second loop: each petal opens a few degrees and closes again on its own phase, its tip leaning a little later.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one open, still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/petals/petals.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/petals/petals.tsx"
+        },
+        {
+          "path": "registry/backgrounds/petals/petals-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/petals/petals-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/petals/petals-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/petals/petals-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/petals/petals-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/petals/petals-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/petals/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/petals/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "ink",
+      "type": "registry:component",
+      "title": "Ink",
+      "description": "Ink dropped into still water: three plumes sink from the top edge, roll into caps with curled edges and trail thin sheets behind them, deepening where they double. One WebGL shader on a seamless loop, at its best on a light page.",
+      "categories": [
+        "waves"
+      ],
+      "meta": {
+        "id": "BGD-QYEPBA",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "auth",
+          "features"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "Light-page heroes for writing, notes and publishing tools",
+          "Editorial and feature sections that need one picture",
+          "Sign-in and sign-up pages",
+          "Call-to-action bands, with the text on a solid card"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the ink doesn't sink or roll, and the grain holds still. One settled frame with all three plumes is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, three still columns of the inks show instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion the ink sinks without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "A cap can pass behind text in the middle of the frame, and on a light page dense ink is dark: put the headline low, where the frame stays mostly clear, or on a solid card."
+          ]
+        },
+        "motion": [
+          "Each plume enters small at the top edge, sinks fast and slows, and its cap grows and rolls up as it goes.",
+          "Near the end of its life it thins out to nothing, then starts again; the three start a third of a loop apart, so one is always entering as another fades.",
+          "The water drifts slowly, so the columns lean and their sheets fold. The whole picture loops every 40 seconds with no seam.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one settled, still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/ink/ink.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/ink/ink.tsx"
+        },
+        {
+          "path": "registry/backgrounds/ink/ink-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/ink/ink-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/ink/ink-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/ink/ink-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/ink/ink-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/ink/ink-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/ink/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/ink/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "whirl",
+      "type": "registry:component",
+      "title": "Whirl",
+      "description": "Silk drawn into a slow whirlpool: broad folds of cloth wind in toward an eye set off to one side, crisp on their crests and shadowed in their valleys, changing colour as they near it. One WebGL shader that follows your theme.",
+      "categories": [
+        "waves"
+      ],
+      "meta": {
+        "id": "BGD-4TJ6HE",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "auth"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "A hero with the headline on the quiet side",
+          "Behind a sign-in or sign-up card",
+          "Call-to-action bands",
+          "Launch pages for AI and creative products"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: no intro, no turning and still grain. One settled frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "The eye sits two-thirds of the way across by default, so the left of a wide box stays close to the page colour for text.",
+            "Without WebGL, a still sweep of the three colours round the eye shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it turns without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "Colour passes behind your content near the eye: check the contrast of text over it in both themes, move the eye with `center`, or put text on a solid card.",
+            "It is a slow turning spiral. It turns once in about 160 seconds, but keep `speed` at 1 or below for people sensitive to rotation."
+          ]
+        },
+        "motion": [
+          "The first time it comes on screen the cloth spreads out from the eye over 1.4 seconds, with every fold already in its place.",
+          "After that the whole whirl turns once in about 2 minutes 40, at a steady rate.",
+          "Each fold creeps in to the place of the one inside it in about 17 seconds, changing colour as it nears the eye.",
+          "Where the folds bunch drifts slowly round, so the picture never visibly repeats.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one settled, still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/whirl/whirl.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/whirl/whirl.tsx"
+        },
+        {
+          "path": "registry/backgrounds/whirl/whirl-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/whirl/whirl-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/whirl/whirl-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/whirl/whirl-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/whirl/whirl-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/whirl/whirl-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/whirl/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/whirl/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "ribbon",
+      "type": "registry:component",
+      "title": "Ribbon",
+      "description": "One wide satin ribbon crossing the frame in 3D: it twists to show a second colour on its back, rolls once over itself in a loop and drops a soft shadow where it crosses. WebGL with no library; the rest of the frame stays the page colour.",
+      "categories": [
+        "waves"
+      ],
+      "meta": {
+        "id": "BGD-V67RFR",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "auth"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-11",
+        "useCases": [
+          "A hero with the headline above or below the ribbon",
+          "Call-to-action bands, with the loop to one side",
+          "Sign-in and sign-up pages",
+          "Launch, gift and announcement pages"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the whole ribbon is shown at once, with no run-in, no waves and still grain. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. Nothing reacts to the pointer.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Most of the frame is the bare page colour, so a headline above or below the ribbon has nothing behind it.",
+            "Without WebGL, a slanted band of the ribbon's colours shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "With normal motion it moves without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The ribbon is solid colour: text that crosses it needs its contrast checked in both themes. Move the loop with `center`, or put text on a solid card."
+          ]
+        },
+        "motion": [
+          "The first time it comes on screen the ribbon runs across from the side it enters, over 1.6 seconds, slowing as it arrives.",
+          "After that it waves slowly along its length, one cycle in 40 to 60 seconds.",
+          "The loop drifts a little along the ribbon, and each twist slides to and fro on its own clock.",
+          "The whole motion repeats every 120 seconds with no seam.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/ribbon/ribbon.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/ribbon/ribbon.tsx"
+        },
+        {
+          "path": "registry/backgrounds/ribbon/ribbon-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/ribbon/ribbon-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/ribbon/ribbon-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/ribbon/ribbon-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/ribbon/ribbon-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/ribbon/ribbon-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/ribbon/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/ribbon/DESIGN.md"
+        }
+      ]
     }
   ]
 }
