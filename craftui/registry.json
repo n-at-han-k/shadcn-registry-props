@@ -15541,6 +15541,478 @@
       ]
     },
     {
+      "name": "grid",
+      "type": "registry:component",
+      "title": "Grid",
+      "description": "A fine grid of lines one device pixel wide, where short runs of light travel along a line in your primary and accent colours, the middle stays clear for a headline, and the lines brighten near the cursor: one WebGL shader for a hero or a feature section.",
+      "categories": [
+        "patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/backgrounds/grid/grid.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/grid/grid.tsx"
+        },
+        {
+          "path": "registry/backgrounds/grid/grid-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/grid/grid-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/grid/grid-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/grid/grid-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/grid/grid-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/grid/grid-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/grid/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BGD-SG36G0",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "features",
+          "cta"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-13",
+        "useCases": [
+          "SaaS heroes with a centred headline",
+          "Feature sections that need texture, not colour",
+          "Developer tool and docs landing pages",
+          "Call-to-action bands with the button in a clear middle"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the grid holds with the runs of light that are lit at the start, it does not drift, and the cursor brightens nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "By default the lines fade out toward the middle of the box, so a headline and a button have nothing behind them.",
+            "A run of light comes up over at least half a second and travels; nothing flashes.",
+            "Without WebGL, the same faint lines show instead, drawn in CSS, with nothing moving."
+          ],
+          "gaps": [
+            "With normal motion runs of light keep coming and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "With `clear=\"none\"` runs of light can pass behind text. Keep the default clear middle, or put the text on a solid card."
+          ]
+        },
+        "motion": [
+          "Each line has its own clock of 5 to 8 seconds. When it wins a turn, a run of light 5 to 10 cells long travels along it over half the turn, coming up and going out softly.",
+          "Lines within about four cells of the cursor take more ink, catching up with it in about 0.2 seconds.",
+          "With `drift`, the whole grid slides 8 CSS pixels a second, one device pixel at a time, so the lines stay sharp.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      }
+    },
+    {
+      "name": "perspective-grid",
+      "type": "registry:component",
+      "title": "Perspective grid",
+      "description": "A grid laid flat as a 3D floor, running back to a faint horizon and moving slowly toward you, where runs of light come down the depth lines in your primary and accent colours and the lines brighten near the floor point under the cursor: one WebGL shader for the lower half of a hero, a call-to-action band or a footer.",
+      "categories": [
+        "patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/backgrounds/perspective-grid/perspective-grid.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/perspective-grid/perspective-grid.tsx"
+        },
+        {
+          "path": "registry/backgrounds/perspective-grid/perspective-grid-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/perspective-grid/perspective-grid-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/perspective-grid/perspective-grid-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/perspective-grid/perspective-grid-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/perspective-grid/perspective-grid-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/perspective-grid/perspective-grid-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/perspective-grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/perspective-grid/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BGD-K8QBZA",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "footer"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-13",
+        "useCases": [
+          "Under a hero headline, filling the lower half",
+          "Call-to-action bands with the button above the horizon",
+          "The base of a footer",
+          "Developer, gaming and AI product launch pages"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the floor holds where it starts, with the runs of light that are lit at the start, and the cursor brightens nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Above the horizon there is nothing but the box's own background and one faint line, so a headline and a button there have nothing behind them.",
+            "A run of light comes up over at least half a second and travels; nothing flashes.",
+            "Without WebGL, a still flat grid shows in the lower part of the box instead, drawn in CSS and fading out toward the horizon."
+          ],
+          "gaps": [
+            "With normal motion the floor keeps moving and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "Lines and runs of light pass behind anything placed below the horizon: keep text above it, or put it on a solid card."
+          ]
+        },
+        "motion": [
+          "The floor moves toward you at 0.4 cells a second at speed 1, so a front cell passes in about two and a half seconds.",
+          "Each depth line has its own clock of 5 to 8 seconds. When it wins a turn, a run of light 7 to 14 cells long comes down it toward you over 60% of the turn, coming up and going out softly.",
+          "The lines within about two and a half cells of the floor point under the cursor take more ink, catching up with it in about 0.2 seconds.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      }
+    },
+    {
+      "name": "warp-grid",
+      "type": "registry:component",
+      "title": "Warp grid",
+      "description": "A fine line grid that bends round your cursor like a lens and springs back when it leaves, with soft rings that cross the lines now and then in your primary and accent colours and a clear middle for a headline: one WebGL shader for a hero or a section that invites play.",
+      "categories": [
+        "patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/backgrounds/warp-grid/warp-grid.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/warp-grid/warp-grid.tsx"
+        },
+        {
+          "path": "registry/backgrounds/warp-grid/warp-grid-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/warp-grid/warp-grid-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/warp-grid/warp-grid-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/warp-grid/warp-grid-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/warp-grid/warp-grid-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/warp-grid/warp-grid-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/warp-grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/warp-grid/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BGD-RS1FX5",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "features"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-13",
+        "useCases": [
+          "Heroes for editors, design tools and playgrounds",
+          "Sections that should answer the cursor",
+          "Developer tool landing pages with a centred headline",
+          "Feature sections that need texture and a little play"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the grid is drawn flat, with no bend and no rings, and the cursor bends nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "The bend is decoration only: nothing is shown or done by moving the cursor that a keyboard or screen reader user needs.",
+            "By default the lines fade out toward the middle of the box, and the bend adds no ink there, so a headline and a button have nothing bright behind them.",
+            "A ring comes up over 0.6 seconds and spreads slowly; nothing flashes.",
+            "Without WebGL, the same flat lines show instead, drawn in CSS, with nothing moving."
+          ],
+          "gaps": [
+            "With normal motion a soft ring crosses the lines every 5 to 8 seconds and there is no visible pause control; `speed={0}` stops the rings, `paused` holds everything, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "With `clear=\"none\"` bent and tinted lines can pass behind text. Keep the default clear middle, or put the text on a solid card."
+          ]
+        },
+        "motion": [
+          "The lines bend round the cursor over about six cells, pushed out like a lens (or pulled in like a well with a negative `strength`), and lines that move take more ink.",
+          "The bend follows the cursor on a damped spring: it lags, overshoots about a tenth and settles inside a second, and relaxes flat on the same spring when the cursor leaves.",
+          "Every 5 to 8 seconds a soft ring spreads from outside the middle, moves the lines by up to 2 pixels and tints them in the ink or an accent, then dies out over about five seconds.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still, flat frame."
+        ]
+      }
+    },
+    {
+      "name": "graph-paper",
+      "type": "registry:component",
+      "title": "Graph paper",
+      "description": "Engineering graph paper one device pixel wide: faint minor lines, stronger major lines every few cells, rulers along the top and left edges, a crosshair that eases from line to line under the cursor, and small rectangles that now and then trace themselves in your primary and accent colours: one WebGL shader for feature sections, docs and technical heroes.",
+      "categories": [
+        "patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/backgrounds/graph-paper/graph-paper.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/graph-paper/graph-paper.tsx"
+        },
+        {
+          "path": "registry/backgrounds/graph-paper/graph-paper-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/graph-paper/graph-paper-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/graph-paper/graph-paper-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/graph-paper/graph-paper-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/graph-paper/graph-paper-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/graph-paper/graph-paper-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/graph-paper/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/graph-paper/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BGD-QD0GNJ",
+        "library": "backgrounds",
+        "types": [
+          "features",
+          "hero",
+          "pricing"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-13",
+        "useCases": [
+          "Feature sections with cards on a full sheet",
+          "Docs and developer-tool landing pages",
+          "Heroes for technical and engineering products",
+          "Pricing sections that should feel measured"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the paper holds with the plot marks that are drawn at the start, and there is no crosshair. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Plot marks keep off the middle of the box, and with clear=\"center\" the lines and the crosshair fade out there too.",
+            "Each point of a plot mark comes up over at least 0.3 seconds as it is traced, and the crosshair fades in and out over about 0.4 seconds; nothing flashes.",
+            "Without WebGL, the same minor and major lines show instead, drawn in CSS, with nothing moving."
+          ],
+          "gaps": [
+            "With normal motion plot marks keep coming and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "With clear=\"none\" the lines and the crosshair cross the whole box, behind everything. Put text on a solid card, or keep the default clear=\"center\" for a headline on the paper.",
+            "At speed above 1 a plot mark's points come up faster than 0.3 seconds."
+          ]
+        },
+        "motion": [
+          "Three clocks of 7, 8 and 9 seconds. When one wins its turn, the outline of a rectangle 2 to 6 cells a side is traced along the grid lines at 8 cells a second, held 1.6 seconds and faded over 1 second, away from the middle of the box.",
+          "A crosshair snaps to the nearest minor line under the cursor and eases there in about 0.2 seconds; the ruler ticks at its row and column brighten. It fades out over about 0.4 seconds when the cursor leaves.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      }
+    },
+    {
+      "name": "isometric-grid",
+      "type": "registry:component",
+      "title": "Isometric grid",
+      "description": "The lattice of an isometric drawing, upright lines and lines at 30°, where each cell is one face of a cube and fills softly with your primary and accent colours, the middle stays clear for a headline, and faces near the cursor fill faintly: one WebGL shader for a hero or a feature section.",
+      "categories": [
+        "patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/backgrounds/isometric-grid/isometric-grid.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/isometric-grid/isometric-grid.tsx"
+        },
+        {
+          "path": "registry/backgrounds/isometric-grid/isometric-grid-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/isometric-grid/isometric-grid-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/isometric-grid/isometric-grid-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/isometric-grid/isometric-grid-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/isometric-grid/isometric-grid-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/isometric-grid/isometric-grid-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/isometric-grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/isometric-grid/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BGD-BPR2NQ",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "features"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-13",
+        "useCases": [
+          "Heroes for 3D, spatial and floor-plan products",
+          "Feature sections beside isometric illustrations",
+          "Game, infrastructure and builder tool landing pages",
+          "Hero headlines that need texture with a 3D feel"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the lattice holds with the faces that are filled at the start, and the cursor fills nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "By default the lattice fades out toward the middle of the box, so a headline and a button have nothing behind them.",
+            "A face fills over at least 0.4 seconds at the default speed and empties more slowly; nothing flashes.",
+            "Without WebGL, the same faint lattice shows instead, drawn in CSS, with nothing moving."
+          ],
+          "gaps": [
+            "With normal motion faces keep filling and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "With `clear=\"none\"` filled faces can sit behind text. Keep the default clear middle, or put the text on a solid card."
+          ]
+        },
+        "motion": [
+          "Each face of the lattice has its own clock of 4 to 7 seconds. When it wins a turn it fills softly over a tenth of the turn, holds, and empties over three tenths.",
+          "Faces within about three edges of the cursor fill faintly in the ink, each at its own strength, catching up with it in about 0.2 seconds.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      }
+    },
+    {
+      "name": "hex-grid",
+      "type": "registry:component",
+      "title": "Hex grid",
+      "description": "A honeycomb of faint hexagon outlines where slow waves spread from the edges and light the cells they pass in your primary and accent colours, a few cells blink between, the middle stays clear for a headline, and cells near the cursor wake: one WebGL shader for a hero or a call-to-action band.",
+      "categories": [
+        "patterns"
+      ],
+      "files": [
+        {
+          "path": "registry/backgrounds/hex-grid/hex-grid.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/hex-grid/hex-grid.tsx"
+        },
+        {
+          "path": "registry/backgrounds/hex-grid/hex-grid-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/hex-grid/hex-grid-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/hex-grid/hex-grid-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/hex-grid/hex-grid-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/hex-grid/hex-grid-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/hex-grid/hex-grid-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/hex-grid/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/hex-grid/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "BGD-D1END8",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "features",
+          "cta"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-13",
+        "useCases": [
+          "AI and machine learning product heroes",
+          "Security and threat detection landing pages",
+          "Web3 and blockchain sections with a centred pitch",
+          "Science and biotech call-to-action bands"
+        ],
+        "a11y": {
+          "keyboard": [],
+          "reducedMotion": "Nothing moves: the honeycomb holds with two waves part way out and a few cells lit, and the cursor wakes nothing. One still frame is drawn, and again when the size or the theme changes.",
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The cursor is heard on the window.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "By default the honeycomb fades out toward the middle of the box and waves start near the edges, so a headline and a button have nothing behind them.",
+            "A cell lights over at least 0.4 seconds and fades out more slowly; nothing flashes.",
+            "Without WebGL, the same faint honeycomb shows instead, drawn in CSS, with nothing moving."
+          ],
+          "gaps": [
+            "With normal motion waves keep coming and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "With `clear=\"none\"` waves can pass behind text. Keep the default clear middle, or put the text on a solid card."
+          ]
+        },
+        "motion": [
+          "About every 5 seconds a wave spreads from a cell near the edge at about 3 cells a second; each cell eases in over 0.4 seconds and out over 1.2, and the wave dies out after about six cells. At most two are out at once.",
+          "Between waves a few single cells blink on their own clocks of 4 to 7 seconds.",
+          "Cells within about three cells of the cursor light faintly, each at its own strength, with a short trail that fades in about a second.",
+          "It draws at most 30 times a second, stops when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one still frame."
+        ]
+      }
+    },
+    {
       "name": "dither-image",
       "type": "registry:component",
       "title": "Dither image",
@@ -16240,6 +16712,272 @@
           "path": "registry/backgrounds/ribbon/DESIGN.md",
           "type": "registry:file",
           "target": "components/backgrounds/ribbon/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "smoke",
+      "type": "registry:component",
+      "title": "Smoke",
+      "description": "A soft cloud of colour that follows your cursor across the box, trailing behind it and curling like smoke, on your page's own colour or filling the box: one WebGL shader, with no textures.",
+      "categories": [
+        "mesh"
+      ],
+      "meta": {
+        "id": "BGD-3TW6PH",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "cards",
+          "features",
+          "pricing"
+        ],
+        "styles": [
+          "motion",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-12",
+        "cardProps": {
+          "reveal": "always"
+        },
+        "useCases": [
+          "A light hero with a cloud of colour under the cursor",
+          "Call-to-action panels that answer the pointer",
+          "Stat and feature cards that fill with colour on hover",
+          "The plan you want picked on a pricing page"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the cloud does not follow the pointer, curl or wander. Pointing at the box or focusing something inside it still shows the colour, at once and with the cloud at rest.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to a link or button inside the box. The smoke shows while focus is inside, as it does on hover."
+            }
+          ],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it. The pointer is read on the box, so links and buttons inside stay clickable.",
+            "The box carries data-shown while the smoke is in, for hover, focus and touch alike, so text inside can change colour with it and never be left dark on a dark flood.",
+            "On a touch screen, where nothing hovers, the smoke shows all the time.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "Without WebGL, a still picture of the colour shows instead, drawn in CSS."
+          ],
+          "gaps": [
+            "A flood changes the colour behind your text: you choose the text colours for both states, so check the contrast of each (WCAG 1.4.3). A pale cloud passing behind white text lowers it for a moment.",
+            "With reveal=\"always\" the cloud wanders without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide)."
+          ]
+        },
+        "motion": [
+          "At rest nothing is drawn. Point at the box and the colour comes in over about a quarter of a second.",
+          "The cloud is four puffs in a chain. The first follows the pointer closely and each of the others follows the one ahead more slowly, so a quick move draws the cloud out into a tail and a pause lets it gather.",
+          "The smoke keeps curling while the pointer rests: its edges are drawn out by slow noise that turns over about once in 40 seconds.",
+          "When the pointer leaves, the cloud stays where it was and fades over about 300ms. Then it stops drawing.",
+          "With reveal=\"always\" the cloud wanders slowly round its resting place until a pointer arrives.",
+          "With reduced motion the colour shows and hides at once and the cloud stays still."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/smoke/smoke.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/smoke/smoke.tsx"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/smoke/smoke-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/smoke/smoke-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/smoke/smoke-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/smoke/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/smoke/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "stats-section",
+      "type": "registry:block",
+      "title": "Smoke stat cards",
+      "description": "A square-cornered stats section in a closed hairline grid: a heading, a smoke-filled call to action and three figures. Point at a card and it fills with its own colour while a soft cloud of smoke trails the cursor.",
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "id": "SEC-ZTPQ61",
+        "library": "templates",
+        "types": [
+          "stats"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-12",
+        "useCases": [
+          "Results and impact sections on landing pages",
+          "Customer outcome figures under a case study",
+          "About and investor pages that lead with numbers",
+          "Health, finance and SaaS pages with three key figures"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: a card shows and hides its colour at once, the smoke holds still and the text changes colour without a fade.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the call to action, then to any card that is a link (a stat with an href). A focused card fills with its colour, as on hover. Focus rings are square."
+            },
+            {
+              "keys": "Enter",
+              "action": "Follows the focused link."
+            }
+          ],
+          "notes": [
+            "The heading is an h2 by default (headingLevel changes it) and the figures are a list, one item each, so a screen reader announces three items.",
+            "The call to action is one link named by its words; its arrow and smoke are hidden from screen readers. Its label and fill are the theme's background and foreground, so it reads in light and dark.",
+            "Each figure and its line are plain text, rendered on the server. The smoke is a canvas marked aria-hidden that takes no input.",
+            "A card fills on hover, on keyboard focus and, on a touch screen where nothing hovers, all the time. Its text turns white from the same signal, so it is never left dark on the colour.",
+            "The three demo colours give white text 5:1 or more.",
+            "The grid's hairlines are decoration: 1px gaps between cells, not borders or table lines, so nothing extra is read out."
+          ],
+          "gaps": [
+            "The smoke in the call to action moves without end and has no pause control; it stops off screen, in a hidden tab and with reduced motion (WCAG 2.2.2 Pause, Stop, Hide).",
+            "The pale cloud lowers the contrast of text where it passes behind it. On a card it moves on with the pointer; lower the smoke's strength to limit it (WCAG 1.4.3).",
+            "White text on a card is fixed: pick card colours of 4.5:1 or more against white."
+          ]
+        },
+        "motion": [
+          "The call to action is filled with slow smoke that wanders on its own and follows the pointer along the button; on hover its arrow moves 2px to the right.",
+          "The cards are still at rest and draw nothing.",
+          "Point at a card and it fills with its own colour in about a quarter of a second; its text turns white on the same tempo.",
+          "A pale cloud of smoke comes over from the card's top right corner and follows the pointer, trailing behind it and curling.",
+          "Leave and the colour fades in about 300ms, with the smoke where it was.",
+          "With reduced motion colours change at once, all smoke holds still and the arrow does not move."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/sections/stats-section/stats-section.tsx",
+          "type": "registry:block",
+          "target": "components/sections/stats-section/stats-section.tsx"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke.tsx",
+          "type": "registry:component",
+          "target": "components/sections/stats-section/smoke.tsx"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/sections/stats-section/smoke-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke-engine.ts",
+          "type": "registry:lib",
+          "target": "components/sections/stats-section/smoke-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/smoke/smoke-config.ts",
+          "type": "registry:lib",
+          "target": "components/sections/stats-section/smoke-config.ts"
+        },
+        {
+          "path": "registry/sections/stats-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/stats-section/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "ellipse-blur",
+      "type": "registry:component",
+      "title": "Ellipse blur",
+      "description": "One large, soft ellipse of light on a pale page, with depth, uneven light and colours that travel round it. Six presets place it behind a product, a card, a button, a portrait or a screenshot, and every part is a prop: one WebGL shader, with no blur filter and no textures.",
+      "categories": [
+        "light"
+      ],
+      "meta": {
+        "id": "BGD-GFGY0E",
+        "library": "backgrounds",
+        "types": [
+          "hero",
+          "cta",
+          "pricing",
+          "features",
+          "auth",
+          "cards"
+        ],
+        "styles": [
+          "motion",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-12",
+        "useCases": [
+          "Product heroes with the product inside the ring",
+          "A ring of light behind a pricing or sign-up card",
+          "A soft haze behind a floating app screenshot",
+          "Call-to-action bands with an arc rising under the button",
+          "Sign-in pages with the form on the clean side"
+        ],
+        "a11y": {
+          "reducedMotion": "Nothing moves: the ellipse does not open, breathe, sweep or wobble. One settled frame is drawn, and again when the size or the theme changes.",
+          "keyboard": [],
+          "notes": [
+            "The canvas is aria-hidden and takes no pointer or keyboard input, so it is never a Tab stop and never blocks what is over it.",
+            "Your content is ordinary HTML inside the box, rendered on the server, so it is read and focused as usual.",
+            "The middle of the ring and the space above it stay close to the page colour, so a headline there keeps its contrast.",
+            "It is light in every theme: the box sets its own warm off-white background and dark text, so content inside keeps its contrast in dark mode.",
+            "Without WebGL, a still picture of the band shows instead, drawn as a CSS gradient."
+          ],
+          "gaps": [
+            "With normal motion it breathes without end and there is no visible pause control; `paused` holds it, and it stops off screen and in a hidden tab (WCAG 2.2.2 Pause, Stop, Hide).",
+            "Text placed over the band itself sits on saturated colour: check its contrast, lower `intensity`, or keep text in the clear middle."
+          ]
+        },
+        "motion": [
+          "The first time it comes on screen the light comes up while the ellipse opens from 86% of its size, over about 1.4 seconds.",
+          "After that it breathes: it swells and shrinks by 4% about every six seconds.",
+          "The light gathers on one side of the ellipse, and that side, with the colours, goes round once in about 18 seconds.",
+          "Two slow bulges travel round the ellipse at unequal rates, and the thick and thin patches of light drift, so it is never quite the same twice.",
+          "It stops drawing when it is off screen or the tab is hidden, and picks up where it left off.",
+          "With reduced motion it shows one settled, still frame."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/backgrounds/ellipse-blur/ellipse-blur.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/ellipse-blur/ellipse-blur.tsx"
+        },
+        {
+          "path": "registry/backgrounds/ellipse-blur/ellipse-blur-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/backgrounds/ellipse-blur/ellipse-blur-canvas.tsx"
+        },
+        {
+          "path": "registry/backgrounds/ellipse-blur/ellipse-blur-engine.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/ellipse-blur/ellipse-blur-engine.ts"
+        },
+        {
+          "path": "registry/backgrounds/ellipse-blur/ellipse-blur-config.ts",
+          "type": "registry:lib",
+          "target": "components/backgrounds/ellipse-blur/ellipse-blur-config.ts"
+        },
+        {
+          "path": "registry/backgrounds/ellipse-blur/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/backgrounds/ellipse-blur/DESIGN.md"
         }
       ]
     }
