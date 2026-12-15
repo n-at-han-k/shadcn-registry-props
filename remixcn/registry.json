@@ -83,9 +83,8 @@
       "name": "alert-dialog",
       "type": "registry:ui",
       "title": "Alert Dialog",
-      "description": "A modal native dialog with the alertdialog role that waits for an answer: a cancel and a confirming action, no dismissal by outside presses, and Escape to cancel.",
+      "description": "Dialog's alertdialog look: a modal native dialog that waits for an answer, with a cancel button that gets focus first, a confirming action, no dismissal by outside presses, and Escape to cancel.",
       "registryDependencies": [
-        "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/dialog.json",
         "https://remixcn.com/r/focus-scope.json",
         "https://remixcn.com/r/styles.json",
@@ -131,7 +130,7 @@
       "name": "aria",
       "type": "registry:lib",
       "title": "ARIA states",
-      "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML, and a disabledControl() mixin that keeps a disabled control focusable with aria-disabled and cancels its presses.",
+      "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML, with ariaStateStrings() as a mixin, and a disabledControl() mixin that keeps a disabled control focusable with aria-disabled and cancels its presses.",
       "registryDependencies": [
         "https://remixcn.com/r/licenses.json"
       ],
@@ -178,6 +177,8 @@
       "description": "A file or image with its name, details, upload state and actions, local previews that release their object URLs, a full-card trigger, and scrolling groups.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/image-status.json",
+        "https://remixcn.com/r/state.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
@@ -201,6 +202,8 @@
       "title": "Avatar",
       "description": "An image with a fallback while it loads or when it fails, plus a corner badge, groups and a count.",
       "registryDependencies": [
+        "https://remixcn.com/r/image-status.json",
+        "https://remixcn.com/r/state.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -221,7 +224,7 @@
       "name": "badge",
       "type": "registry:ui",
       "title": "Badge",
-      "description": "A small label in six variants, and badgeVariants() for links that look like badges.",
+      "description": "A small label in six variants: badge() gives a span or a link the look.",
       "registryDependencies": [
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
@@ -246,7 +249,6 @@
       "title": "Breadcrumb",
       "description": "A navigation landmark with an ordered list of native links, separators, the current page and an ellipsis.",
       "registryDependencies": [
-        "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
@@ -268,9 +270,9 @@
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
-      "description": "A message surface in seven looks that sizes to its text, aligns to either side, groups, and carries reactions, with bubbleContentVariants() for links and buttons.",
+      "description": "A message surface in seven looks that sizes to its text, aligns to either side, groups, and carries reactions, as mixins on your own elements, also links and buttons.",
       "registryDependencies": [
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/bubble-mixin.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -278,6 +280,29 @@
           "path": "registry/ui/bubble.tsx",
           "type": "registry:ui",
           "target": "@ui/bubble.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/bubble.tsx"
+      }
+    },
+    {
+      "name": "bubble-mixin",
+      "type": "registry:lib",
+      "title": "Bubble mixin",
+      "description": "The looks behind bubble() and its roles: a message surface in seven variants that sizes to its text and aligns to either side, its framed content, a group of bubbles and an overlapping row of reactions.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/bubble-mixin.ts",
+          "type": "registry:lib",
+          "target": "@lib/bubble-mixin.ts"
         }
       ],
       "meta": {
@@ -317,7 +342,7 @@
       "title": "Button Group",
       "description": "Joins buttons, inputs, text and separators into one control, in a row or a column.",
       "registryDependencies": [
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/button-group-mixins.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -325,6 +350,29 @@
           "path": "registry/ui/button-group.tsx",
           "type": "registry:ui",
           "target": "@ui/button-group.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/button-group.tsx"
+      }
+    },
+    {
+      "name": "button-group-mixins",
+      "type": "registry:lib",
+      "title": "Button Group mixins",
+      "description": "The buttonGroup() mixin, with buttonGroup.text() and buttonGroup.separator(), that the Button Group entry exposes: it joins the buttons, inputs, text and separators inside the element you render into one control, in a row or a column.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/button-group-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/button-group-mixins.ts"
         }
       ],
       "meta": {
@@ -569,13 +617,34 @@
       }
     },
     {
+      "name": "clipboard",
+      "type": "registry:lib",
+      "title": "Clipboard copy",
+      "description": "Makes a native button copy its text with the clipboardCopy() mixin: disabled until it runs in the browser, data-copied once the clipboard confirms and data-copy-failed on a refusal, with each result read by one shared live region in the button's language.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/clipboard.tsx",
+          "type": "registry:lib",
+          "target": "@lib/clipboard.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/code-block.tsx"
+      }
+    },
+    {
       "name": "code-block",
       "type": "registry:ui",
       "title": "Code Block",
-      "description": "Code, terminal output and diffs as escaped text, with a header, line numbers, line variants, your own highlighter's tokens and a copy button.",
+      "description": "Code, terminal output and diffs as escaped text, with a header, line numbers, line variants, your own highlighter's tokens and a copy mixin for your button.",
       "registryDependencies": [
-        "https://remixcn.com/r/button.json",
-        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/clipboard.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
@@ -655,6 +724,7 @@
       "title": "Command",
       "description": "A command menu: a search field over grouped commands, filtered and sorted as you type, with keyboard and pointer selection, shortcuts as text, and a command dialog.",
       "registryDependencies": [
+        "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/composite.json",
         "https://remixcn.com/r/dialog.json",
         "https://remixcn.com/r/icons.json",
@@ -941,15 +1011,14 @@
       "title": "Dialog",
       "description": "A native dialog over a dimmed page, modal or not, controlled or not, with triggers, close buttons, a title, a description, a header and a footer.",
       "registryDependencies": [
-        "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/focus-scope.json",
-        "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/layer.json",
         "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/native-dialog.json",
         "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/state.json",
         "https://remixcn.com/r/styles.json",
-        "https://remixcn.com/r/theme.json",
-        "https://remixcn.com/r/top-layer.json"
+        "https://remixcn.com/r/theme.json"
       ],
       "files": [
         {
@@ -1072,12 +1141,11 @@
       "name": "field",
       "type": "registry:ui",
       "title": "Field",
-      "description": "Native fieldsets, legends, labels, descriptions, separators and error alerts that lay out a form control in three orientations.",
+      "description": "A field() mixin and its roles that lay out native fieldsets, legends, labels, descriptions, separators and errors in three orientations, optional field.Context id wiring, and FieldError for a list of issues.",
       "registryDependencies": [
+        "https://remixcn.com/r/field-mixins.json",
+        "https://remixcn.com/r/field-wiring.json",
         "https://remixcn.com/r/icons.json",
-        "https://remixcn.com/r/label.json",
-        "https://remixcn.com/r/separator.json",
-        "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -1092,6 +1160,52 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/field.tsx"
+      }
+    },
+    {
+      "name": "field-mixins",
+      "type": "registry:lib",
+      "title": "Field mixins",
+      "description": "The field() mixin and its roles that Field exposes: the look and slots of fieldsets, legends, groups, fields, labels, descriptions, separators and errors on your native elements, with field.Context.",
+      "registryDependencies": [
+        "https://remixcn.com/r/field-wiring.json",
+        "https://remixcn.com/r/label.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/field-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/field-mixins.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/field.tsx"
+      }
+    },
+    {
+      "name": "field-wiring",
+      "type": "registry:lib",
+      "title": "Field wiring",
+      "description": "FieldContext and its label, control, description and error part mixins, which link one field's parts by id in the server's HTML and the browser.",
+      "registryDependencies": [
+        "https://remixcn.com/r/state.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/field-wiring.tsx",
+          "type": "registry:lib",
+          "target": "@lib/field-wiring.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/field/root/FieldRoot.tsx"
       }
     },
     {
@@ -1176,13 +1290,12 @@
       "title": "Hover Card",
       "description": "Previews what's behind a link while the pointer rests on it or it has keyboard focus. The card can be hovered, and touch follows the link.",
       "registryDependencies": [
-        "https://remixcn.com/r/anchor-position.json",
-        "https://remixcn.com/r/hover-intent.json",
-        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/hover-card-roles.json",
+        "https://remixcn.com/r/popup.json",
         "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/state.json",
         "https://remixcn.com/r/styles.json",
-        "https://remixcn.com/r/theme.json",
-        "https://remixcn.com/r/top-layer.json"
+        "https://remixcn.com/r/theme.json"
       ],
       "files": [
         {
@@ -1196,6 +1309,30 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/hover-card.tsx"
+      }
+    },
+    {
+      "name": "hover-card-roles",
+      "type": "registry:lib",
+      "title": "Hover card roles",
+      "description": "The behavior of a hover card's trigger and card: mixins that find the card's popup through the Context component you pass, open it on hover and keyboard focus, and place the card against its trigger as a native popover.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/popup.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/hover-card-roles.tsx",
+          "type": "registry:lib",
+          "target": "@lib/hover-card-roles.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/preview-card/trigger/PreviewCardTrigger.tsx"
       }
     },
     {
@@ -1383,6 +1520,28 @@
       }
     },
     {
+      "name": "image-status",
+      "type": "registry:lib",
+      "title": "Image status",
+      "description": "A mixin that reads whether a native image is loading, loaded or failed and writes it as data-image-status on the image and its marked parent, so CSS shows a fallback.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/image-status.ts",
+          "type": "registry:lib",
+          "target": "@lib/image-status.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/avatar/image/useImageLoadingStatus.ts"
+      }
+    },
+    {
       "name": "inline-citation",
       "type": "registry:component",
       "title": "Inline Citation",
@@ -1410,7 +1569,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "A native input for text, email, numbers, dates, times, files and colors, with literal ARIA states.",
+      "description": "An input() mixin that gives your own native input shadcn's look for text, email, numbers, dates, times, files and colors, with literal ARIA states.",
       "registryDependencies": [
         "https://remixcn.com/r/aria.json",
         "https://remixcn.com/r/styles.json",
@@ -1485,10 +1644,10 @@
       "name": "item",
       "type": "registry:ui",
       "title": "Item",
-      "description": "A row with media, a title, a description and actions, in groups that are lists, and itemVariants() for links.",
+      "description": "An item() mixin and its roles that lay out a row of media, a title, a description and actions on the elements you render, links and lists too.",
       "registryDependencies": [
+        "https://remixcn.com/r/item-mixins.json",
         "https://remixcn.com/r/separator.json",
-        "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -1506,10 +1665,33 @@
       }
     },
     {
+      "name": "item-mixins",
+      "type": "registry:lib",
+      "title": "Item mixins",
+      "description": "The item() mixin and its roles that Item exposes: the look, variants, sizes and slots of a row of media, a title, a description and actions on your elements.",
+      "registryDependencies": [
+        "https://remixcn.com/r/separator-mixins.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/item-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/item-mixins.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/item.tsx"
+      }
+    },
+    {
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "Native kbd elements for single keys and key combinations.",
+      "description": "kbd() and kbd.group() for native kbd elements of single keys and key combinations.",
       "registryDependencies": [
         "https://remixcn.com/r/theme.json"
       ],
@@ -1531,7 +1713,7 @@
       "name": "label",
       "type": "registry:ui",
       "title": "Label",
-      "description": "A native label that names its control and dims with a disabled one.",
+      "description": "A label() mixin that gives your own native label shadcn's look, dimmed with a disabled control.",
       "registryDependencies": [
         "https://remixcn.com/r/theme.json"
       ],
@@ -1795,9 +1977,9 @@
       "name": "marker",
       "type": "registry:ui",
       "title": "Marker",
-      "description": "A status line, note or labelled divider in a conversation, with a decorative icon and markerVariants() for links and buttons.",
+      "description": "A status line, note or labelled divider in a conversation, with a decorative icon, as mixins on your own elements, also links and buttons.",
       "registryDependencies": [
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/marker-mixin.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -1805,6 +1987,29 @@
           "path": "registry/ui/marker.tsx",
           "type": "registry:ui",
           "target": "@ui/marker.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/marker.tsx"
+      }
+    },
+    {
+      "name": "marker-mixin",
+      "type": "registry:lib",
+      "title": "Marker mixin",
+      "description": "The looks behind marker() and its roles: a status line, note or labelled divider in three variants, its decorative icon and its text.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/marker-mixin.ts",
+          "type": "registry:lib",
+          "target": "@lib/marker-mixin.ts"
         }
       ],
       "meta": {
@@ -1934,14 +2139,35 @@
       }
     },
     {
+      "name": "native-dialog",
+      "type": "registry:lib",
+      "title": "Native dialog",
+      "description": "Opens and closes a native dialog with the nativeDialog() mixin, modal or not, keeps focus inside while it switches, reports a close the browser made on its own, waits for its motion, and closes a dialog it left open when it's removed.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/native-dialog.ts",
+          "type": "registry:lib",
+          "target": "@lib/native-dialog.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/remix-run/remix/blob/9681e82041a42e0b455ea6e3611fa39aa5efe85e/packages/ui/src/dialog.ts"
+      }
+    },
+    {
       "name": "native-select",
       "type": "registry:ui",
       "title": "Native Select",
-      "description": "A native select with a chevron, two sizes, option groups, and default or controlled values in the server HTML.",
+      "description": "A nativeSelect() mixin that gives your own native select shadcn's look, with its chevron, two sizes and literal ARIA states.",
       "registryDependencies": [
-        "https://remixcn.com/r/aria.json",
-        "https://remixcn.com/r/icons.json",
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/native-select-mixin.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -1949,6 +2175,30 @@
           "path": "registry/ui/native-select.tsx",
           "type": "registry:ui",
           "target": "@ui/native-select.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/native-select.tsx"
+      }
+    },
+    {
+      "name": "native-select-mixin",
+      "type": "registry:lib",
+      "title": "Native Select mixin",
+      "description": "The look behind nativeSelect(): shadcn's native select border, radius, sizes and states, with its chevron, on your own select.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/native-select-mixin.ts",
+          "type": "registry:lib",
+          "target": "@lib/native-select-mixin.ts"
         }
       ],
       "meta": {
@@ -1996,7 +2246,6 @@
       "description": "Native page links with the current page, Previous and Next, an ellipsis, and turned-off boundary links. No JavaScript needed.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
-        "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
@@ -2068,6 +2317,36 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/popover.tsx"
+      }
+    },
+    {
+      "name": "popup",
+      "type": "registry:lib",
+      "title": "Popup",
+      "description": "The shared state and parts of a native popup: a Context's open state, its triggers and surface with a cancelable open-change event, and trigger, surface and close mixins that work natively before the script runs and add placement, dismissal, focus, modality, the top layer and hover once it does.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/focus-scope.json",
+        "https://remixcn.com/r/hover-intent.json",
+        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/modal.json",
+        "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/state.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/popup.tsx",
+          "type": "registry:lib",
+          "target": "@lib/popup.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/popover/root/PopoverRoot.tsx"
       }
     },
     {
@@ -2326,8 +2605,9 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A horizontal or vertical line, meaningful or decorative.",
+      "description": "A separator() mixin that draws a horizontal or vertical line on your element, meaningful or decorative.",
       "registryDependencies": [
+        "https://remixcn.com/r/separator-mixins.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -2345,14 +2625,34 @@
       }
     },
     {
+      "name": "separator-mixins",
+      "type": "registry:lib",
+      "title": "Separator mixins",
+      "description": "The separator() mixin that Separator exposes: a horizontal or vertical line on your element, with Base UI's role and orientation, meaningful or decorative.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/separator-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/separator-mixins.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/separator.tsx"
+      }
+    },
+    {
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "A Dialog that slides in from the top, right, bottom or left edge of the screen.",
+      "description": "Dialog's look along the top, right, bottom or left edge of the screen, with a close button that stays in the corner.",
       "registryDependencies": [
-        "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/dialog.json",
-        "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
@@ -3470,8 +3770,9 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "A placeholder shape that pulses while content loads, hidden from assistive technology.",
+      "description": "A skeleton() mixin that gives your own element shadcn's placeholder look, pulsing while content loads.",
       "registryDependencies": [
+        "https://remixcn.com/r/skeleton-mixin.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -3479,6 +3780,28 @@
           "path": "registry/ui/skeleton.tsx",
           "type": "registry:ui",
           "target": "@ui/skeleton.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/skeleton.tsx"
+      }
+    },
+    {
+      "name": "skeleton-mixin",
+      "type": "registry:lib",
+      "title": "Skeleton mixin",
+      "description": "The look behind skeleton(): a muted, rounded shape that pulses while content loads, still for reduced motion and drawn with a border in forced colors.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/skeleton-mixin.ts",
+          "type": "registry:lib",
+          "target": "@lib/skeleton-mixin.ts"
         }
       ],
       "meta": {
@@ -3612,6 +3935,28 @@
       }
     },
     {
+      "name": "state",
+      "type": "registry:lib",
+      "title": "State",
+      "description": "The shared contract of stateful widgets: a Context's value the caller may control, a bubbling, cancelable event that announces each proposed change with its on…() mixin, and a registry its parts join through ref().",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/state.ts",
+          "type": "registry:lib",
+          "target": "@lib/state.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/utils/src/useControlled.ts"
+      }
+    },
+    {
       "name": "styles",
       "type": "registry:lib",
       "title": "Style conventions",
@@ -3716,7 +4061,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Native table, caption, header, body, footer, row, head and cell parts in a container that scrolls sideways. No JavaScript needed.",
+      "description": "Mixins that give the native table, caption, header, body, footer, row, head and cell you render their look, in a container that scrolls sideways. No JavaScript needed.",
       "registryDependencies": [
         "https://remixcn.com/r/badge.json",
         "https://remixcn.com/r/button.json",
@@ -3725,6 +4070,7 @@
         "https://remixcn.com/r/input.json",
         "https://remixcn.com/r/native-select.json",
         "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/table-mixins.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -3732,6 +4078,29 @@
           "path": "registry/ui/table.tsx",
           "type": "registry:ui",
           "target": "@ui/table.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/table.tsx"
+      }
+    },
+    {
+      "name": "table-mixins",
+      "type": "registry:lib",
+      "title": "Table mixins",
+      "description": "The looks behind table() and its roles: a native table, its scrolling container, caption, header, body, footer, row, head and cell, each with its data slot.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/table-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/table-mixins.ts"
         }
       ],
       "meta": {
@@ -3847,7 +4216,7 @@
       "name": "textarea",
       "type": "registry:ui",
       "title": "Textarea",
-      "description": "A native textarea that grows with its text where the browser supports it.",
+      "description": "A textarea() mixin that gives your own native textarea shadcn's look, growing with its text where the browser supports it, with literal ARIA states.",
       "registryDependencies": [
         "https://remixcn.com/r/aria.json",
         "https://remixcn.com/r/styles.json",
@@ -4019,11 +4388,12 @@
       "description": "A short description of its trigger on hover and keyboard focus, with an arrow, shared delays and Escape. The trigger is described before any script runs.",
       "registryDependencies": [
         "https://remixcn.com/r/anchor-position.json",
-        "https://remixcn.com/r/hover-intent.json",
-        "https://remixcn.com/r/layer.json",
+        "https://remixcn.com/r/popup.json",
         "https://remixcn.com/r/portal.json",
+        "https://remixcn.com/r/state.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json",
+        "https://remixcn.com/r/tooltip-roles.json",
         "https://remixcn.com/r/top-layer.json"
       ],
       "files": [
@@ -4038,6 +4408,31 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/tooltip.tsx"
+      }
+    },
+    {
+      "name": "tooltip-roles",
+      "type": "registry:lib",
+      "title": "Tooltip roles",
+      "description": "The behavior of a tooltip's trigger and content: mixins that find the tooltip's state through the Context component you pass, describe the trigger, open on hover and keyboard focus with its group's delays, and place the content against the trigger or the pointer as a native popover.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/popup.json",
+        "https://remixcn.com/r/top-layer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/tooltip-roles.tsx",
+          "type": "registry:lib",
+          "target": "@lib/tooltip-roles.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.4.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/tooltip/trigger/TooltipTrigger.tsx"
       }
     },
     {

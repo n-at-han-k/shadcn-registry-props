@@ -25,11 +25,35 @@
           "type": "registry:component"
         }
       ],
-      "docs": "Render <Editor /> from components/editor.tsx; it is a client component. onChange gets the editor: read the document with editor.getJSON() or editor.getMarkdown(). Docs: https://gotipe.com/docs/ui/block-editor/",
+      "docs": "Import { Editor } from editor.tsx in your configured components directory. Render it in a client component. In onChange, read the document with editor.getJSON() or editor.getMarkdown(). https://gotipe.com/docs/ui/block-editor/",
       "categories": [
         "editor",
         "rich-text",
         "markdown"
+      ]
+    },
+    {
+      "name": "markdown-file",
+      "type": "registry:component",
+      "title": "React Markdown editor for existing files",
+      "description": "MIT React Markdown editor for a file with YAML front matter. Keep a source snapshot per open file and preserve unchanged Markdown, including CRLF line endings. Bring your own file storage and controls.",
+      "author": "GoTipe <https://gotipe.com>",
+      "dependencies": [
+        "@gotipe/core",
+        "@gotipe/markdown",
+        "@gotipe/react"
+      ],
+      "files": [
+        {
+          "path": "examples/markdown-file/markdown-file.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "Import { MarkdownFile } from markdown-file.tsx in your configured components directory. In a client component, pass fileId, the loaded source string and onSave(fileId, text). Keep edits in your app. Change fileId to open a different file. https://gotipe.com/docs/frameworks/react/#add-markdownfile-to-an-existing-app",
+      "categories": [
+        "editor",
+        "markdown",
+        "react"
       ]
     }
   ]

@@ -207,6 +207,49 @@
       ]
     },
     {
+      "name": "list-card",
+      "type": "registry:component",
+      "title": "List Card",
+      "description": "A framed list with inset rows, dividers and active states.",
+      "dependencies": [
+        "cnfast"
+      ],
+      "cssVars": {
+        "theme": {
+          "color-table-frame": "var(--table-frame)",
+          "color-table-shell-border": "var(--table-shell-border)",
+          "color-table-card": "var(--table-card)",
+          "color-table-card-border": "var(--table-card-border)",
+          "color-table-row-border": "var(--table-row-border)",
+          "shadow-table-card": "var(--table-card-shadow)"
+        },
+        "light": {
+          "table-frame": "var(--muted)",
+          "table-shell-border": "#e4e4e4",
+          "table-card": "#ffffff",
+          "table-card-border": "#e3e3e3",
+          "table-row-border": "#eeeeee",
+          "table-card-shadow": "0 1px 2px hsl(0 0% 10% / 0.06), 0 2px 8px -2px hsl(0 0% 10% / 0.06)"
+        },
+        "dark": {
+          "table-shell": "#161616",
+          "table-frame": "var(--table-shell)",
+          "table-shell-border": "#232323",
+          "table-card": "#1f1f1f",
+          "table-card-border": "#333333",
+          "table-row-border": "#292929",
+          "table-card-shadow": "inset 0 1px 0 hsl(0 0% 100% / 0.05), inset 0 0 0 1px hsl(0 0% 100% / 0.015), inset 0 12px 18px -16px hsl(0 0% 100% / 0.035)"
+        }
+      },
+      "files": [
+        {
+          "path": "../../packages/ui/src/components/ui/list-card.tsx",
+          "type": "registry:component",
+          "target": "components/list-card/components/list-card.tsx"
+        }
+      ]
+    },
+    {
       "name": "notra-title-card",
       "type": "registry:component",
       "title": "Title Card",
@@ -1666,6 +1709,27 @@
       ]
     },
     {
+      "name": "notra-search-input",
+      "type": "registry:component",
+      "title": "Search Input",
+      "description": "A raised search field with a leading icon and an optional clear action.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-input-group.json"
+      ],
+      "files": [
+        {
+          "path": "../../packages/ui/src/components/registry/search-input/components/search-input.tsx",
+          "type": "registry:component",
+          "target": "components/search-input/components/search-input.tsx"
+        }
+      ]
+    },
+    {
       "name": "notra-combobox",
       "type": "registry:component",
       "title": "Combobox",
@@ -2011,9 +2075,11 @@
       "description": "Notra's rounded status badge with semantic colors and an optional icon.",
       "dependencies": [
         "@base-ui/react",
+        "@hugeicons/core-free-icons",
         "@hugeicons/react",
         "class-variance-authority",
-        "cnfast"
+        "cnfast",
+        "motion"
       ],
       "cssVars": {
         "theme": {
@@ -2063,6 +2129,21 @@
           "path": "../../packages/ui/src/components/ui/badge.tsx",
           "type": "registry:component",
           "target": "components/status-badge/components/ui/badge.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/button.tsx",
+          "type": "registry:component",
+          "target": "components/status-badge/components/ui/button.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/button-content.tsx",
+          "type": "registry:component",
+          "target": "components/status-badge/components/ui/button-content.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/lib/motion.ts",
+          "type": "registry:lib",
+          "target": "components/status-badge/lib/motion.ts"
         },
         {
           "path": "../../packages/ui/src/types/status-badge.ts",
@@ -2327,6 +2408,94 @@
           "path": "../../packages/ui/src/components/registry/card/types/card.ts",
           "type": "registry:lib",
           "target": "components/card/types/card.ts"
+        }
+      ]
+    },
+    {
+      "name": "artifact-renderer",
+      "type": "registry:component",
+      "title": "Artifact Renderer",
+      "description": "A report with headline metrics, charts, tables, callouts and sources, for full pages and chat panels.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "class-variance-authority",
+        "cnfast"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/card.json",
+        "https://ui.usenotra.com/r/metric-panel.json",
+        "https://ui.usenotra.com/r/status-badge.json",
+        "https://ui.usenotra.com/r/notra-skeleton.json"
+      ],
+      "cssVars": {
+        "theme": {
+          "text-compact": "0.8125rem",
+          "color-table-frame": "var(--table-frame)",
+          "color-table-shell": "var(--table-shell)",
+          "color-table-shell-border": "var(--table-shell-border)",
+          "color-table-card": "var(--table-card)",
+          "color-table-card-border": "var(--table-card-border)",
+          "color-table-row-border": "var(--table-row-border)",
+          "shadow-table-card": "var(--table-card-shadow)",
+          "color-subtle-foreground": "var(--subtle-foreground)"
+        },
+        "light": {
+          "table-frame": "var(--muted)",
+          "table-shell": "#f2f2f2",
+          "table-shell-border": "#e4e4e4",
+          "table-card": "#ffffff",
+          "table-card-border": "#e3e3e3",
+          "table-row-border": "#eeeeee",
+          "table-card-shadow": "0 1px 2px hsl(0 0% 10% / 0.06), 0 2px 8px -2px hsl(0 0% 10% / 0.06)",
+          "subtle-foreground": "oklch(0.52 0 0)"
+        },
+        "dark": {
+          "table-frame": "var(--table-shell)",
+          "table-shell": "#161616",
+          "table-shell-border": "#232323",
+          "table-card": "#1f1f1f",
+          "table-card-border": "#333333",
+          "table-row-border": "#292929",
+          "table-card-shadow": "inset 0 1px 0 hsl(0 0% 100% / 0.05), inset 0 0 0 1px hsl(0 0% 100% / 0.015), inset 0 12px 18px -16px hsl(0 0% 100% / 0.035)",
+          "subtle-foreground": "oklch(0.66 0.006 270)"
+        }
+      },
+      "files": [
+        {
+          "path": "../../packages/ui/src/components/registry/artifact/components/artifact.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/registry/artifact/components/artifact-metric-bars.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-metric-bars.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/registry/artifact/lib/metric-chart.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/metric-chart.ts"
+        },
+        {
+          "path": "../../packages/ui/src/components/registry/artifact/lib/table.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/table.ts"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/alert.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/alert.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/table.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/table.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/registry/table/constants/table.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/table.ts"
         }
       ]
     },
@@ -13600,7 +13769,7 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "input",
+        "https://ui.usenotra.com/r/notra-search-input.json",
         "scroll-area"
       ],
       "files": [
@@ -14425,6 +14594,7 @@
         "button",
         "input",
         "scroll-area",
+        "https://ui.usenotra.com/r/notra-search-input.json",
         "https://ui.usenotra.com/r/notra-select.json",
         "sheet",
         "tabs"
@@ -15170,6 +15340,545 @@
           "table-card-shadow": "inset 0 1px 0 hsl(0 0% 100% / 0.05), inset 0 0 0 1px hsl(0 0% 100% / 0.015), inset 0 12px 18px -16px hsl(0 0% 100% / 0.035)"
         }
       }
+    },
+    {
+      "name": "artifact-document",
+      "type": "registry:component",
+      "title": "Artifact Document",
+      "description": "The page an artifact renders on: an eyebrow with what it is and its date, a title and summary whose numbers stand out, then its blocks.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/components/artifact-document.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-document.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/components/artifact-section.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-section.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/lib/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/types/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/types/artifact.ts"
+        }
+      ]
+    },
+    {
+      "name": "artifact-metrics",
+      "type": "registry:component",
+      "title": "Artifact Metrics",
+      "description": "A row of headline numbers on one card, each with its change as a colored badge, a note and small daily bars.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-table.json",
+        "https://ui.usenotra.com/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/components/artifact-metrics.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-metrics.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/components/artifact-section.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-section.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/lib/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/types/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/types/artifact.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-subtle-foreground": "var(--subtle-foreground)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "subtle-foreground": "oklch(0.52 0 0)",
+          "success": "oklch(0.55 0.109 155)",
+          "warning": "oklch(0.57 0.113 55)"
+        },
+        "dark": {
+          "subtle-foreground": "oklch(0.66 0.006 270)",
+          "success": "oklch(0.7 0.125 155)",
+          "warning": "oklch(0.7 0.125 55)"
+        }
+      }
+    },
+    {
+      "name": "artifact-table",
+      "type": "registry:component",
+      "title": "Artifact Table",
+      "description": "A table of plain cells that right-aligns numeric columns and colors changes like +18% by whether they are good news.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/components/artifact-table.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-table.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/components/artifact-section.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-section.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/lib/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/types/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/types/artifact.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-subtle-foreground": "var(--subtle-foreground)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "subtle-foreground": "oklch(0.52 0 0)",
+          "success": "oklch(0.55 0.109 155)",
+          "warning": "oklch(0.57 0.113 55)"
+        },
+        "dark": {
+          "subtle-foreground": "oklch(0.66 0.006 270)",
+          "success": "oklch(0.7 0.125 155)",
+          "warning": "oklch(0.7 0.125 55)"
+        }
+      }
+    },
+    {
+      "name": "artifact-callout",
+      "type": "registry:component",
+      "title": "Artifact Callout",
+      "description": "A highlighted note in an artifact, in info, success, warning or danger, built on the Notra Alert.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-alert.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/components/artifact-callout.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-callout.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/lib/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/types/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/types/artifact.ts"
+        }
+      ]
+    },
+    {
+      "name": "artifact-markdown",
+      "type": "registry:component",
+      "title": "Artifact Markdown",
+      "description": "An artifact's prose from GitHub-flavored Markdown, rendered with Streamdown at the document's reading size.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn",
+        "streamdown"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/components/artifact-markdown.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-markdown.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/lib/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/types/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/types/artifact.ts"
+        }
+      ]
+    },
+    {
+      "name": "artifact-sources",
+      "type": "registry:component",
+      "title": "Artifact Sources",
+      "description": "The numbered links an artifact's numbers and claims came from, with each link's host.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/components/artifact-sources.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/components/artifact-sources.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/lib/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/lib/artifact.ts"
+        },
+        {
+          "path": "registry/notra/artifact/types/artifact.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/types/artifact.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-subtle-foreground": "var(--subtle-foreground)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "subtle-foreground": "oklch(0.52 0 0)",
+          "success": "oklch(0.55 0.109 155)",
+          "warning": "oklch(0.57 0.113 55)"
+        },
+        "dark": {
+          "subtle-foreground": "oklch(0.66 0.006 270)",
+          "success": "oklch(0.7 0.125 155)",
+          "warning": "oklch(0.7 0.125 55)"
+        }
+      }
+    },
+    {
+      "name": "brief-item",
+      "type": "registry:component",
+      "title": "Brief Item",
+      "description": "One row of a daily brief: category, title, summary, the call to make and a folded Why this with its sources.",
+      "dependencies": [
+        "@base-ui/react",
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/list-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/daily-brief/components/brief-item.tsx",
+          "type": "registry:component",
+          "target": "components/daily-brief/components/brief-item.tsx"
+        },
+        {
+          "path": "registry/notra/daily-brief/types/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/types/daily-brief.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-subtle-foreground": "var(--subtle-foreground)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "subtle-foreground": "oklch(0.52 0 0)",
+          "success": "oklch(0.55 0.109 155)",
+          "warning": "oklch(0.57 0.113 55)"
+        },
+        "dark": {
+          "subtle-foreground": "oklch(0.66 0.006 270)",
+          "success": "oklch(0.7 0.125 155)",
+          "warning": "oklch(0.7 0.125 55)"
+        }
+      }
+    },
+    {
+      "name": "brief-list",
+      "type": "registry:component",
+      "title": "Brief List",
+      "description": "A daily brief's items on one framed list that folds the rest behind Show N more.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/list-card.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/daily-brief/components/brief-list.tsx",
+          "type": "registry:component",
+          "target": "components/daily-brief/components/brief-list.tsx"
+        },
+        {
+          "path": "registry/notra/daily-brief/types/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/types/daily-brief.ts"
+        }
+      ]
+    },
+    {
+      "name": "brief-todos",
+      "type": "registry:component",
+      "title": "Brief To-dos",
+      "description": "Things only a person can do, checked off in place with a round checkbox; the detail folds into a short note.",
+      "dependencies": [
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-checkbox.json",
+        "https://ui.usenotra.com/r/notra-table.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/daily-brief/components/brief-todos.tsx",
+          "type": "registry:component",
+          "target": "components/daily-brief/components/brief-todos.tsx"
+        },
+        {
+          "path": "registry/notra/daily-brief/constants/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/constants/daily-brief.ts"
+        },
+        {
+          "path": "registry/notra/daily-brief/hooks/use-animated-size.ts",
+          "type": "registry:hook",
+          "target": "components/daily-brief/hooks/use-animated-size.ts"
+        },
+        {
+          "path": "registry/notra/daily-brief/types/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/types/daily-brief.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-subtle-foreground": "var(--subtle-foreground)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "subtle-foreground": "oklch(0.52 0 0)",
+          "success": "oklch(0.55 0.109 155)",
+          "warning": "oklch(0.57 0.113 55)"
+        },
+        "dark": {
+          "subtle-foreground": "oklch(0.66 0.006 270)",
+          "success": "oklch(0.7 0.125 155)",
+          "warning": "oklch(0.7 0.125 55)"
+        }
+      }
+    },
+    {
+      "name": "brief-feedback",
+      "type": "registry:component",
+      "title": "Brief Feedback",
+      "description": "Was this brief useful: two thumbs, a note that opens under the picked one, and a thank-you the box eases into.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "cn",
+        "motion"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-button.json",
+        "https://ui.usenotra.com/r/notra-kbd.json",
+        "https://ui.usenotra.com/r/notra-textarea.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/daily-brief/components/brief-feedback.tsx",
+          "type": "registry:component",
+          "target": "components/daily-brief/components/brief-feedback.tsx"
+        },
+        {
+          "path": "registry/notra/daily-brief/constants/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/constants/daily-brief.ts"
+        },
+        {
+          "path": "registry/notra/daily-brief/hooks/use-animated-size.ts",
+          "type": "registry:hook",
+          "target": "components/daily-brief/hooks/use-animated-size.ts"
+        },
+        {
+          "path": "registry/notra/daily-brief/types/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/types/daily-brief.ts"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-subtle-foreground": "var(--subtle-foreground)",
+          "color-success": "var(--success)",
+          "color-warning": "var(--warning)"
+        },
+        "light": {
+          "subtle-foreground": "oklch(0.52 0 0)",
+          "success": "oklch(0.55 0.109 155)",
+          "warning": "oklch(0.57 0.113 55)"
+        },
+        "dark": {
+          "subtle-foreground": "oklch(0.66 0.006 270)",
+          "success": "oklch(0.7 0.125 155)",
+          "warning": "oklch(0.7 0.125 55)"
+        }
+      }
+    },
+    {
+      "name": "daily-brief-card",
+      "type": "registry:component",
+      "title": "Daily Brief Card",
+      "description": "A small card that says today's brief is ready, over a shrunken render of the brief, with a dismiss button on hover.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "@hugeicons/react",
+        "cn"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/daily-brief/components/daily-brief-card.tsx",
+          "type": "registry:component",
+          "target": "components/daily-brief/components/daily-brief-card.tsx"
+        },
+        {
+          "path": "registry/notra/daily-brief/types/daily-brief.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/types/daily-brief.ts"
+        }
+      ]
+    },
+    {
+      "name": "artifact",
+      "type": "registry:block",
+      "title": "Artifact",
+      "description": "A full artifact: eyebrow, title, summary, metrics, Markdown, a table, a callout and sources.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/artifact-document.json",
+        "https://ui.usenotra.com/r/artifact-metrics.json",
+        "https://ui.usenotra.com/r/artifact-table.json",
+        "https://ui.usenotra.com/r/artifact-callout.json",
+        "https://ui.usenotra.com/r/artifact-markdown.json",
+        "https://ui.usenotra.com/r/artifact-sources.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/artifact/examples/artifact-demo.tsx",
+          "type": "registry:component",
+          "target": "components/artifact/examples/artifact-demo.tsx"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact-demo.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact-demo.ts"
+        }
+      ]
+    },
+    {
+      "name": "daily-brief",
+      "type": "registry:block",
+      "title": "Daily Brief",
+      "description": "A daily brief page: headline numbers, items to decide on, a callout, to-dos and a feedback question.",
+      "dependencies": [
+        "@hugeicons/core-free-icons",
+        "cn"
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/artifact-document.json",
+        "https://ui.usenotra.com/r/artifact-metrics.json",
+        "https://ui.usenotra.com/r/artifact-callout.json",
+        "https://ui.usenotra.com/r/brief-item.json",
+        "https://ui.usenotra.com/r/brief-list.json",
+        "https://ui.usenotra.com/r/brief-todos.json",
+        "https://ui.usenotra.com/r/brief-feedback.json",
+        "https://ui.usenotra.com/r/notra-button.json",
+        "https://ui.usenotra.com/r/status-badge.json"
+      ],
+      "files": [
+        {
+          "path": "registry/notra/daily-brief/examples/daily-brief.tsx",
+          "type": "registry:component",
+          "target": "components/daily-brief/examples/daily-brief.tsx"
+        },
+        {
+          "path": "registry/notra/daily-brief/constants/daily-brief-demo.ts",
+          "type": "registry:lib",
+          "target": "components/daily-brief/constants/daily-brief-demo.ts"
+        },
+        {
+          "path": "registry/notra/artifact/constants/artifact-demo.ts",
+          "type": "registry:lib",
+          "target": "components/artifact/constants/artifact-demo.ts"
+        }
+      ]
     }
   ]
 }

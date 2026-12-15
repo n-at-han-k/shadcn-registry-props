@@ -47,6 +47,50 @@
           }
         }
       },
+      "cssVars": {
+        "theme": {
+          "color-terminal-bg": "var(--terminal-bg)",
+          "color-terminal-text": "var(--terminal-text)",
+          "color-terminal-primary": "var(--terminal-primary)",
+          "color-terminal-muted": "var(--terminal-muted)",
+          "color-terminal-success": "var(--terminal-success)",
+          "color-terminal-error": "var(--terminal-error)",
+          "color-terminal-warning": "var(--terminal-warning)",
+          "color-terminal-info": "var(--terminal-info)",
+          "color-terminal-border": "var(--terminal-border)",
+          "color-terminal-cursor": "var(--terminal-cursor)",
+          "color-terminal-highlight-bg": "var(--terminal-highlight-bg)",
+          "color-terminal-shadow": "var(--terminal-shadow)"
+        },
+        "light": {
+          "terminal-bg": "#ffffff",
+          "terminal-text": "#1f2328",
+          "terminal-primary": "#0969da",
+          "terminal-muted": "#656d76",
+          "terminal-success": "#1a7f37",
+          "terminal-error": "#cf222e",
+          "terminal-warning": "#9a6700",
+          "terminal-info": "#0969da",
+          "terminal-border": "#d0d7de",
+          "terminal-cursor": "#1f2328",
+          "terminal-highlight-bg": "#0969da22",
+          "terminal-shadow": "#1f232812"
+        },
+        "dark": {
+          "terminal-bg": "oklch(0 0 0)",
+          "terminal-text": "oklch(0.75 0.18 160)",
+          "terminal-primary": "oklch(0.75 0.18 160)",
+          "terminal-muted": "oklch(0.75 0.18 160 / 0.6)",
+          "terminal-success": "oklch(0.72 0.22 160)",
+          "terminal-error": "oklch(0.577 0.245 27.325)",
+          "terminal-warning": "oklch(0.7 0.2 80)",
+          "terminal-info": "oklch(0.7 0.2 200)",
+          "terminal-border": "oklch(0.75 0.18 160 / 0.2)",
+          "terminal-cursor": "oklch(0.75 0.18 160)",
+          "terminal-highlight-bg": "oklch(0.75 0.18 160 / 0.2)",
+          "terminal-shadow": "oklch(0.75 0.18 160 / 0.1)"
+        }
+      },
       "css": {
         ".terminal-scrollbar::-webkit-scrollbar": {
           "width": "6px"
@@ -196,6 +240,89 @@
       ]
     },
     {
+      "name": "terminal-session",
+      "type": "registry:ui",
+      "title": "Terminal Session Blocks",
+      "description": "The blocks of an agent session: the person's message, streamed text, an edit block, a data table, an email draft, a task runner and a staggered session container.",
+      "dependencies": [
+        "tailwind-merge",
+        "clsx"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://opentui.canadian-ai.app/r/terminal.json"
+      ],
+      "css": {
+        ".terminal-stream-word": {
+          "animation-name": "terminal-stream-word-in",
+          "animation-timing-function": "ease-out",
+          "animation-fill-mode": "both"
+        },
+        "@keyframes terminal-stream-word-in": {
+          "from": {
+            "opacity": "0.35"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".terminal-stream-word": {
+            "animation": "none"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "components/ui/terminal-message.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal-stream-text.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal-edit-block.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal-js-table.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal-email-draft.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal-parallel-tasks.tsx",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/ui/terminal-session-content.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal-generative-ui",
+      "type": "registry:ui",
+      "title": "Terminal Generative UI",
+      "description": "Lets an agent build the session interface: it streams JSON Patch lines, each naming a component from a catalog you control, and the interface draws as the lines arrive. Status, edits, tables, tasks, approvals and inputs, with actions reported back.",
+      "dependencies": [
+        "tailwind-merge",
+        "clsx"
+      ],
+      "registryDependencies": [
+        "utils",
+        "https://opentui.canadian-ai.app/r/terminal-session.json",
+        "https://opentui.canadian-ai.app/r/thinking-indicator.json",
+        "https://opentui.canadian-ai.app/r/generative-ui.json"
+      ],
+      "files": [
+        {
+          "path": "components/ui/terminal-generative-ui.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "thinking-indicator",
       "type": "registry:ui",
       "title": "Thinking Indicator",
@@ -256,6 +383,58 @@
         {
           "path": "components/ui/terminal-thinking-indicator.tsx",
           "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "generative-ui",
+      "type": "registry:lib",
+      "title": "Generative UI Engine",
+      "description": "The spec, the JSONL patch stream, the catalog check and the model prompt for generated terminal interfaces. No dependencies; runs in the browser, on a server and under Bun.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "lib/opentui/generative-ui.ts",
+          "type": "registry:lib",
+          "target": "lib/opentui/generative-ui.ts"
+        }
+      ]
+    },
+    {
+      "name": "opentui-generative-ui",
+      "type": "registry:lib",
+      "title": "Generative UI for OpenTUI",
+      "description": "Draws the same generated spec in a real terminal with OpenTUI: every catalog component as native elements, with keyboard answers. For Bun or Node 26.4+.",
+      "dependencies": [
+        "@opentui/core@^0.9.17",
+        "@opentui/react@^0.9.17"
+      ],
+      "registryDependencies": [
+        "https://opentui.canadian-ai.app/r/generative-ui.json"
+      ],
+      "files": [
+        {
+          "path": "lib/opentui/generative-ui-opentui.ts",
+          "type": "registry:lib",
+          "target": "lib/opentui/generative-ui-opentui.ts"
+        }
+      ]
+    },
+    {
+      "name": "generative-ui-openapi",
+      "type": "registry:lib",
+      "title": "Generative UI OpenAPI",
+      "description": "Builds an OpenAPI 3.1 document for your agent endpoint from a catalog: the request, the JSONL patch stream and one schema per component. No dependencies.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://opentui.canadian-ai.app/r/generative-ui.json"
+      ],
+      "files": [
+        {
+          "path": "lib/opentui/generative-ui-openapi.ts",
+          "type": "registry:lib",
+          "target": "lib/opentui/generative-ui-openapi.ts"
         }
       ]
     },

@@ -3,68 +3,10 @@
   "name": "liquid-charts",
   "items": [
     {
-      "name": "liquid-surface",
-      "type": "registry:component",
-      "description": "Native SVG liquid rendering surface",
-      "registryDependencies": [
-        "@liquid-charts/liquid-chart"
-      ],
-      "files": [
-        {
-          "path": "src/registry/../motion/liquid-surface.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/liquid-surface.tsx"
-        },
-        {
-          "path": "src/registry/../motion/surface-engine.ts",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/surface-engine.ts"
-        },
-        {
-          "path": "src/registry/../motion/liquid-tooltip.ts",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/liquid-tooltip.ts"
-        },
-        {
-          "path": "src/registry/../motion/surface-field.js",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/surface-field.js"
-        },
-        {
-          "path": "src/registry/../motion/surface-field.d.ts",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/surface-field.d.ts"
-        },
-        {
-          "path": "src/registry/../motion/geometry.js",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/geometry.js"
-        },
-        {
-          "path": "src/registry/../motion/geometry.d.ts",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/geometry.d.ts"
-        },
-        {
-          "path": "src/registry/../motion/motion.js",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/motion.js"
-        },
-        {
-          "path": "src/registry/../motion/motion.d.ts",
-          "type": "registry:component",
-          "target": "components/liquid-charts/motion/motion.d.ts"
-        }
-      ],
-      "author": "Ojieame <nathan@ojieame.design>"
-    },
-    {
       "name": "liquid-core",
       "type": "registry:component",
-      "description": "The Liquid Charts core: style rules, scales, label placement, frame, axes, tooltip, legend, states, and the flat and light materials.",
-      "dependencies": [
-        "@visx/scale@4.0.0"
-      ],
+      "description": "The Liquid Charts core: style rules, scales, label placement, frame, axes, tooltip, legend, states, locale, reduced motion, and the flat and light materials.",
+      "dependencies": [],
       "files": [
         {
           "path": "src/registry/liquid/core/index.ts",
@@ -285,6 +227,26 @@
           "path": "src/registry/liquid/core/css-module.ts",
           "type": "registry:file",
           "target": "components/liquid-charts/liquid/core/css-module.ts"
+        },
+        {
+          "path": "src/registry/liquid/core/isomorphic-layout.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/core/isomorphic-layout.ts"
+        },
+        {
+          "path": "src/registry/liquid/core/reduced-motion.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/core/reduced-motion.ts"
+        },
+        {
+          "path": "src/registry/liquid/core/locale.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-charts/liquid/core/locale.tsx"
+        },
+        {
+          "path": "src/registry/liquid/core/webgl-device.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/core/webgl-device.ts"
         },
         {
           "path": "src/registry/liquid/core/core.module.css",
@@ -527,9 +489,34 @@
       "author": "Ojieame <nathan@ojieame.design>"
     },
     {
+      "name": "liquid-intake",
+      "type": "registry:component",
+      "description": "Hardened tabular and file intake: linear O(N) RFC 4180 CSV/TSV parser, locale/currency/percent/suffix numeric reader, and UTF-8/UTF-16/Windows-1252 file decoder with 2 MB size guard and binary refusal. Zero external dependencies.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "src/registry/liquid/intake/index.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/intake/index.ts"
+        },
+        {
+          "path": "src/registry/liquid/intake/table-intake.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/intake/table-intake.ts"
+        },
+        {
+          "path": "src/registry/liquid/intake/file-intake.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/intake/file-intake.ts"
+        }
+      ],
+      "author": "Ojieame <nathan@ojieame.design>",
+      "docs": "Liquid Charts by Ojieame · https://liquid.ojieame.design · nathan@ojieame.design"
+    },
+    {
       "name": "liquid-credit",
       "type": "registry:component",
-      "description": "The Liquid credit a source-available chart shows beside its plot: on in the free registry, off in the Pro build.",
+      "description": "The Liquid credit a source-available chart shows beside its plot: on in the free registry, off in the Pro build or with a verified offline license key.",
       "docs": "These charts show a small Liquid credit under them, which their source-available licence asks you to keep visible. Pro removes it, in your own products: https://liquid.ojieame.design/pricing",
       "registryDependencies": [
         "@liquid-charts/liquid-core"
@@ -551,6 +538,16 @@
           "target": "components/liquid-charts/liquid/credit/signature.ts"
         },
         {
+          "path": "src/registry/liquid/credit/license-context.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/credit/license-context.ts"
+        },
+        {
+          "path": "src/registry/liquid/credit/license.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/credit/license.ts"
+        },
+        {
           "path": "src/registry/liquid/credit/credit-mark.tsx",
           "type": "registry:component",
           "target": "components/liquid-charts/liquid/credit/credit-mark.tsx"
@@ -567,6 +564,9 @@
       "name": "liquid-optical",
       "type": "registry:component",
       "description": "The optical painter the glass materials share, one WebGL2 context per page painting exact chart geometry.",
+      "registryDependencies": [
+        "@liquid-charts/liquid-core"
+      ],
       "files": [
         {
           "path": "src/registry/ui/chart-optical.ts",
@@ -749,6 +749,92 @@
       "author": "Ojieame <nathan@ojieame.design>"
     },
     {
+      "name": "liquid-finishes",
+      "type": "registry:component",
+      "description": "Procedural and Ankara textile finishes (11 active materials: dither, halftone, grain, mesh, fluted, porcelain, metal, hibiscus, lagoon, tamarind, sunwheel) with <LiquidFinishes> / <FinishMaterials> opt-in provider.",
+      "registryDependencies": [
+        "@liquid-charts/liquid-core"
+      ],
+      "files": [
+        {
+          "path": "src/registry/liquid/finishes/index.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/index.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-render.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-charts/liquid/finishes/finish-render.tsx"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-bar-layer.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-charts/liquid/finishes/finish-bar-layer.tsx"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-key.tsx",
+          "type": "registry:component",
+          "target": "components/liquid-charts/liquid/finishes/finish-key.tsx"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-line.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-line.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-ring.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-ring.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-paint.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-paint.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-paint-surfaces.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-paint-surfaces.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-motifs.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-motifs.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-geometry.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-geometry.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-geometry-surface.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-geometry-surface.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-entrance.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-entrance.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-motion.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-motion.ts"
+        },
+        {
+          "path": "src/registry/liquid/finishes/finish-swatch.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/finishes/finish-swatch.ts"
+        }
+      ],
+      "author": "Ojieame <nathan@ojieame.design>"
+    },
+    {
       "name": "liquid-core-pro",
       "type": "registry:component",
       "description": "Every material in one install. Glass, liquid and the liquid's motion for every chart, and <LiquidMaterials> to give the free charts their glass.",
@@ -774,7 +860,10 @@
       "type": "registry:component",
       "description": "Glass from the first render: the glass materials and <LiquidProvider>, which you wrap your app in once.",
       "registryDependencies": [
-        "@liquid-charts/liquid-glass"
+        "@liquid-charts/liquid-core",
+        "@liquid-charts/liquid-glass",
+        "@liquid-charts/liquid-credit",
+        "@liquid-charts/liquid-senses"
       ],
       "docs": "Wrap your app once, inside <body> in app/layout.tsx: import { LiquidProvider } from \"@/components/liquid-charts/liquid-provider\" and render <LiquidProvider>{children}</LiquidProvider>. Every Liquid chart inside draws in glass. Then open the page in a browser and look: glass marks have a lit rim.",
       "files": [
@@ -961,8 +1050,10 @@
       "type": "registry:component",
       "description": "LineChart and Sparkline: lines as light, with scrub lighting, forecasts, bands, end labels, a crosshair tooltip and black-hole focus.",
       "dependencies": [
-        "@visx/curve@4.0.0",
-        "@visx/shape@4.0.0"
+        "d3-shape@1.3.7"
+      ],
+      "devDependencies": [
+        "@types/d3-shape@1.3.12"
       ],
       "registryDependencies": [
         "@liquid-charts/liquid-core",
@@ -1293,7 +1384,10 @@
       "type": "registry:component",
       "description": "ScatterChart, BubbleChart, Beeswarm and QuadrantChart: one glass bead per thing, with nearest-point hover, trends, named outliers, and fine dots over a liquid density pool for dense clouds.",
       "dependencies": [
-        "@visx/delaunay@4.0.0"
+        "d3-delaunay@6.0.2"
+      ],
+      "devDependencies": [
+        "@types/d3-delaunay@6.0.1"
       ],
       "registryDependencies": [
         "@liquid-charts/liquid-core",
@@ -1852,11 +1946,11 @@
       "description": "Choropleth, TileMap and BubbleMap: where it is, on your own GeoJSON or a tile grid (US states included), with liquid regions in their exact colour, glass tiles and beads.",
       "dependencies": [
         "d3-geo@3.1.0",
-        "@visx/delaunay@4.0.0"
+        "d3-delaunay@6.0.2"
       ],
       "devDependencies": [
         "@types/d3-geo@3.1.0",
-        "@types/geojson@7946.0.16"
+        "@types/d3-delaunay@6.0.1"
       ],
       "registryDependencies": [
         "@liquid-charts/liquid-core",
@@ -1982,7 +2076,7 @@
     {
       "name": "liquid-bridge",
       "type": "registry:component",
-      "description": "The materials bridge: the native charts' materials (glass bars, liquid areas, lines of light, glass rings) over a chart you already have, drawn from its own geometry. For bars, areas, lines, composed charts, pies, donuts, radial bars and radar charts; liquid-bridge-kinds adds treemaps, funnels, Sankey diagrams and scatter and bubble charts.",
+      "description": "The materials bridge: the native charts' materials (glass bars, liquid areas, lines of light, glass rings) over a chart you already have, drawn from its own geometry. For bars, areas, lines, composed charts, pies and donuts.",
       "registryDependencies": [
         "@liquid-charts/liquid-core",
         "@liquid-charts/liquid-glass",
@@ -1992,7 +2086,6 @@
         "@liquid-charts/liquid-rings",
         "@liquid-charts/liquid-ring-layout",
         "@liquid-charts/liquid-pour",
-        "@liquid-charts/liquid-radial",
         "@liquid-charts/liquid-credit"
       ],
       "files": [
@@ -2052,11 +2145,6 @@
           "target": "components/liquid-charts/liquid/bridge/kinds/paths.ts"
         },
         {
-          "path": "src/registry/liquid/bridge/kinds/polar.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/liquid/bridge/kinds/polar.ts"
-        },
-        {
           "path": "src/registry/liquid/bridge/kinds/segments.ts",
           "type": "registry:file",
           "target": "components/liquid-charts/liquid/bridge/kinds/segments.ts"
@@ -2090,48 +2178,9 @@
       "author": "Ojieame <nathan@ojieame.design>"
     },
     {
-      "name": "liquid-bridge-kinds",
+      "name": "liquid-adapter-recharts",
       "type": "registry:component",
-      "description": "The materials bridge's tile, ribbon, dot and funnel kinds: glass tiles for treemaps, liquid ribbons for Sankey diagrams, glass beads for scatter and bubble charts, and the glass funnel, over a chart you already have.",
-      "registryDependencies": [
-        "@liquid-charts/liquid-bridge",
-        "@liquid-charts/liquid-drivers",
-        "@liquid-charts/liquid-points",
-        "@liquid-charts/liquid-cells-material",
-        "@liquid-charts/liquid-hierarchy",
-        "@liquid-charts/liquid-bands",
-        "@liquid-charts/liquid-core",
-        "@liquid-charts/liquid-glass",
-        "@liquid-charts/liquid-optical"
-      ],
-      "files": [
-        {
-          "path": "src/registry/liquid/bridge/kinds/dot-kind.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/liquid/bridge/kinds/dot-kind.tsx"
-        },
-        {
-          "path": "src/registry/liquid/bridge/kinds/funnel.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/liquid/bridge/kinds/funnel.tsx"
-        },
-        {
-          "path": "src/registry/liquid/bridge/kinds/ribbons.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/liquid/bridge/kinds/ribbons.ts"
-        },
-        {
-          "path": "src/registry/liquid/bridge/kinds/tiles.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/liquid/bridge/kinds/tiles.ts"
-        }
-      ],
-      "author": "Ojieame <nathan@ojieame.design>"
-    },
-    {
-      "name": "liquid-adapter-recharts-core",
-      "type": "registry:component",
-      "description": "Materials for Recharts, the core: <LiquidRecharts>, its chrome, and glass bars, liquid areas, lines of light, composed charts, glass pies and donuts, radial bars and radar charts. The kinds shadcn's charts use; liquid-adapter-recharts adds treemaps, funnels, Sankey diagrams and scatter and bubble charts.",
+      "description": "Materials for Recharts: bars, areas, lines, composed charts, pies and donuts. The native charts' look on the Recharts charts you already have. Wrap the chart in <LiquidRecharts> and give each <Bar> shape={glassBar}, each <Area> {...liquidArea({ seriesKey })}, each <Line> shape={lightLine} and each <Pie> shape={glassPie}: they draw as glass bars, liquid areas, lines of light and glass rings, and the tooltip, type, grid, legend, brush and cursor take Liquid's chrome (chrome=\"host\" keeps Recharts' own); the data, layout and keyboard stay the chart's.",
       "dependencies": [
         "recharts@3.8.0"
       ],
@@ -2145,7 +2194,6 @@
         "@liquid-charts/liquid-line-chart",
         "@liquid-charts/liquid-ring-layout",
         "@liquid-charts/liquid-rings",
-        "@liquid-charts/liquid-radial",
         "@liquid-charts/liquid-credit"
       ],
       "files": [
@@ -2185,11 +2233,6 @@
           "target": "components/liquid-charts/adapters/recharts/area/tooltip.tsx"
         },
         {
-          "path": "src/registry/adapters/recharts/chrome-kinds.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/chrome-kinds.ts"
-        },
-        {
           "path": "src/registry/adapters/recharts/chrome-parts.tsx",
           "type": "registry:component",
           "target": "components/liquid-charts/adapters/recharts/chrome-parts.tsx"
@@ -2215,11 +2258,6 @@
           "target": "components/liquid-charts/adapters/recharts/composed/index.ts"
         },
         {
-          "path": "src/registry/adapters/recharts/funnel/funnel-labels.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/funnel/funnel-labels.tsx"
-        },
-        {
           "path": "src/registry/adapters/recharts/geometry.ts",
           "type": "registry:file",
           "target": "components/liquid-charts/adapters/recharts/geometry.ts"
@@ -2243,6 +2281,11 @@
           "path": "src/registry/adapters/recharts/glass-overlay.ts",
           "type": "registry:file",
           "target": "components/liquid-charts/adapters/recharts/glass-overlay.ts"
+        },
+        {
+          "path": "src/registry/adapters/recharts/index.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/adapters/recharts/index.ts"
         },
         {
           "path": "src/registry/adapters/recharts/line/annotation-frame.ts",
@@ -2400,156 +2443,6 @@
           "target": "components/liquid-charts/adapters/recharts/pie/tooltip-size.ts"
         },
         {
-          "path": "src/registry/adapters/recharts/radar/annotations.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/annotations.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/chrome-default.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/chrome-default.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/chrome.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/chrome.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/focus-marker.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/focus-marker.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/focus-store.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/focus-store.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/focus.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/focus.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/frame-store.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/frame-store.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/geometry.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/geometry.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/index.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/index.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/liquid-radar.module.css",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/liquid-radar.module.css"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/membership.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/membership.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/native.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/native.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/paint.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/paint.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/policy.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/policy.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/readings.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/readings.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/shape.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/shape.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/test-props.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radar/test-props.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radar/tooltip.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radar/tooltip.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/background.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/background.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/chrome-default.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/chrome-default.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/extract.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/extract.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/frame-chrome.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/frame-chrome.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/geometry-oracle.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/geometry-oracle.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/geometry.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/geometry.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/glass-radial-bar.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/glass-radial-bar.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/index.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/index.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/label.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/label.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/radial-label.module.css",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/radial-label.module.css"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/tooltip-placement.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/tooltip-placement.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/radial-bar/tooltip.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/radial-bar/tooltip.tsx"
-        },
-        {
           "path": "src/registry/adapters/recharts/shared/exact.ts",
           "type": "registry:file",
           "target": "components/liquid-charts/adapters/recharts/shared/exact.ts"
@@ -2563,11 +2456,6 @@
           "path": "src/registry/adapters/recharts/shared/host-path.ts",
           "type": "registry:file",
           "target": "components/liquid-charts/adapters/recharts/shared/host-path.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/shared/radar-series.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/shared/radar-series.ts"
         },
         {
           "path": "src/registry/adapters/recharts/shared/renderers.ts",
@@ -2593,168 +2481,16 @@
       "author": "Ojieame <nathan@ojieame.design>"
     },
     {
-      "name": "liquid-adapter-recharts",
-      "type": "registry:component",
-      "description": "Materials for Recharts: bars, areas, lines, composed charts, pies, donuts, radial bars, radar charts, treemaps, funnels, Sankey diagrams, scatter and bubble charts. The native charts' look on the Recharts charts you already have. Wrap the chart in <LiquidRecharts> and give each <Bar> shape={glassBar}, each <Area> {...liquidArea({ seriesKey })}, each <Line> shape={lightLine} and each <Pie> shape={glassPie}: they draw as glass bars, liquid areas, lines of light and glass rings, and the tooltip, type, grid, legend, brush and cursor take Liquid's chrome (chrome=\"host\" keeps Recharts' own); the data, layout and keyboard stay the chart's.",
-      "dependencies": [
-        "recharts@3.8.0"
-      ],
-      "registryDependencies": [
-        "@liquid-charts/liquid-adapter-recharts-core",
-        "@liquid-charts/liquid-bridge-kinds",
-        "@liquid-charts/liquid-drivers",
-        "@liquid-charts/liquid-hierarchy",
-        "@liquid-charts/liquid-points",
-        "@liquid-charts/liquid-bands",
-        "@liquid-charts/liquid-core",
-        "@liquid-charts/liquid-bridge"
-      ],
-      "docs": "Wrap the chart in <LiquidRecharts> (from components/liquid-charts/adapters/recharts), inside or round its container, and pass shape={glassBar} to each <Bar>; the tooltip, type, grid, legend, brush and glass cursor take Liquid's chrome where you set no prop of your own. chrome=\"host\" keeps Recharts' own, and the lines give pieces back one at a time: <Tooltip content={<LiquidTooltip />} />, {...liquidAxis} on the axes, {...liquidGrid} on the grid, {...liquidLegend} on the legend, {...liquidBrush} on the brush, <LiquidSenses /> inside the chart. Pinned to Recharts 3.8.0.",
-      "files": [
-        {
-          "path": "src/registry/adapters/recharts/funnel/chrome-default.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/funnel/chrome-default.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/funnel/geometry.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/funnel/geometry.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/funnel/index.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/funnel/index.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/index.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/index.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/boundary-metrics.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/sankey/boundary-metrics.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/chrome-default.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/sankey/chrome-default.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/extract.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/sankey/extract.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/graph-focus.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/sankey/graph-focus.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/index.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/sankey/index.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/path-cache.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/sankey/path-cache.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sankey/use-graph-focus.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/sankey/use-graph-focus.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/chrome-default.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/scatter/chrome-default.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/geometry.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/scatter/geometry.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/index.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/scatter/index.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/scatter-observer.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/scatter/scatter-observer.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/scatter-shape.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/scatter/scatter-shape.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/scatter-tooltip.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/scatter/scatter-tooltip.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/scatter/use-scatter-mark.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/scatter/use-scatter-mark.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/sunburst/capability.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/sunburst/capability.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/chrome-default.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/treemap/chrome-default.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/focus.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/treemap/focus.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/geometry-oracle.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/treemap/geometry-oracle.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/geometry.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/treemap/geometry.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/index.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/adapters/recharts/treemap/index.tsx"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/paint.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/treemap/paint.ts"
-        },
-        {
-          "path": "src/registry/adapters/recharts/treemap/pool-geometry.ts",
-          "type": "registry:file",
-          "target": "components/liquid-charts/adapters/recharts/treemap/pool-geometry.ts"
-        }
-      ],
-      "author": "Ojieame <nathan@ojieame.design>"
-    },
-    {
       "name": "liquid-shadcn-chart",
       "type": "registry:ui",
-      "description": "shadcn's chart component (components/ui/chart.tsx) in Liquid's materials: the same ChartContainer, ChartConfig, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent and ChartStyle, so the charts you or your assistant wrote draw their bars in glass, lines in light, areas as liquid and pies, radars and radial bars in glass rings, with Liquid's tooltip card, type, legend and colours, unchanged.",
+      "description": "shadcn's chart component (components/ui/chart.tsx) in Liquid's materials: the same ChartContainer, ChartConfig, ChartTooltip, ChartTooltipContent, ChartLegend, ChartLegendContent and ChartStyle, so the charts you or your assistant wrote draw their bars in glass, lines in light, areas as liquid and pies and donuts in glass rings, with Liquid's tooltip card, type, legend and colours, unchanged.",
       "dependencies": [
         "recharts@3.8.0"
       ],
       "registryDependencies": [
         "@liquid-charts/liquid-core",
         "@liquid-charts/liquid-credit",
-        "@liquid-charts/liquid-adapter-recharts-core"
+        "@liquid-charts/liquid-adapter-recharts"
       ],
       "docs": "Installs over shadcn's components/ui/chart.tsx (add --overwrite). Every chart inside a ChartContainer takes the glass with no change, and nothing else to install or wrap: a series with a shape of your own keeps it, and a ChartTooltipContent with a formatter keeps its rows on Liquid's card. ChartContainer also takes material (\"glass\" or \"flat\"), palette (\"liquid\" or \"theme\"), chrome (\"liquid\" or \"host\") and font; <LiquidChartProvider> sets them for every chart inside it. Pinned to Recharts 3.8.0.",
       "files": [
@@ -2808,7 +2544,7 @@
     {
       "name": "liquid-compose",
       "type": "registry:component",
-      "description": "The compose API: charts written as children (series, axes, tooltip, legend, brush, references), rendered by the Liquid charts. Bar, line and pie charts, the shared parts, and a codemod to native props.",
+      "description": "The compose API: zero-Recharts charts written as children (series, axes, tooltip, legend, brush, references), rendered by the Liquid charts. Bar, line and pie charts, shared parts, semantic spec-bridge and offline ECharts Bar/Line translator (from-echarts).",
       "registryDependencies": [
         "@liquid-charts/liquid-core",
         "@liquid-charts/liquid-bar-chart",
@@ -2817,9 +2553,6 @@
         "@liquid-charts/liquid-ring-charts"
       ],
       "docs": "Its bar and pie charts draw flat on their own. Wrapped in <LiquidProvider>, the glass is on. No provider yet? Install https://liquid.ojieame.design/r/liquid-starter.json once and wrap your app in it; no chart code changes. Then open the page in a browser and look: glass marks have a lit rim.",
-      "devDependencies": [
-        "typescript"
-      ],
       "files": [
         {
           "path": "src/registry/liquid/compose/parts.tsx",
@@ -2852,9 +2585,14 @@
           "target": "components/liquid-charts/liquid/compose/pie-chart.tsx"
         },
         {
-          "path": "src/registry/../scripts/compose-to-native.ts",
+          "path": "src/registry/liquid/compose/spec-bridge.ts",
           "type": "registry:file",
-          "target": "components/liquid-charts/liquid/compose/compose-to-native.ts"
+          "target": "components/liquid-charts/liquid/compose/spec-bridge.ts"
+        },
+        {
+          "path": "src/registry/liquid/compose/from-echarts.ts",
+          "type": "registry:file",
+          "target": "components/liquid-charts/liquid/compose/from-echarts.ts"
         }
       ],
       "author": "Ojieame <nathan@ojieame.design>"
@@ -2899,34 +2637,6 @@
         }
       ],
       "author": "Ojieame <nathan@ojieame.design>"
-    },
-    {
-      "name": "liquid-chart",
-      "type": "registry:component",
-      "description": "Accessible chart shell with a replaceable liquid rendering surface",
-      "dependencies": [
-        "recharts@3.8.0",
-        "motion@12.23.26"
-      ],
-      "files": [
-        {
-          "path": "src/registry/charts/liquid-chart.tsx",
-          "type": "registry:component",
-          "target": "components/liquid-charts/charts/liquid-chart.tsx"
-        },
-        {
-          "path": "src/registry/../core/types.ts",
-          "type": "registry:lib",
-          "target": "components/liquid-charts/core/types.ts"
-        },
-        {
-          "path": "src/registry/../core/data.ts",
-          "type": "registry:lib",
-          "target": "components/liquid-charts/core/data.ts"
-        }
-      ],
-      "author": "Ojieame <nathan@ojieame.design>",
-      "docs": "Liquid Charts by Ojieame · https://liquid.ojieame.design · nathan@ojieame.design"
     }
   ]
 }
