@@ -1,0 +1,1014 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "synthkit",
+  "homepage": "https://synthkit.dev",
+  "items": [
+    {
+      "name": "synthkit",
+      "type": "registry:lib",
+      "title": "SynthKit base",
+      "description": "The base every part needs: the shared code (<SynthKit>, the grid, press, springs and sound) and SynthKit's base theme and fonts, from the @synthkit/styles package. It comes with your first part.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge",
+        "@synthkit/styles@^0.1.1"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/lib/synthkit.tsx",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/synthkit/lib/glyphs.tsx",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [],
+      "css": {
+        "@import \"@synthkit/styles/fonts.css\"": {},
+        "@import \"@synthkit/styles/synthkit.css\"": {}
+      }
+    },
+    {
+      "name": "sounds",
+      "type": "registry:lib",
+      "title": "Sounds",
+      "description": "A synth voice for keys, drums for pads and a step clock for sequencers, made with Web Audio: no samples and no other library. useSynth and useDrums take settings from 0 to 100, as a Dial or Fader gives them; useSteps plays a pattern in time.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/synthkit/lib/sounds.ts",
+          "type": "registry:lib"
+        }
+      ],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ]
+    },
+    {
+      "name": "shadcn-theme",
+      "type": "registry:theme",
+      "title": "shadcn theme",
+      "description": "Sets shadcn's colours, radius and font from SynthKit's tokens, so shadcn's dialogs, menus and other screen components sit quietly beside the parts. Light and dark. It replaces the shadcn theme in your global CSS.",
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "cssVars": {
+        "theme": {
+          "font-sans": "var(--sk-font)",
+          "font-heading": "var(--sk-font)"
+        },
+        "light": {
+          "radius": "var(--sk-radius)",
+          "background": "#e7e4df",
+          "foreground": "#1c1c1e",
+          "card": "#eceae5",
+          "card-foreground": "#1c1c1e",
+          "popover": "#eceae5",
+          "popover-foreground": "#1c1c1e",
+          "primary": "#1c1c1e",
+          "primary-foreground": "#eceae5",
+          "secondary": "#d9dad9",
+          "secondary-foreground": "#1c1c1e",
+          "muted": "#d9dad9",
+          "muted-foreground": "#55575b",
+          "accent": "#d9dad9",
+          "accent-foreground": "#1c1c1e",
+          "destructive": "#aa2c1b",
+          "border": "#1c1c1e1f",
+          "input": "#1c1c1e2e",
+          "ring": "#ff5a1f",
+          "chart-1": "#f74807",
+          "chart-2": "#284bb6",
+          "chart-3": "#116e25",
+          "chart-4": "#de9a16",
+          "chart-5": "#55a8db",
+          "sidebar": "#eceae5",
+          "sidebar-foreground": "#1c1c1e",
+          "sidebar-primary": "#1c1c1e",
+          "sidebar-primary-foreground": "#eceae5",
+          "sidebar-accent": "#d9dad9",
+          "sidebar-accent-foreground": "#1c1c1e",
+          "sidebar-border": "#1c1c1e1f",
+          "sidebar-ring": "#ff5a1f"
+        },
+        "dark": {
+          "background": "#1c1c1e",
+          "foreground": "#eceae5",
+          "card": "#343437",
+          "card-foreground": "#eceae5",
+          "popover": "#343437",
+          "popover-foreground": "#eceae5",
+          "primary": "#eceae5",
+          "primary-foreground": "#1c1c1e",
+          "secondary": "#464649",
+          "secondary-foreground": "#eceae5",
+          "muted": "#464649",
+          "muted-foreground": "#aaaaa8",
+          "accent": "#464649",
+          "accent-foreground": "#eceae5",
+          "destructive": "#ff7257",
+          "border": "#eceae51f",
+          "input": "#eceae52e",
+          "ring": "#ff5a1f",
+          "chart-1": "#f74807",
+          "chart-2": "#55a8db",
+          "chart-3": "#de9a16",
+          "chart-4": "#116e25",
+          "chart-5": "#284bb6",
+          "sidebar": "#343437",
+          "sidebar-foreground": "#eceae5",
+          "sidebar-primary": "#eceae5",
+          "sidebar-primary-foreground": "#1c1c1e",
+          "sidebar-accent": "#464649",
+          "sidebar-accent-foreground": "#eceae5",
+          "sidebar-border": "#eceae51f",
+          "sidebar-ring": "#ff5a1f"
+        }
+      },
+      "meta": {
+        "tokens": {
+          "light": {
+            "background": "canvas",
+            "foreground": "carbon",
+            "card": "chalk",
+            "card-foreground": "carbon",
+            "popover": "chalk",
+            "popover-foreground": "carbon",
+            "primary": "carbon",
+            "primary-foreground": "chalk",
+            "secondary": "fog",
+            "secondary-foreground": "carbon",
+            "muted": "fog",
+            "muted-foreground": "gunmetal",
+            "accent": "fog",
+            "accent-foreground": "carbon",
+            "destructive": "brick",
+            "border": "carbon 12%",
+            "input": "carbon 18%",
+            "ring": "active",
+            "chart-1": "signal",
+            "chart-2": "cobalt",
+            "chart-3": "fern",
+            "chart-4": "ochre",
+            "chart-5": "sky",
+            "sidebar": "chalk",
+            "sidebar-foreground": "carbon",
+            "sidebar-primary": "carbon",
+            "sidebar-primary-foreground": "chalk",
+            "sidebar-accent": "fog",
+            "sidebar-accent-foreground": "carbon",
+            "sidebar-border": "carbon 12%",
+            "sidebar-ring": "active"
+          },
+          "dark": {
+            "background": "carbon",
+            "foreground": "chalk",
+            "card": "graphite",
+            "card-foreground": "chalk",
+            "popover": "graphite",
+            "popover-foreground": "chalk",
+            "primary": "chalk",
+            "primary-foreground": "carbon",
+            "secondary": "graphite +18",
+            "secondary-foreground": "chalk",
+            "muted": "graphite +18",
+            "muted-foreground": "steel",
+            "accent": "graphite +18",
+            "accent-foreground": "chalk",
+            "destructive": "brick +90 +70 +60",
+            "border": "chalk 12%",
+            "input": "chalk 18%",
+            "ring": "active",
+            "chart-1": "signal",
+            "chart-2": "sky",
+            "chart-3": "ochre",
+            "chart-4": "fern",
+            "chart-5": "cobalt",
+            "sidebar": "graphite",
+            "sidebar-foreground": "chalk",
+            "sidebar-primary": "chalk",
+            "sidebar-primary-foreground": "carbon",
+            "sidebar-accent": "graphite +18",
+            "sidebar-accent-foreground": "chalk",
+            "sidebar-border": "chalk 12%",
+            "sidebar-ring": "active"
+          }
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "The everyday button: its own rounded-label look, with the same press, well, spring and sound as a Key.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/button.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/button.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/button.css\"": {}
+      }
+    },
+    {
+      "name": "key",
+      "type": "registry:ui",
+      "title": "Key & Toggle",
+      "description": "The keycap. Key is a momentary key; Toggle is a latching key whose light shows when it is on.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/key.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/key.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/key.css\"": {}
+      }
+    },
+    {
+      "name": "keybed",
+      "type": "registry:ui",
+      "title": "Keybed",
+      "description": "The keys of a musical instrument in their own bed: round keys on the grid, a piano's long and short keys, or sharps on tiles over tall pill keys. Reports each note as it goes down and comes up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/blank",
+        "@synthkit/case"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/keybed.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/keybed.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/keybed.css\"": {}
+      }
+    },
+    {
+      "name": "segmented",
+      "type": "registry:ui",
+      "title": "Segmented",
+      "description": "A row of keys with one choice; every key springs back and the chosen one keeps its light on. Radix ToggleGroup.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/segmented.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/segmented.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/segmented.css\"": {}
+      }
+    },
+    {
+      "name": "fader",
+      "type": "registry:ui",
+      "title": "Fader",
+      "description": "A capped range in a body with a printed scale, vertical or horizontal. Radix Slider.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/fader.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/fader.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/fader.css\"": {}
+      }
+    },
+    {
+      "name": "dial",
+      "type": "registry:ui",
+      "title": "Dial",
+      "description": "A knob (knurl, fin, cylinder or fluted) that turns through detents between two end stops, with an optional printed scale. role=slider.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/dial.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/dial.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/dial.css\"": {}
+      }
+    },
+    {
+      "name": "encoder",
+      "type": "registry:ui",
+      "title": "Encoder",
+      "description": "A knob that turns for ever, with no end stops, clicking 24 times a turn. With a range it wraps, so one value is one direction. role=spinbutton.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/dial"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/encoder.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/encoder.tsx"
+        }
+      ]
+    },
+    {
+      "name": "selector",
+      "type": "registry:ui",
+      "title": "Selector",
+      "description": "A rotary switch: a knob (fin, knurl, cylinder or fluted) with hard detents between named positions. Radix RadioGroup.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/selector.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/selector.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/selector.css\"": {}
+      }
+    },
+    {
+      "name": "display",
+      "type": "registry:ui",
+      "title": "Display",
+      "description": "A dot-matrix screen set into a body: label, one big value, status lights.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/display.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/display.tsx"
+        },
+        {
+          "path": "registry/synthkit/ui/display-scenes.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/display-scenes.tsx"
+        },
+        {
+          "path": "registry/synthkit/ui/display-scenes-vector.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/display-scenes-vector.tsx"
+        },
+        {
+          "path": "registry/synthkit/ui/display-scenes-segment.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/display-scenes-segment.tsx"
+        },
+        {
+          "path": "registry/synthkit/ui/display-scenes-glass.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/display-scenes-glass.tsx"
+        },
+        {
+          "path": "registry/synthkit/ui/display-glass-edge.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/display-glass-edge.tsx"
+        },
+        {
+          "path": "registry/synthkit/ui/display-glass-gl.ts",
+          "type": "registry:ui",
+          "target": "components/synthkit/display-glass-gl.ts"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/display.css\"": {}
+      }
+    },
+    {
+      "name": "case",
+      "type": "registry:ui",
+      "title": "Case",
+      "description": "The body of an instrument: holds parts on the cell grid, with a full dark bed or Pocket islands cut into it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/case.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/case.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/case.css\"": {}
+      }
+    },
+    {
+      "name": "stage",
+      "type": "registry:ui",
+      "title": "Stage",
+      "description": "The surface an instrument sits on: paper, concrete, felt, walnut or a plain colour. Holds one or more Cases side by side; each casts its shadow from the sunlight.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/stage.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/stage.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/stage.css\"": {}
+      }
+    },
+    {
+      "name": "blank",
+      "type": "registry:ui",
+      "title": "Blank",
+      "description": "A fixture: a plain panel in its own material that fills a slot, like a blanking plate. Optional corner screws.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/blank.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/blank.tsx"
+        }
+      ]
+    },
+    {
+      "name": "grille",
+      "type": "registry:ui",
+      "title": "Grille",
+      "description": "A fixture: a speaker grille, a panel perforated with round holes or short slots. flush cuts the pattern straight into the surface under it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/blank"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/grille.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/grille.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/grille.css\"": {}
+      }
+    },
+    {
+      "name": "screw",
+      "type": "registry:ui",
+      "title": "Screw",
+      "description": "A fixture: one screw head in its own material, centred in its span. Plain, slotted or cross.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/screw.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/screw.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/screw.css\"": {}
+      }
+    },
+    {
+      "name": "print",
+      "type": "registry:ui",
+      "title": "Print",
+      "description": "Ink on the case: the instrument's name, a group's title, a label, and the lines that group parts.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/print.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/print.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/print.css\"": {}
+      }
+    },
+    {
+      "name": "roller",
+      "type": "registry:ui",
+      "title": "Roller",
+      "description": "A thumbwheel for choosing from a list: a knurled wheel rolls a printed drum through detents.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/roller.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/roller.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/roller.css\"": {}
+      }
+    },
+    {
+      "name": "jack",
+      "type": "registry:ui",
+      "title": "Jack",
+      "description": "A socket for a cable seen from straight above: a nut round a dark hole with its name printed beside it. Mini or large. A fixture: it takes no cable.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/jack.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/jack.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/jack.css\"": {}
+      }
+    },
+    {
+      "name": "slide-rule",
+      "type": "registry:ui",
+      "title": "SlideRule",
+      "description": "A slide-rule dial, as on a radio: a window of printed band scales with a pointer that travels across them to the value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/slide-rule.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/slide-rule.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/slide-rule.css\"": {}
+      }
+    },
+    {
+      "name": "gauge",
+      "type": "registry:ui",
+      "title": "Gauge",
+      "description": "A needle meter: a printed card under glass with a scale along an arc, VU by default, and a needle that swings to the value.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/gauge.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/gauge.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/gauge.css\"": {}
+      }
+    },
+    {
+      "name": "pad",
+      "type": "registry:ui",
+      "title": "Pad",
+      "description": "A drum pad: a square of rubber you strike. Reports velocity and aftertouch where the device can tell, and lights in its tone as it plays.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/pad.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/pad.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/pad.css\"": {}
+      }
+    },
+    {
+      "name": "lamp",
+      "type": "registry:ui",
+      "title": "Lamp",
+      "description": "A light on the panel: one lens lit in a tone with its name printed beside it, or a ladder of lenses for a level.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/lamp.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/lamp.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/lamp.css\"": {}
+      }
+    },
+    {
+      "name": "wheel",
+      "type": "registry:ui",
+      "title": "Wheel",
+      "description": "A thumbwheel standing in a slot, turned through a continuous range. With spring it is a pitch wheel and returns to its centre; without, a mod wheel that stays put.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/wheel.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/wheel.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/wheel.css\"": {}
+      }
+    },
+    {
+      "name": "ribbon",
+      "type": "registry:ui",
+      "title": "Ribbon",
+      "description": "A touch strip with a row of lights. Touch it and the value jumps to your finger; with spring it returns to the centre when you let go.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/ribbon.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/ribbon.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/ribbon.css\"": {}
+      }
+    },
+    {
+      "name": "stick",
+      "type": "registry:ui",
+      "title": "Stick",
+      "description": "A thumbstick: push its cap any way and it springs back to the centre. Its value is x and y, each from -1 to 1.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/stick.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/stick.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/stick.css\"": {}
+      }
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Progress drawn in pixels on a small dot-matrix screen. Determinate or stepping.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/meter.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/meter.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/meter.css\"": {}
+      }
+    },
+    {
+      "name": "slide-switch",
+      "type": "registry:ui",
+      "title": "SlideSwitch",
+      "description": "A slide switch: a square cap that moves between two or three named positions.",
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/slide-switch.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/slide-switch.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/slide-switch.css\"": {}
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "An on/off switch: a round knob in a recessed pill channel. Radix Switch.",
+      "dependencies": [
+        "radix-ui"
+      ],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/switch.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/switch.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/switch.css\"": {}
+      }
+    },
+    {
+      "name": "record-player",
+      "type": "registry:ui",
+      "title": "RecordPlayer",
+      "description": "A turntable seen from straight above. Press the record to start or stop it: it turns at 33⅓ or 45, and a tonearm tracks across it. Plays no music of its own.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/record-player.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/record-player.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/record-player.css\"": {}
+      }
+    },
+    {
+      "name": "disc-player",
+      "type": "registry:ui",
+      "title": "DiscPlayer",
+      "description": "A top-loading disc player seen from straight above: a bare mirror disc, or one printed in a colour, in a dark tray under a knurled clamp. Press the disc and it spins up to speed. Plays no music of its own.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/ui/disc-player.tsx",
+          "type": "registry:ui",
+          "target": "components/synthkit/disc-player.tsx"
+        }
+      ],
+      "css": {
+        "@import \"@synthkit/styles/disc-player.css\"": {}
+      }
+    },
+    {
+      "name": "keyboard",
+      "type": "registry:block",
+      "title": "Keyboard",
+      "description": "The Keyboard is a 75% typing keyboard, the size with no number pad. It has a volume knob, and a screen below shows what you type.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/dial",
+        "@synthkit/display",
+        "@synthkit/case"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/keyboard-k2.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/keyboard-k2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "keypad",
+      "type": "registry:block",
+      "title": "Keypad",
+      "description": "The Keypad is a numeric keypad on a case 4 cells by 5. Use it to type a number into an instrument, such as a tempo.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/case"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/keypad.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/keypad.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pad-bank",
+      "type": "registry:block",
+      "title": "Pad bank",
+      "description": "The Pad bank is 15 dish keys on a Night case, 4 cells square. It holds transport keys, four sounds, and cue and mute for a track.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/case",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/pad-bank.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/pad-bank.tsx"
+        }
+      ]
+    },
+    {
+      "name": "step-grid",
+      "type": "registry:block",
+      "title": "Step grid",
+      "description": "The Step grid is a step sequencer for four drums. Each drum has a row of 16 rubber keys, one for each sixteenth of a bar.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/lamp",
+        "@synthkit/case",
+        "@synthkit/print",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/blocks/step-grid.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/blocks/step-grid.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-4",
+      "type": "registry:block",
+      "title": "IN-4 Synth",
+      "description": "The IN-4 Synth is a small synth you can play on the page. It has a speaker, a screen, three knobs, a glide fader and 13 keys.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/dial",
+        "@synthkit/fader",
+        "@synthkit/display",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/grille",
+        "@synthkit/keybed",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/synth.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/synth.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-1",
+      "type": "registry:block",
+      "title": "IN-1 Recorder",
+      "description": "The IN-1 Recorder is a four-track recorder with a loop on its tracks. Press Play, then mix the tracks with its faders.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/fader",
+        "@synthkit/dial",
+        "@synthkit/switch",
+        "@synthkit/display",
+        "@synthkit/print",
+        "@synthkit/grille",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/recorder.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/recorder.tsx"
+        },
+        {
+          "path": "registry/synthkit/kits/groove.ts",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/groove.ts"
+        }
+      ]
+    },
+    {
+      "name": "in-2",
+      "type": "registry:block",
+      "title": "IN-2 Groovebox",
+      "description": "The IN-2 Groovebox is a drum machine. Four drums each have a row of 16 steps, and a pad to play the drum by hand.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/pad",
+        "@synthkit/dial",
+        "@synthkit/encoder",
+        "@synthkit/display",
+        "@synthkit/grille",
+        "@synthkit/lamp",
+        "@synthkit/print",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/groovebox.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/groovebox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "in-5",
+      "type": "registry:block",
+      "title": "IN-5 Rubber synth",
+      "description": "The IN-5 Rubber synth is a pocket lead synth with a drum beat to play over. One key plays a whole chord, one note after another.",
+      "dependencies": [],
+      "registryDependencies": [
+        "@synthkit/synthkit",
+        "@synthkit/key",
+        "@synthkit/dial",
+        "@synthkit/stick",
+        "@synthkit/grille",
+        "@synthkit/switch",
+        "@synthkit/keybed",
+        "@synthkit/case",
+        "@synthkit/stage",
+        "@synthkit/sounds"
+      ],
+      "files": [
+        {
+          "path": "registry/synthkit/kits/rubber-synth.tsx",
+          "type": "registry:component",
+          "target": "components/synthkit/kits/rubber-synth.tsx"
+        }
+      ]
+    }
+  ]
+}

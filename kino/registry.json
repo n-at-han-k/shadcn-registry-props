@@ -198,6 +198,9 @@
       "dependencies": [
         "@ui-sdk/core"
       ],
+      "registryDependencies": [
+        "https://kinoui.com/r/motion-tokens.json"
+      ],
       "files": [
         {
           "path": "registry/lib/reduce-motion.ts",
@@ -210,7 +213,7 @@
       "name": "motion-tokens",
       "type": "registry:lib",
       "title": "Motion tokens",
-      "description": "The feels' springs as numbers, for motion timed in JavaScript, such as a drawer's.",
+      "description": "The feels' springs as numbers, and any CSS easing, a role's linear() included, as a function of time, for motion timed in JavaScript, such as a drawer's or a particle's.",
       "dependencies": [],
       "files": [
         {
@@ -315,7 +318,7 @@
       "name": "refs",
       "type": "registry:lib",
       "title": "Refs",
-      "description": "One ref for several, so a part can measure its own element and still hand it to a ref of yours, and a ref that marks an element mounted once it has painted, so an entrance never plays on page load.",
+      "description": "One ref for several, so a part can measure its own element and still hand it to a ref of yours, a ref that marks an element mounted once it has painted, so an entrance never plays on page load, and whether an element has come into view, so its entrance plays then.",
       "dependencies": [],
       "files": [
         {
@@ -336,6 +339,20 @@
           "path": "registry/lib/roomy.ts",
           "type": "registry:lib",
           "target": "@lib/roomy.ts"
+        }
+      ]
+    },
+    {
+      "name": "element-size",
+      "type": "registry:lib",
+      "title": "Element size",
+      "description": "An element's size in px, kept up to date as it resizes.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/element-size.ts",
+          "type": "registry:lib",
+          "target": "@lib/element-size.ts"
         }
       ]
     },
@@ -586,10 +603,12 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/filter.json",
         "https://kinoui.com/r/flow.json",
+        "https://kinoui.com/r/list-rows.json",
         "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/search-field.json",
+        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/table-data.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -634,7 +653,7 @@
       "name": "download",
       "type": "registry:lib",
       "title": "Download",
-      "description": "Saves text or a blob as a file, made only when asked, so its contents sit in no link on the page.",
+      "description": "Saves text, a blob or the file at a URL as a file, made only when asked, so its contents sit in no link on the page.",
       "dependencies": [],
       "files": [
         {
@@ -712,12 +731,27 @@
       ]
     },
     {
+      "name": "queue",
+      "type": "registry:lib",
+      "title": "Queue",
+      "description": "Which waiting jobs start now, a few at a time, given each one's status. The uploads'.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/queue.ts",
+          "type": "registry:lib",
+          "target": "@lib/queue.ts"
+        }
+      ]
+    },
+    {
       "name": "uploads",
       "type": "registry:lib",
       "title": "Uploads",
       "description": "Each file's upload, for a list of files held elsewhere: a few at a time, with progress, cancel and retry, ending with what the server gave back. A saved file stands in the list as uploaded and never uploads. The File input's.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/queue.json",
         "https://kinoui.com/r/settle.json"
       ],
       "files": [
@@ -819,6 +853,21 @@
           "path": "registry/lib/chip.tsx",
           "type": "registry:lib",
           "target": "@lib/chip.tsx"
+        }
+      ]
+    },
+    {
+      "name": "retry",
+      "type": "registry:lib",
+      "title": "Retry",
+      "description": "Doing something again after it failed or stopped, one way everywhere: the words Try again and a clockwise arrow, for a reply, a tool, a file or a run.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/retry.tsx",
+          "type": "registry:lib",
+          "target": "@lib/retry.tsx"
         }
       ]
     },
@@ -1275,7 +1324,7 @@
       "name": "chart-bars",
       "type": "registry:lib",
       "title": "Chart bars",
-      "description": "What the charts drawn as bars share: a bar as the clip of a layer as large as the plot, its shape that dims, rises and glides, the label on its end, the mark of a missing value and the placeholder’s bars. The Bar chart and the Funnel chart draw with it.",
+      "description": "What the charts drawn as bars share: a bar as the clip of a layer as large as the plot, its shape that dims, rises and glides, the label on its end, the mark of a missing value and the placeholder’s bars, and where each series’ bar stands and when it rises. The Bar chart, the Composed chart and the Funnel chart draw with it.",
       "registryDependencies": [
         "https://kinoui.com/r/chart-core.json",
         "https://kinoui.com/r/chart-bar-marks.json",
@@ -1603,6 +1652,7 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/chart-math.json",
         "https://kinoui.com/r/controllable.json",
+        "https://kinoui.com/r/element-size.json",
         "https://kinoui.com/r/glide.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/theme.json",
@@ -2090,6 +2140,20 @@
       ]
     },
     {
+      "name": "when-idle",
+      "type": "registry:lib",
+      "title": "When idle",
+      "description": "Runs work once the page is idle, such as preparing what the next change will draw, with a cap on how long it waits, and cancels it.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/when-idle.ts",
+          "type": "registry:lib",
+          "target": "@lib/when-idle.ts"
+        }
+      ]
+    },
+    {
       "name": "run-progress",
       "type": "registry:lib",
       "title": "Run progress",
@@ -2173,6 +2237,25 @@
           "path": "registry/lib/chart-line.tsx",
           "type": "registry:lib",
           "target": "@lib/chart-line.tsx"
+        }
+      ]
+    },
+    {
+      "name": "change-badge",
+      "type": "registry:lib",
+      "title": "Change badge",
+      "description": "A change since the period before as a badge: an arrow that turns to the new direction and a size that rolls, green for good news and red for bad, or a word such as New with nothing to compare with. The KPI’s change and the Leaderboard’s places moved share it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/badge.json",
+        "https://kinoui.com/r/swap.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/change-badge.tsx",
+          "type": "registry:lib",
+          "target": "@lib/change-badge.tsx"
         }
       ]
     },
@@ -2613,7 +2696,7 @@
       "name": "copy-button",
       "type": "registry:component",
       "title": "Copy button",
-      "description": "A Button that copies a value. Its icon rolls to a tick and its label to “Copied”, a status region says so, and it goes back after two seconds. Icon-only, it is named in a tooltip; a copy that fails shows an error.",
+      "description": "A Button that copies a value. Its icon rolls to a tick and its label to “Copied”, a status region says so, and it goes back after two seconds. Icon-only, a tooltip shows the result; a copy that fails shows an error.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -2621,6 +2704,7 @@
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/tooltip.json",
+        "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/announce.json"
       ],
       "files": [
@@ -2699,7 +2783,6 @@
       "registryDependencies": [
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/button.json",
-        "https://kinoui.com/r/tooltip.json",
         "https://kinoui.com/r/controllable.json",
         "https://kinoui.com/r/settle.json",
         "https://kinoui.com/r/swap.json",
@@ -3642,9 +3725,9 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/animated-number.json",
-        "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/bar-chart.json",
         "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/change-badge.json",
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/chart-math.json",
@@ -3678,6 +3761,7 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/flow.json",
+        "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roll.json",
         "https://kinoui.com/r/theme.json"
@@ -3975,7 +4059,6 @@
         "https://kinoui.com/r/theme.json",
         "https://kinoui.com/r/preferences.json",
         "https://kinoui.com/r/segmented-control.json",
-        "https://kinoui.com/r/tooltip.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/pill.json"
       ],
@@ -4318,6 +4401,7 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/choice.json",
+        "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -4637,6 +4721,7 @@
         "https://kinoui.com/r/flow.json",
         "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/object-url.json",
+        "https://kinoui.com/r/retry.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/swap.json",
@@ -4667,6 +4752,7 @@
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/motion-tokens.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/track.json",
         "https://kinoui.com/r/theme.json"
@@ -4748,6 +4834,7 @@
         "https://kinoui.com/r/label.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/settle.json",
+        "https://kinoui.com/r/same-value.json",
         "https://kinoui.com/r/theme.json",
         "https://kinoui.com/r/refs.json"
       ],
@@ -5130,6 +5217,7 @@
         "https://kinoui.com/r/chart-core.json",
         "https://kinoui.com/r/chart-live.json",
         "https://kinoui.com/r/chart-root.json",
+        "https://kinoui.com/r/element-size.json",
         "https://kinoui.com/r/chart-math.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -5155,8 +5243,7 @@
         "https://kinoui.com/r/chart-core.json",
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/chart-math.json",
-        "https://kinoui.com/r/number-format.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/number-format.json"
       ],
       "files": [
         {
@@ -5930,7 +6017,6 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/empty.json",
         "https://kinoui.com/r/tabs.json",
-        "https://kinoui.com/r/tooltip.json",
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/count-badge.json",
         "https://kinoui.com/r/controllable.json",
@@ -6169,7 +6255,9 @@
       "type": "registry:block",
       "title": "Site header island",
       "description": "A marketing site’s header that floats: once the page scrolls, the logo, the menus and the actions draw in together and a bar forms around them, held off the top. On a phone the menus open in a sheet.",
-      "dependencies": [],
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/badge.json",
         "https://kinoui.com/r/resize.json",
@@ -7107,7 +7195,7 @@
       "name": "button-2",
       "type": "registry:example",
       "title": "Button: Variants",
-      "description": "The six variants of the shadcn Button.",
+      "description": "The shadcn Button’s six variants, and quiet for an action inside text or a form, such as Forgot password.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json"
@@ -9844,7 +9932,7 @@
       "name": "social-sign-in-2",
       "type": "registry:example",
       "title": "Social sign-in: Row",
-      "description": "layout='row' shows the logos alone, side by side, each named by its label and showing it as a tooltip.",
+      "description": "layout='row' shows the logos alone, side by side, each named by its label.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
@@ -10163,7 +10251,7 @@
       "name": "copy-button-2",
       "type": "registry:example",
       "title": "Copy button: Icon only",
-      "description": "An icon size takes an aria-label, which its tooltip shows; after a press the tooltip says how the copy went.",
+      "description": "An icon size takes an aria-label; after a press a tooltip says how the copy went.",
       "dependencies": [
         "lucide-react"
       ],
@@ -17327,8 +17415,7 @@
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/toggle.json",
-        "https://kinoui.com/r/toolbar.json",
-        "https://kinoui.com/r/tooltip.json"
+        "https://kinoui.com/r/toolbar.json"
       ],
       "files": [
         {
@@ -17366,15 +17453,14 @@
       "name": "toolbar-3",
       "type": "registry:example",
       "title": "Toolbar: Vertical",
-      "description": "orientation=\"vertical\" stacks the items, and the up and down arrows move between them. Give a Toggle group inside the same orientation.",
+      "description": "orientation=\"vertical\" stacks the items, and the up and down arrows move between them. Give a Toggle group inside it the same orientation.",
       "dependencies": [
         "lucide-react"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/toggle.json",
-        "https://kinoui.com/r/toolbar.json",
-        "https://kinoui.com/r/tooltip.json"
+        "https://kinoui.com/r/toolbar.json"
       ],
       "files": [
         {
@@ -17427,7 +17513,7 @@
       "name": "tooltip-1",
       "type": "registry:example",
       "title": "Tooltip: Default",
-      "description": "It grows out of its trigger after a short wait, and folds back into it.",
+      "description": "It grows out of its trigger after a short wait, and folds back into it. It shows what the button’s name doesn’t, such as its shortcut.",
       "dependencies": [
         "lucide-react"
       ],
