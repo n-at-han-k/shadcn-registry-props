@@ -7,10 +7,10 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Headings with native buttons that open and close their panels, one at a time or several, with disabled items and a cancelable change event.",
+      "description": "Mixins that make your headings' native buttons open and close their panels, sharing a Context's open or controlled items, one at a time or several, with disabled items, a cancelable change event, and a native details look without JavaScript.",
       "registryDependencies": [
         "https://remixcn.com/r/disclosure.json",
-        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/state.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json"
       ],
@@ -178,7 +178,7 @@
       "name": "aria",
       "type": "registry:lib",
       "title": "ARIA states",
-      "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML, with ariaStateStrings() as a mixin, and a disabledControl() mixin that keeps a disabled control focusable with aria-disabled and cancels its presses.",
+      "description": "Writes boolean aria-* props as \"true\" or \"false\", the strings ARIA reads, also in server HTML, with ariaStateStrings() as a mixin, and a disabledControl() mixin that keeps a disabled control focusable with aria-disabled and cancels its presses, and disabledUntilRunning() for a button that only a script can serve.",
       "registryDependencies": [
         "https://remixcn.com/r/licenses.json"
       ],
@@ -580,10 +580,10 @@
       "name": "chain-of-thought",
       "type": "registry:component",
       "title": "Chain of Thought",
-      "description": "A summary row on Trace, such as Researched in 3 steps, that opens into the steps an agent took: lines, links and rows with search results, logs and images. It opens while the steps run and keeps the reader's choice.",
+      "description": "A summary, such as Researched in 3 steps, that opens into the steps an agent took: chainOfThought mixins beside Collapsible's and Trace's on the elements you render, for lines, links and rows with search results, logs and images.",
       "registryDependencies": [
-        "https://remixcn.com/r/badge.json",
         "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/chain-of-thought-mixins.json",
         "https://remixcn.com/r/code-block.json",
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
@@ -603,6 +603,29 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/chain-of-thought.mdx"
+      }
+    },
+    {
+      "name": "chain-of-thought-mixins",
+      "type": "registry:lib",
+      "title": "Chain of Thought mixins",
+      "description": "The chainOfThought mixins that Chain of Thought exposes: a summary's header and list of steps on Trace, each step's status, and the look of search results and images, on the elements you render.",
+      "registryDependencies": [
+        "https://remixcn.com/r/badge.json",
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chain-of-thought-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/chain-of-thought-mixins.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/chain-of-thought-demo.tsx"
       }
     },
     {
@@ -695,9 +718,9 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A native checkbox in shadcn's style, with a mixed state for partial selections.",
+      "description": "A checkbox() mixin that draws a native checkbox in shadcn's style, with a mixed state for partial selections.",
       "registryDependencies": [
-        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/read-only.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json",
         "https://remixcn.com/r/unchecked-value.json"
@@ -720,14 +743,14 @@
       "name": "checkpoint",
       "type": "registry:component",
       "title": "Checkpoint",
-      "description": "An AI Elements pattern: a separator Marker after a turn that names a point in the conversation and restores it through your callback.",
+      "description": "An AI Elements pattern: checkpoint mixins for a separator Marker after a turn that names a point in the conversation, with a Restore button that announces a bubbling event.",
       "registryDependencies": [
         "https://remixcn.com/r/bubble.json",
         "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/checkpoint-mixins.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/marker.json",
-        "https://remixcn.com/r/message.json",
-        "https://remixcn.com/r/styles.json"
+        "https://remixcn.com/r/message.json"
       ],
       "files": [
         {
@@ -741,6 +764,31 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/checkpoint.mdx"
+      }
+    },
+    {
+      "name": "checkpoint-mixins",
+      "type": "registry:lib",
+      "title": "Checkpoint mixins",
+      "description": "checkpoint.Context and the checkpoint.root(), checkpoint.content(), checkpoint.restore() and checkpoint.status() mixins that Checkpoint exposes: a separator Marker to return to on the elements you render, with a bubbling event for Restore.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/marker.json",
+        "https://remixcn.com/r/state.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/checkpoint-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/checkpoint-mixins.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/checkpoint-demo.tsx"
       }
     },
     {
@@ -944,10 +992,11 @@
       "name": "confirmation",
       "type": "registry:component",
       "title": "Confirmation",
-      "description": "An AI Elements pattern: an Item that asks to approve or deny a tool call, sends one decision per approval id, and says the answer.",
+      "description": "An AI Elements pattern: an Item that asks to approve or deny a tool call, with confirmation mixins for its name, its buttons and its answer on the elements you render, one decision per approval id and a bubbling event for it.",
       "registryDependencies": [
         "https://remixcn.com/r/bubble.json",
         "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/confirmation-mixins.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/item.json",
         "https://remixcn.com/r/message.json",
@@ -959,6 +1008,29 @@
           "path": "registry/examples/confirmation.tsx",
           "type": "registry:component",
           "target": "@components/confirmation.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/confirmation.mdx"
+      }
+    },
+    {
+      "name": "confirmation-mixins",
+      "type": "registry:lib",
+      "title": "Confirmation mixins",
+      "description": "confirmation.Context and the confirmation(), confirmation.approve(), confirmation.deny(), confirmation.status() and other role mixins that Confirmation exposes: a question's name, buttons and answer on the elements you render, one decision per approval id, and a bubbling event for it.",
+      "registryDependencies": [
+        "https://remixcn.com/r/state.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/confirmation-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/confirmation-mixins.tsx"
         }
       ],
       "meta": {
@@ -996,11 +1068,10 @@
       "name": "context-menu",
       "type": "registry:ui",
       "title": "Context Menu",
-      "description": "A menu at the pointer on a right click, at the focused element with Shift+F10 or the Context Menu key, and on a held touch that a scroll cancels. It shares Dropdown Menu's items, submenus and keys.",
+      "description": "A menu.contextTrigger() mixin that makes the element you render open a menu at the pointer on a right click, at the focused element with Shift+F10 or the Context Menu key, and on a held touch that a scroll cancels. It shares Dropdown Menu's roles, items, submenus and keys.",
       "registryDependencies": [
-        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/context-menu-mixins.json",
         "https://remixcn.com/r/dropdown-menu.json",
-        "https://remixcn.com/r/portal.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -1008,6 +1079,29 @@
           "path": "registry/ui/context-menu.tsx",
           "type": "registry:ui",
           "target": "@ui/context-menu.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/context-menu.tsx"
+      }
+    },
+    {
+      "name": "context-menu-mixins",
+      "type": "registry:lib",
+      "title": "Context Menu mixins",
+      "description": "The menu.contextTrigger() mixin that the Context Menu entry exposes beside Dropdown Menu's roles: it makes the element you render open the menu of the menu.Context around it at the pointer on a right press, at the focused element with Shift+F10 or the Context Menu key, and on a held touch.",
+      "registryDependencies": [
+        "https://remixcn.com/r/anchor-position.json",
+        "https://remixcn.com/r/dropdown-menu.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/context-menu-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/context-menu-mixins.tsx"
         }
       ],
       "meta": {
@@ -1147,7 +1241,7 @@
       "name": "data-table",
       "type": "registry:component",
       "title": "Data Table",
-      "description": "A typed data table on Table: sorting, a text filter, pages, selection by row id across pages, controlled state, server results, and loading, error and empty states, without a table engine.",
+      "description": "A typed data table on Table: sorting, a text filter, pages, selection by row id across pages, controlled state, server results, and loading, error and empty states, without a table engine, or with the sort, filter and page in the URL as native GET forms and links that reload a named frame.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/checkbox.json",
@@ -1156,6 +1250,7 @@
         "https://remixcn.com/r/input.json",
         "https://remixcn.com/r/label.json",
         "https://remixcn.com/r/native-select.json",
+        "https://remixcn.com/r/navigation.json",
         "https://remixcn.com/r/pagination.json",
         "https://remixcn.com/r/spinner.json",
         "https://remixcn.com/r/styles.json",
@@ -2335,12 +2430,10 @@
       "name": "menubar",
       "type": "registry:ui",
       "title": "Menubar",
-      "description": "A row of menu buttons, as at the top of a desktop app: the arrow keys move between them and from menu to menu, and once one is open the pointer opens the others. It shares Context Menu's parts and Dropdown Menu's engine.",
+      "description": "Mixins that make the elements you render a row of menu buttons, as at the top of a desktop app: the arrow keys move between them and from menu to menu, and once one is open the pointer opens the others. Each menu is Dropdown Menu's.",
       "registryDependencies": [
-        "https://remixcn.com/r/composite.json",
-        "https://remixcn.com/r/context-menu.json",
         "https://remixcn.com/r/dropdown-menu.json",
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/menubar-mixins.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -2348,6 +2441,31 @@
           "path": "registry/ui/menubar.tsx",
           "type": "registry:ui",
           "target": "@ui/menubar.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/menubar.tsx"
+      }
+    },
+    {
+      "name": "menubar-mixins",
+      "type": "registry:lib",
+      "title": "Menubar mixins",
+      "description": "The menubar.Context, menubar.root() and menubar.trigger() that the Menubar entry exposes: a row of Dropdown Menu buttons on the elements you render, with one tab stop, arrow keys between the buttons and from menu to menu, and the pointer switching menus once one is open.",
+      "registryDependencies": [
+        "https://remixcn.com/r/composite.json",
+        "https://remixcn.com/r/dropdown-menu.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/menubar-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/menubar-mixins.tsx"
         }
       ],
       "meta": {
@@ -2673,12 +2791,12 @@
       "name": "plan",
       "type": "registry:component",
       "title": "Plan",
-      "description": "A plan on Trace: a title and progress such as 2 of 4 done, steps that are done, running or not started, actions beside it and a footer under it. It runs while it streams and stays as open as the reader left it.",
+      "description": "A plan on Trace: plan() mixins for a row with a title and progress such as 2 of 4 done that opens its steps, each done, active or not started, with actions beside it and a footer under it. It stays as open as the reader left it while it streams.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/plan-mixins.json",
         "https://remixcn.com/r/trace.json"
       ],
       "files": [
@@ -2693,6 +2811,28 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/plan.mdx"
+      }
+    },
+    {
+      "name": "plan-mixins",
+      "type": "registry:lib",
+      "title": "Plan mixins",
+      "description": "The plan() mixin and its roles that Plan exposes: the look of a plan's row, header, trigger, action, steps and footer on your elements, beside Collapsible's and Trace's roles, and each step's status in words.",
+      "registryDependencies": [
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/plan-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/plan-mixins.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/plan-demo.tsx"
       }
     },
     {
@@ -2880,11 +3020,7 @@
       "title": "Questionnaire",
       "description": "One question at a time in a native form: radios, checkboxes and a freeform answer, with progress, checks, keys, and a snapshot of every answer on submit.",
       "registryDependencies": [
-        "https://remixcn.com/r/button.json",
-        "https://remixcn.com/r/icons.json",
-        "https://remixcn.com/r/input.json",
-        "https://remixcn.com/r/spinner.json",
-        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/questionnaire-mixins.json",
         "https://remixcn.com/r/theme.json"
       ],
       "files": [
@@ -2892,6 +3028,30 @@
           "path": "registry/ui/questionnaire.tsx",
           "type": "registry:ui",
           "target": "@ui/questionnaire.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/registry/bases/base/ui/questionnaire.tsx"
+      }
+    },
+    {
+      "name": "questionnaire-mixins",
+      "type": "registry:lib",
+      "title": "Questionnaire mixins",
+      "description": "The questionnaire roles that Questionnaire exposes: questionnaire.Context with questionnaire.form(), item(), choice() and the action mixins on your native form, fieldsets, labels and buttons, with checks, keys, events and a form that posts without a script.",
+      "registryDependencies": [
+        "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/state.json",
+        "https://remixcn.com/r/styles.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/questionnaire-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/questionnaire-mixins.tsx"
         }
       ],
       "meta": {
@@ -2996,14 +3156,37 @@
       }
     },
     {
+      "name": "read-only",
+      "type": "registry:lib",
+      "title": "Read only",
+      "description": "Keeps a native checkbox or switch read-only: it cancels the click a press, its label and Space send, so the state stays and no change event fires, and renders the input disabled until the browser runs it.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/read-only.tsx",
+          "type": "registry:lib",
+          "target": "@lib/read-only.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/mui/base-ui/blob/06cf9a0064231a1393cd43d86439bbc52255fa5a/packages/react/src/checkbox/root/CheckboxRoot.tsx"
+      }
+    },
+    {
       "name": "reasoning",
       "type": "registry:component",
       "title": "Reasoning",
-      "description": "Streamed reasoning on Trace: a Thinking line until text arrives, then a row that opens while it streams, closes when it's done with the time it took, and keeps the reader's choice.",
+      "description": "Streamed reasoning on Trace: reasoning mixins beside Collapsible's on the elements you render, a Thinking line until text arrives, then a row that opens while it streams, closes when it's done with the time it took, and keeps the reader's choice.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/reasoning-mixins.json",
         "https://remixcn.com/r/spinner.json",
         "https://remixcn.com/r/trace.json"
       ],
@@ -3012,6 +3195,28 @@
           "path": "registry/examples/reasoning.tsx",
           "type": "registry:component",
           "target": "@components/reasoning.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/reasoning.mdx"
+      }
+    },
+    {
+      "name": "reasoning-mixins",
+      "type": "registry:lib",
+      "title": "Reasoning mixins",
+      "description": "The reasoning mixins that Reasoning exposes: a row on Trace that shimmers while the model thinks, its trigger and its text beside Collapsible's roles on the elements you render, and its status words and duration.",
+      "registryDependencies": [
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/reasoning-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/reasoning-mixins.ts"
         }
       ],
       "meta": {
@@ -4479,13 +4684,13 @@
       "name": "sources",
       "type": "registry:component",
       "title": "Sources",
-      "description": "The links an agent used for a reply, on Trace: a row that says how many there are and opens into a new-tab link for each unique URL. Only http and https URLs become links.",
+      "description": "The links an agent used for a reply: sources mixins beside Collapsible's for a button that says how many there are and opens a list of new-tab links, on the elements you render. Only http and https URLs become links.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
-        "https://remixcn.com/r/styles.json",
-        "https://remixcn.com/r/trace.json"
+        "https://remixcn.com/r/sources-mixins.json",
+        "https://remixcn.com/r/styles.json"
       ],
       "files": [
         {
@@ -4499,6 +4704,29 @@
         "license": "MIT",
         "homepage": "https://remixcn.com/",
         "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/sources.mdx"
+      }
+    },
+    {
+      "name": "sources-mixins",
+      "type": "registry:lib",
+      "title": "Sources mixins",
+      "description": "The sources mixins that Sources exposes: a row's trigger and its list of links on Trace, beside Collapsible's roles, and the look of each link, with safe URL helpers.",
+      "registryDependencies": [
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/sources-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/sources-mixins.ts"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/sources-demo.tsx"
       }
     },
     {
@@ -4527,7 +4755,7 @@
       "name": "stack-trace",
       "type": "registry:component",
       "title": "Stack Trace",
-      "description": "An AI Elements pattern: a failed call as a Trace row that opens its stack, with your own frames first, as links if you like, and the framework frames folded away.",
+      "description": "An AI Elements pattern: a failed call as a Trace row that opens its stack, with stackTrace mixins for its trigger and detail on the elements you render, your own frames first, as links if you like, and the framework frames folded away.",
       "registryDependencies": [
         "https://remixcn.com/r/bubble.json",
         "https://remixcn.com/r/button.json",
@@ -4535,6 +4763,7 @@
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/stack-trace-mixins.json",
         "https://remixcn.com/r/tool.json",
         "https://remixcn.com/r/trace.json"
       ],
@@ -4543,6 +4772,28 @@
           "path": "registry/examples/stack-trace.tsx",
           "type": "registry:component",
           "target": "@components/stack-trace.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/stack-trace.mdx"
+      }
+    },
+    {
+      "name": "stack-trace-mixins",
+      "type": "registry:lib",
+      "title": "Stack Trace mixins",
+      "description": "Stack Trace's roles on your elements: a failed call's trigger, its detail, its error and its framework frames, with the parser that reads V8's, Firefox's and Safari's stacks and the row's title.",
+      "registryDependencies": [
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/stack-trace-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/stack-trace-mixins.ts"
         }
       ],
       "meta": {
@@ -4600,7 +4851,7 @@
       "name": "subagent",
       "type": "registry:component",
       "title": "Subagent",
-      "description": "A subagent run on Trace, with its task, model and tools, its tool calls and nested runs keyed by your IDs, and its result, in running, done, failed and cancelled states.",
+      "description": "A subagent run on Trace, with its task, model and tools, its tool calls and nested runs keyed by your IDs, and its result, in running, done, failed and cancelled states, with subagent mixins for the elements you render.",
       "registryDependencies": [
         "https://remixcn.com/r/badge.json",
         "https://remixcn.com/r/button.json",
@@ -4608,6 +4859,7 @@
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/spinner.json",
+        "https://remixcn.com/r/subagent-mixins.json",
         "https://remixcn.com/r/trace.json"
       ],
       "files": [
@@ -4625,17 +4877,42 @@
       }
     },
     {
+      "name": "subagent-mixins",
+      "type": "registry:lib",
+      "title": "Subagent mixins",
+      "description": "The subagent() mixin and its roles that Subagent exposes: the row of a run or tool call, whose status its line takes, its trigger and its detail, with the badges of a run's model and tools, on your elements.",
+      "registryDependencies": [
+        "https://remixcn.com/r/announce.json",
+        "https://remixcn.com/r/badge.json",
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/subagent-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/subagent-mixins.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/subagent.mdx"
+      }
+    },
+    {
       "name": "suggestion",
       "type": "registry:component",
       "title": "Suggestion",
-      "description": "An AI Elements pattern: prompts the person sends in one press, as outline Buttons in a row that scrolls sideways and fades the end with more to show.",
+      "description": "An AI Elements pattern: suggestions() and suggestion() mixins for prompts the person sends in one press, as outline Buttons in a row that scrolls sideways and fades the end with more to show.",
       "registryDependencies": [
         "https://remixcn.com/r/bubble.json",
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/input-group.json",
         "https://remixcn.com/r/message.json",
-        "https://remixcn.com/r/styles.json"
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/suggestion-mixins.json"
       ],
       "files": [
         {
@@ -4652,11 +4929,35 @@
       }
     },
     {
+      "name": "suggestion-mixins",
+      "type": "registry:lib",
+      "title": "Suggestion mixins",
+      "description": "The suggestions() and suggestion() mixins that Suggestion exposes: a row that scrolls sideways and fades the end with more to show, and prompts on the buttons you render, with a bubbling event for each pick.",
+      "registryDependencies": [
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/state.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/suggestion-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/suggestion-mixins.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/examples/base/suggestion-demo.tsx"
+      }
+    },
+    {
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "A native checkbox with the switch role, drawn as a track and a thumb in two sizes.",
+      "description": "A switchControl() mixin that draws a native checkbox with the switch role as a track and a thumb, in two sizes.",
       "registryDependencies": [
+        "https://remixcn.com/r/read-only.json",
         "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/theme.json",
         "https://remixcn.com/r/unchecked-value.json"
@@ -4829,12 +5130,13 @@
       "name": "terminal",
       "type": "registry:component",
       "title": "Terminal",
-      "description": "A command an agent runs as a Trace row: running, exited and failed states, and its output in a Code Block that follows new lines until the reader scrolls back.",
+      "description": "A command an agent runs as a Trace row: terminal mixins for its trigger with running, exited and failed states, and its output in a Code Block that follows new lines until the reader scrolls back, on the elements you render.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/code-block.json",
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/terminal-mixins.json",
         "https://remixcn.com/r/trace.json"
       ],
       "files": [
@@ -4852,15 +5154,40 @@
       }
     },
     {
+      "name": "terminal-mixins",
+      "type": "registry:lib",
+      "title": "Terminal mixins",
+      "description": "The terminal mixins that Terminal exposes: a command's row trigger with its status and its output that follows new lines until the reader scrolls back, on your elements, with summarizeTerminal().",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/scroll-follow.json",
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/terminal-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/terminal-mixins.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/terminal.mdx"
+      }
+    },
+    {
       "name": "test-results",
       "type": "registry:component",
       "title": "Test Results",
-      "description": "A test run an agent starts as a Trace row: counts of passed, failed and skipped tests, a row per suite, and each failure's error in a Code Block.",
+      "description": "A test run an agent starts as a Trace row: testResults mixins for its trigger with counts of passed, failed and skipped tests, a row per suite, and each failure's error in a Code Block, on the elements you render.",
       "registryDependencies": [
         "https://remixcn.com/r/button.json",
         "https://remixcn.com/r/code-block.json",
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
+        "https://remixcn.com/r/test-results-mixins.json",
         "https://remixcn.com/r/trace.json"
       ],
       "files": [
@@ -4868,6 +5195,29 @@
           "path": "registry/examples/test-results.tsx",
           "type": "registry:component",
           "target": "@components/test-results.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/test-results.mdx"
+      }
+    },
+    {
+      "name": "test-results-mixins",
+      "type": "registry:lib",
+      "title": "Test Results mixins",
+      "description": "The testResults mixins that Test Results exposes: a run's and a suite's row triggers with their status, a test's line and a failure's error on your elements, with helpers that count tests and say a run's title.",
+      "registryDependencies": [
+        "https://remixcn.com/r/licenses.json",
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/test-results-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/test-results-mixins.tsx"
         }
       ],
       "meta": {
@@ -5073,7 +5423,7 @@
       "name": "tool",
       "type": "registry:component",
       "title": "Tool",
-      "description": "An AI Elements pattern: a tool call as a Trace row, from running to done, failed, denied or waiting for approval, with its input and result in Code Blocks.",
+      "description": "An AI Elements pattern: a tool call as a Trace row, from running to done, failed, denied or waiting for approval, with tool mixins for its trigger, its line and its input and result in Code Blocks, on the elements you render.",
       "registryDependencies": [
         "https://remixcn.com/r/bubble.json",
         "https://remixcn.com/r/button.json",
@@ -5081,6 +5431,7 @@
         "https://remixcn.com/r/collapsible.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/message.json",
+        "https://remixcn.com/r/tool-mixins.json",
         "https://remixcn.com/r/trace.json"
       ],
       "files": [
@@ -5088,6 +5439,31 @@
           "path": "registry/examples/tool.tsx",
           "type": "registry:component",
           "target": "@components/tool.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/tool.mdx"
+      }
+    },
+    {
+      "name": "tool-mixins",
+      "type": "registry:lib",
+      "title": "Tool mixins",
+      "description": "Tool's roles on your elements: a call's trigger and line, whose state gives them a status, its detail and the small Code Blocks of its input and result, with helpers that map a call's state to its title and status words.",
+      "registryDependencies": [
+        "https://remixcn.com/r/announce.json",
+        "https://remixcn.com/r/code-block.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/trace-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/tool-mixins.ts",
+          "type": "registry:lib",
+          "target": "@lib/tool-mixins.ts"
         }
       ],
       "meta": {

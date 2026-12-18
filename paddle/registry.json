@@ -144,13 +144,7 @@
       "description": "Responsive pricing tier cards with plan name, localized price, feature list, and per-card CTA. Supports current-plan highlighting and selection state for pricing pages and plan change flows.",
       "categories": ["pricing"],
       "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "@paddle/paddle-helpers",
-        "card",
-        "badge",
-        "button",
-        "skeleton"
-      ],
+      "registryDependencies": ["@paddle/paddle-helpers", "card", "badge", "button", "skeleton"],
       "files": [
         {
           "path": "registry/new-york/blocks/pricing-cards/components/pricing-tier-card.tsx",
@@ -190,12 +184,7 @@
       "description": "Order summary for inline checkout: line items, totals, recurring/trial info, and refund policy link. Compliance-ready display for Paddle inline checkout.",
       "categories": ["checkout"],
       "dependencies": [],
-      "registryDependencies": [
-        "@paddle/paddle-helpers",
-        "card",
-        "separator",
-        "skeleton"
-      ],
+      "registryDependencies": ["@paddle/paddle-helpers", "card", "separator", "skeleton"],
       "files": [
         {
           "path": "registry/new-york/blocks/checkout-summary/components/checkout-summary.tsx",
@@ -218,11 +207,7 @@
       "description": "Inline checkout block with order summary, Paddle payment frame, and real-time event updates. Supports reactive item changes, plan switching, and quantity updates.",
       "categories": ["checkout"],
       "dependencies": [],
-      "registryDependencies": [
-        "@paddle/paddle-client",
-        "@paddle/checkout-summary",
-        "card"
-      ],
+      "registryDependencies": ["@paddle/paddle-client", "@paddle/checkout-summary", "card"],
       "docs": "Each item requires a price ID (starts with pri_). Create and/or find yours in your Paddle dashboard under Catalog > Prices. Use sandbox price IDs while NEXT_PUBLIC_PADDLE_ENV is 'sandbox'.",
       "files": [
         {
@@ -324,12 +309,7 @@
       "description": "Payment method and next billing summary card. Auto-resolves payment method display labels from Paddle type/brand/last4 fields. Shows next payment amount, date, and portal link to update payment details.",
       "categories": ["subscription"],
       "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "@paddle/paddle-helpers",
-        "card",
-        "skeleton",
-        "separator"
-      ],
+      "registryDependencies": ["@paddle/paddle-helpers", "card", "skeleton", "separator"],
       "files": [
         {
           "path": "registry/new-york/blocks/subscription-payment-card/components/subscription-payment-card.tsx",
@@ -396,13 +376,7 @@
       "description": "Detailed financial breakdown of a subscription plan change. Invoice-style view with per-transaction line items, proration periods, tax, credits, and totals for immediate, next, and recurring billing. Financial-transparency view complementing the compact plan-change-preview.",
       "categories": ["subscription"],
       "dependencies": ["lucide-react"],
-      "registryDependencies": [
-        "@paddle/paddle-helpers",
-        "card",
-        "badge",
-        "skeleton",
-        "separator"
-      ],
+      "registryDependencies": ["@paddle/paddle-helpers", "card", "badge", "skeleton", "separator"],
       "cssVars": {
         "light": {
           "success": "oklch(0.723 0.157 150)",
@@ -424,6 +398,173 @@
         },
         {
           "path": "registry/new-york/blocks/plan-change-breakdown/lib/plan-change-breakdown-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "usage-helpers",
+      "type": "registry:lib",
+      "title": "Usage helpers",
+      "description": "Shared display types, Paddle usage balance input types, and quantity formatting for the usage-based billing components. No SDK dependency.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/new-york/blocks/usage-helpers/lib/usage-types.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-helpers/lib/usage-format.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-helpers/lib/usage-dates.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "usage-meter",
+      "type": "registry:component",
+      "title": "Usage meter",
+      "description": "One usage balance: the amount available, percent of the plan used, a progress bar that turns amber then red, and what's left in the plan. Includes PaddleUsageMeter, which maps a Paddle usage balance and its unit.",
+      "categories": ["usage-based-billing"],
+      "dependencies": [],
+      "registryDependencies": ["@paddle/usage-helpers", "progress", "skeleton"],
+      "cssVars": {
+        "light": {
+          "usage": "oklch(0.398 0.18 277)",
+          "warning": "oklch(0.769 0.163 70)",
+          "warning-foreground": "oklch(0.286 0.066 53)"
+        },
+        "dark": {
+          "usage": "oklch(0.62 0.17 277)",
+          "warning": "oklch(0.437 0.096 54)",
+          "warning-foreground": "oklch(0.94 0.034 82)"
+        }
+      },
+      "docs": "Usage-based billing is in early access: ask Paddle to switch it on for your account. Fetch usage balances on your server with paddle.usageBalances.list(customerId) and each unit with paddle.usageBalanceUnits.get(). Needs an API key with usage_balance.read and usage_balance_unit.read, so never call it from the browser. 'Available' is remaining.total, which includes top-ups; the bar and 'left in plan' use the subscription parts. Plan figures add up every live subscription grant, so they include credit rolled over from earlier periods, and every subscription that funds the balance. The renewal date comes from the one subscription you pass in.",
+      "files": [
+        {
+          "path": "registry/new-york/blocks/usage-meter/components/usage-meter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-meter/components/paddle-usage-meter.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-meter/lib/usage-meter-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "usage-balance-card",
+      "type": "registry:block",
+      "title": "Usage balance card",
+      "description": "The customer's usage balances with a meter for each, when the plan renews, and optional change plan and top up actions. Renders a skeleton while loading, a message state with retry, and an optional close button for dialogs. Includes PaddleUsageBalanceCard, which maps Paddle usage balances and the subscription.",
+      "categories": ["usage-based-billing"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": [
+        "@paddle/usage-helpers",
+        "@paddle/usage-meter",
+        "card",
+        "button",
+        "skeleton"
+      ],
+      "docs": "Usage-based billing is in early access: ask Paddle to switch it on for your account. Wire onTopUp and onChangePlan to your own handlers, for example opening Paddle Checkout for a top-up price, and pass topUpPending while it opens. Plan figures add up every live subscription grant, so they include credit rolled over from earlier periods, and every subscription that funds the balance. The renewal date is the end of the current billing period of the one subscription you pass in.",
+      "files": [
+        {
+          "path": "registry/new-york/blocks/usage-balance-card/components/usage-balance-card.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-balance-card/components/paddle-usage-balance-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usage-balance-sources",
+      "type": "registry:component",
+      "title": "Usage balance sources",
+      "description": "Collapsible table of where a usage balance comes from: the plan's allowance and top-ups, with what's left and when each part renews or expires. Includes PaddleUsageBalanceSources, which splits Paddle usage balances into sources.",
+      "categories": ["usage-based-billing"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@paddle/usage-helpers", "table", "collapsible", "skeleton"],
+      "docs": "Usage-based billing is in early access: ask Paddle to switch it on for your account. Fetch usage balances on your server with paddle.usageBalances.list(customerId) and each unit with paddle.usageBalanceUnits.get(). Needs an API key with usage_balance.read and usage_balance_unit.read, so never call it from the browser. Top-ups always expire, but the Node SDK doesn't return when yet: pass topUpExpiresAt from GET /customers/{customer_id}/usage-balances/{usage_balance_id}/grants, or from your own records. Plan figures add up every live subscription grant, so they include credit rolled over from earlier periods, and every subscription that funds the balance. The renewal date comes from the one subscription you pass in.",
+      "files": [
+        {
+          "path": "registry/new-york/blocks/usage-balance-sources/components/usage-balance-sources.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-balance-sources/components/paddle-usage-balance-sources.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-balance-sources/lib/usage-balance-sources-utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "usage-balance-overview",
+      "type": "registry:block",
+      "title": "Usage balance overview",
+      "description": "The usage balance card with a balance sources table under its actions: meters, renewal date, change plan and top up, and where each balance comes from. Includes PaddleUsageBalanceOverview, which maps Paddle usage balances and the subscription.",
+      "categories": ["usage-based-billing"],
+      "dependencies": [],
+      "registryDependencies": [
+        "@paddle/usage-helpers",
+        "@paddle/usage-meter",
+        "@paddle/usage-balance-card",
+        "@paddle/usage-balance-sources"
+      ],
+      "docs": "Usage-based billing is in early access: ask Paddle to switch it on for your account. Fetch usage balances on your server with paddle.usageBalances.list(customerId) and each unit with paddle.usageBalanceUnits.get(). Needs an API key with usage_balance.read and usage_balance_unit.read, so never call it from the browser. Wire onTopUp and onChangePlan to your own handlers, and pass topUpExpiresAt from the usage balance grants endpoint or your own records. Plan figures add up every live subscription grant, so they include credit rolled over from earlier periods, and every subscription that funds the balance. The renewal date comes from the one subscription you pass in.",
+      "files": [
+        {
+          "path": "registry/new-york/blocks/usage-balance-overview/components/usage-balance-overview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-balance-overview/components/paddle-usage-balance-overview.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "usage-notification",
+      "type": "registry:component",
+      "title": "Usage notification",
+      "description": "Notification that a usage balance is running low, with a progress bar, remaining amount, and optional top-up and upgrade actions. Fixed bottom-left, bottom-right, or inline. Includes PaddleUsageNotification, which maps a Paddle usage balance and shows nothing below the thresholds.",
+      "categories": ["usage-based-billing"],
+      "dependencies": ["lucide-react"],
+      "registryDependencies": ["@paddle/usage-helpers", "card", "button", "progress"],
+      "cssVars": {
+        "light": {
+          "warning": "oklch(0.769 0.163 70)",
+          "warning-foreground": "oklch(0.286 0.066 53)"
+        },
+        "dark": {
+          "warning": "oklch(0.437 0.096 54)",
+          "warning-foreground": "oklch(0.94 0.034 82)"
+        }
+      },
+      "docs": "Usage-based billing is in early access: ask Paddle to switch it on for your account. PaddleUsageNotification shows the highest threshold the balance has crossed (default 80, 95 and 100 percent used) and nothing below them. It's stateless: track dismissals yourself by notification id. Pass subscription so the id includes the billing period; a dismissed notification then stays hidden until the next threshold or the next period. Render it once, near the root of the layout.",
+      "files": [
+        {
+          "path": "registry/new-york/blocks/usage-notification/components/usage-notification.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-notification/components/paddle-usage-notification.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/new-york/blocks/usage-notification/lib/usage-notification-utils.ts",
           "type": "registry:lib"
         }
       ]

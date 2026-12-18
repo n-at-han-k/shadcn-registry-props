@@ -517,6 +517,100 @@
       }
     },
     {
+      "name": "gooey-search",
+      "type": "registry:component",
+      "title": "Gooey search",
+      "description": "A search field whose results panel drops out of it like a drop of liquid, with a neck that snaps as it lands; as you type, headings and titles morph in place and the panel grows or shrinks to fit.",
+      "categories": [
+        "state-change",
+        "press"
+      ],
+      "dependencies": [
+        "motion",
+        "cmdk",
+        "torph",
+        "react-use-measure"
+      ],
+      "registryDependencies": [
+        "command",
+        "kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/interactions/gooey-search/gooey-search.tsx",
+          "type": "registry:component",
+          "target": "components/interactions/gooey-search/gooey-search.tsx"
+        },
+        {
+          "path": "registry/interactions/gooey-search/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/interactions/gooey-search/DESIGN.md"
+        }
+      ],
+      "meta": {
+        "id": "INT-J2GKXS",
+        "cardFrame": true,
+        "library": "interactions",
+        "types": [
+          "text-inputs"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-17",
+        "useCases": [
+          "Docs and help-centre search",
+          "Navbar search in SaaS and marketing sites",
+          "Command menus and quick finders in apps",
+          "Search across products, files or settings"
+        ],
+        "a11y": {
+          "reducedMotion": "No drop, neck, blur or letter morph: the panel fades in and out (0.15 s) and the results change at once. The demo rests open on one search, still.",
+          "keyboard": [
+            {
+              "keys": "K",
+              "action": "Anywhere on the page while you're not typing, focuses the field and opens the results (set with the shortcut prop, or turn it off)."
+            },
+            {
+              "keys": "Tab",
+              "action": "Moves to the field; focusing it opens the results. Tabbing away closes them."
+            },
+            {
+              "keys": "↑ / ↓",
+              "action": "Moves the highlight through the results, wrapping round at the ends."
+            },
+            {
+              "keys": "Home / End",
+              "action": "Jumps to the first or last result."
+            },
+            {
+              "keys": "Enter",
+              "action": "Opens the highlighted result and closes the panel."
+            },
+            {
+              "keys": "Esc",
+              "action": "Closes the panel and leaves the field; the text clears once it has gone."
+            }
+          ],
+          "notes": [
+            "The field is a combobox named by the label prop, and the results are its listbox; the highlighted row is announced as you arrow, while focus stays in the field.",
+            "A status region reads how many results there are (\"5 results\", \"No results\") once typing settles, not on every key.",
+            "Group headings and the key hint are aria-hidden: each row carries its own kind as text, and the field exposes the shortcut through aria-keyshortcuts.",
+            "Rows that are fading out can't be highlighted or picked.",
+            "In forced-colours mode the field and the panel get a system border, since the goo shapes are drawn as backgrounds that the browser removes.",
+            "The input is 16px on phones, so iOS doesn't zoom into it.",
+            "Matched words are marked with a tint and full-strength text only; the mark is aria-hidden and the text reads the same without it. In forced colours matched text takes the system Mark colours.",
+            "The key hints at the panel's foot are aria-hidden (the combobox already says how it works). A pressed cap changes colour as well as size, and uses system Highlight colours in forced colours."
+          ],
+          "gaps": [
+            "While the panel is open the field's focus ring is hidden, so the drop reads as one shape; the caret and the open panel show where focus is."
+          ]
+        }
+      }
+    },
+    {
       "name": "your-component",
       "type": "registry:ui",
       "title": "Your Component",

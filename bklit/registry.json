@@ -1,7 +1,7 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "bklit-ui",
-  "homepage": "https://ui.bklit.com",
+  "homepage": "https://bklit.com",
   "items": [
     {
       "name": "utils",
@@ -386,6 +386,11 @@
           "target": "components/charts/series-highlight-layer.tsx"
         },
         {
+          "path": "src/charts/segment.tsx",
+          "type": "registry:component",
+          "target": "components/charts/segment.tsx"
+        },
+        {
           "path": "src/charts/chart-legend-hover.tsx",
           "type": "registry:component",
           "target": "components/charts/chart-legend-hover.tsx"
@@ -623,6 +628,16 @@
           "target": "components/charts/date-ranges.ts"
         }
       ]
+    },
+    {
+      "name": "callout",
+      "type": "registry:component",
+      "title": "Callout",
+      "description": "Alias for @bklit/chart-callout. Installs the same files: a label tied to one data point by a leader line",
+      "registryDependencies": [
+        "@bklit/chart-callout"
+      ],
+      "files": []
     },
     {
       "name": "deadline",
@@ -1021,6 +1036,16 @@
           "target": "components/charts/tooltip/index.ts"
         }
       ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:component",
+      "title": "Tooltip",
+      "description": "Alias for @bklit/chart-tooltip. Installs the same files: composable tooltip components for charts",
+      "registryDependencies": [
+        "@bklit/chart-tooltip"
+      ],
+      "files": []
     },
     {
       "name": "legend",
@@ -1752,6 +1777,50 @@
           "path": "src/charts/bar-depth.tsx",
           "type": "registry:component",
           "target": "components/charts/bar-depth.tsx"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart",
+      "type": "registry:component",
+      "title": "Waterfall Chart",
+      "description": "Running-total waterfall built on BarChart range bars (waterfallData), with a starter example component",
+      "registryDependencies": [
+        "@bklit/bar-chart",
+        "@bklit/grid",
+        "@bklit/y-axis",
+        "@bklit/chart-tooltip"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/charts/waterfall-chart-example.tsx",
+          "type": "registry:component",
+          "target": "components/charts/waterfall-chart-example.tsx"
+        }
+      ]
+    },
+    {
+      "name": "box-plot-chart",
+      "type": "registry:component",
+      "title": "Box Plot Chart",
+      "description": "Box plot built on BarChart (boxPlotData, BarWhisker, BarTick), with a starter example component",
+      "registryDependencies": [
+        "@bklit/bar-chart",
+        "@bklit/grid",
+        "@bklit/y-axis",
+        "@bklit/chart-tooltip"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "src/charts/box-plot-chart-example.tsx",
+          "type": "registry:component",
+          "target": "components/charts/box-plot-chart-example.tsx"
         }
       ]
     },
@@ -2528,6 +2597,73 @@
           "path": "src/charts/choropleth/index.ts",
           "type": "registry:component",
           "target": "components/charts/choropleth/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "globe-chart",
+      "type": "registry:component",
+      "title": "Globe Chart",
+      "description": "A 3D globe choropleth that unrolls into a flat world map, with click-to-zoom, zoom controls, city markers and surface-anchored patterns",
+      "registryDependencies": [
+        "@bklit/utils",
+        "@bklit/chart-utils",
+        "@bklit/chart-tooltip",
+        "@bklit/chart-parent-size"
+      ],
+      "dependencies": [
+        "@types/geojson",
+        "d3-geo",
+        "motion"
+      ],
+      "devDependencies": [
+        "@types/d3-geo"
+      ],
+      "files": [
+        {
+          "path": "src/charts/globe/globe-chart.tsx",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-chart.tsx"
+        },
+        {
+          "path": "src/charts/globe/globe-context.tsx",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-context.tsx"
+        },
+        {
+          "path": "src/charts/globe/globe-projection.ts",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-projection.ts"
+        },
+        {
+          "path": "src/charts/globe/globe-surface-pattern.ts",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-surface-pattern.ts"
+        },
+        {
+          "path": "src/charts/globe/globe-layers.tsx",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-layers.tsx"
+        },
+        {
+          "path": "src/charts/globe/globe-tooltip.tsx",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-tooltip.tsx"
+        },
+        {
+          "path": "src/charts/globe/globe-controls.tsx",
+          "type": "registry:component",
+          "target": "components/charts/globe/globe-controls.tsx"
+        },
+        {
+          "path": "src/charts/globe/index.ts",
+          "type": "registry:component",
+          "target": "components/charts/globe/index.ts"
+        },
+        {
+          "path": "src/charts/chart-scale.ts",
+          "type": "registry:component",
+          "target": "components/charts/chart-scale.ts"
         }
       ]
     },
@@ -3318,6 +3454,60 @@
         },
         {
           "path": "registry/examples/bar-chart-index.ts",
+          "type": "registry:lib",
+          "target": "components/charts/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "waterfall-chart-example",
+      "type": "registry:example",
+      "title": "Waterfall Chart Example",
+      "description": "Composable waterfall-chart demo for Open in v0",
+      "registryDependencies": [
+        "@bklit/bar-chart",
+        "@bklit/grid",
+        "@bklit/y-axis",
+        "@bklit/chart-tooltip"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/waterfall-chart.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/examples/waterfall-chart-index.ts",
+          "type": "registry:lib",
+          "target": "components/charts/index.ts"
+        }
+      ]
+    },
+    {
+      "name": "box-plot-chart-example",
+      "type": "registry:example",
+      "title": "Box Plot Chart Example",
+      "description": "Composable box-plot-chart demo for Open in v0",
+      "registryDependencies": [
+        "@bklit/bar-chart",
+        "@bklit/grid",
+        "@bklit/y-axis",
+        "@bklit/chart-tooltip"
+      ],
+      "dependencies": [
+        "motion"
+      ],
+      "files": [
+        {
+          "path": "registry/examples/box-plot-chart.tsx",
+          "type": "registry:page",
+          "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/examples/box-plot-chart-index.ts",
           "type": "registry:lib",
           "target": "components/charts/index.ts"
         }

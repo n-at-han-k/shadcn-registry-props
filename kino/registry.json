@@ -1332,6 +1332,7 @@
         "https://kinoui.com/r/chart-core.json",
         "https://kinoui.com/r/chart-bar-marks.json",
         "https://kinoui.com/r/chart-frame.json",
+        "https://kinoui.com/r/chart-live.json",
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/chart-math.json",
         "https://kinoui.com/r/placeholder.json",
@@ -1601,9 +1602,10 @@
       "name": "live",
       "type": "registry:lib",
       "title": "Live",
-      "description": "What shows that something is live, and the time it keeps: a pulse whose ring breathes while a value is live and fades once it stops, and `liveNow()`, the time now on the page’s clock, slowed where the page is slowed.",
+      "description": "What shows that something is live, and the time it keeps: a pulse whose ring breathes while a value is live and fades once it stops, `liveNow()`, the time now on the page’s clock, slowed where the page is slowed, and `useElapsed`, how long something has taken, a second at a time.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/client-value.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -1705,7 +1707,7 @@
       "name": "chart-core",
       "type": "registry:lib",
       "title": "Chart core",
-      "description": "What every family of charts shares beside the chart root (how a chart loads, plays its entrance and keeps what leaves, picking, `activeIndex`, its parts, its axes and its words), and the families on it. The cartesian family: the stops along x and the ones leaving, the frame the cartesian model fits, what its parts declare, and the reader that tells the root how the pointer and the keys reach the stops, every series at once, one at a time, or points placed by both values. The family of charts whose stops are a list, such as a donut’s slices, with its reader. The readers of the tree, flow and grid families, for the Treemap, the Sankey and the Heatmap.",
+      "description": "What every family of charts shares beside the chart root (how a chart loads, plays its entrance and keeps what leaves, picking, `activeIndex`, its parts, its axes and its words), the still chart with nothing to browse, such as a meter, and the families on it. The cartesian family: the stops along x and the ones leaving, the frame the cartesian model fits, what its parts declare, and the reader that tells the root how the pointer and the keys reach the stops, every series at once, one at a time, or points placed by both values. The family of charts whose stops are a list, such as a donut’s slices, with its reader. The readers of the tree, flow and grid families, for the Treemap, the Sankey and the Heatmap.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/chart-frame.json",
@@ -1714,6 +1716,7 @@
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/controllable.json",
         "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/spinner.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -2674,7 +2677,9 @@
       "type": "registry:component",
       "title": "Markdown",
       "description": "Markdown drawn with Kino’s own parts, that reads well while a reply is still being written: a cut fence is code still arriving, a half table shows its rows, a half link its text. Only the block being written renders again. Marks put a citation at the end of the text it cites, spans draw a range of it with a class, and raw HTML shows as text.",
-      "dependencies": [],
+      "dependencies": [
+        "class-variance-authority"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/checkbox.json",
         "https://kinoui.com/r/code-block.json",
@@ -5218,7 +5223,6 @@
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/chart-bars.json",
         "https://kinoui.com/r/chart-core.json",
-        "https://kinoui.com/r/chart-live.json",
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/element-size.json",
         "https://kinoui.com/r/chart-math.json",
@@ -12404,6 +12408,26 @@
           "path": ".registry-examples/line-chart-5.tsx",
           "type": "registry:component",
           "target": "@components/line-chart-5.tsx"
+        }
+      ]
+    },
+    {
+      "name": "line-chart-9",
+      "type": "registry:example",
+      "title": "Line chart: Log scale",
+      "description": "scale='log' places values by powers of ten, so a slow tail a hundred times the median reads beside it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/line-chart.json",
+        "https://kinoui.com/r/number-format.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/line-chart-9.tsx",
+          "type": "registry:component",
+          "target": "@components/line-chart-9.tsx"
         }
       ]
     },
