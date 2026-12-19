@@ -161,7 +161,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ]
     },
     {
@@ -1398,7 +1398,7 @@
         "https://r.assistant-ui.com/elements-surfaces.json"
       ],
       "dependencies": [
-        "heat-graph@^0.0.27"
+        "heat-graph@^0.0.29"
       ]
     },
     {
@@ -2124,7 +2124,7 @@
       "name": "atif-ui-core",
       "type": "registry:component",
       "title": "atif-ui core",
-      "description": "ATIF v2.0 as types, a reader for .atif.jsonl documents, and the lineage, totals, and summaries the atif-ui blocks share.",
+      "description": "ATIF v2.0 as types, a reader for .atif.jsonl documents, and the lineage, totals, and summaries Transcript reads.",
       "files": [
         {
           "type": "registry:component",
@@ -2137,62 +2137,41 @@
       ]
     },
     {
-      "name": "atif-ui-trace",
+      "name": "atif-ui-transcript",
       "type": "registry:component",
-      "title": "Trace",
-      "description": "Any ATIF v2.0 agent trace, turn by turn: the agent's text, its thinking, and each tool call named by what it did with its command and output, in order, with subagents and retries nested by lineage.",
+      "title": "Transcript",
+      "description": "An ATIF v2.0 run as a chat: the prompt, then the agent's words, thinking, and tool calls as an icon timeline, shell commands folded and highlighted, each call's response in a popover under it, and the run's totals.",
       "files": [
         {
           "type": "registry:component",
-          "path": "components/assistant-ui/atif-ui/trace.tsx",
-          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/trace.tsx"
+          "path": "components/assistant-ui/atif-ui/transcript.tsx",
+          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/transcript.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "components/assistant-ui/atif-ui/response-popover.tsx",
+          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/response-popover.tsx"
+        },
+        {
+          "type": "registry:component",
+          "path": "components/assistant-ui/atif-ui/heredoc.ts",
+          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/heredoc.ts"
+        },
+        {
+          "type": "registry:component",
+          "path": "components/assistant-ui/atif-ui/statements.ts",
+          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/statements.ts"
         }
       ],
       "dependencies": [
-        "lucide-react"
+        "cmdfold@^0.1.3",
+        "lucide-react",
+        "react-markdown",
+        "remark-gfm",
+        "radix-ui"
       ],
       "registryDependencies": [
-        "https://r.assistant-ui.com/elements-surfaces.json",
-        "https://r.assistant-ui.com/elements-tokens.json",
-        "https://r.assistant-ui.com/elements-duration.json",
-        "https://r.assistant-ui.com/atif-ui-core.json"
-      ]
-    },
-    {
-      "name": "atif-ui-trace-header",
-      "type": "registry:component",
-      "title": "Trace header",
-      "description": "An ATIF v2.0 trace at a glance: agent, status, models, tokens, cost, duration, and steps.",
-      "files": [
-        {
-          "type": "registry:component",
-          "path": "components/assistant-ui/atif-ui/trace-header.tsx",
-          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/trace-header.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "https://r.assistant-ui.com/elements-surfaces.json",
-        "https://r.assistant-ui.com/elements-tokens.json",
-        "https://r.assistant-ui.com/elements-duration.json",
-        "https://r.assistant-ui.com/atif-ui-core.json"
-      ]
-    },
-    {
-      "name": "atif-ui-waterfall",
-      "type": "registry:component",
-      "title": "Waterfall",
-      "description": "An ATIF v2.0 trace on one time axis: turns, the model and tool calls inside them, and subagents under the call that spawned them, with details on hover.",
-      "files": [
-        {
-          "type": "registry:component",
-          "path": "components/assistant-ui/atif-ui/waterfall.tsx",
-          "sourcePath": "../../packages/ui/src/components/react/assistant-ui/atif-ui/waterfall.tsx"
-        }
-      ],
-      "registryDependencies": [
-        "https://r.assistant-ui.com/elements-trace-waterfall.json",
-        "https://r.assistant-ui.com/elements-surfaces.json",
-        "https://r.assistant-ui.com/elements-tokens.json",
+        "https://r.assistant-ui.com/elements-shiki-highlighter.json",
         "https://r.assistant-ui.com/elements-duration.json",
         "https://r.assistant-ui.com/atif-ui-core.json"
       ]
@@ -2235,7 +2214,7 @@
         "https://r.assistant-ui.com/thread.json"
       ],
       "dependencies": [
-        "@assistant-ui/ai-sdk@^0.0.21"
+        "@assistant-ui/ai-sdk@^0.0.23"
       ],
       "meta": {
         "importSpecifier": "Assistant",
@@ -2258,7 +2237,7 @@
       "dependencies": [
         "ai",
         "@ai-sdk/openai",
-        "@assistant-ui/ai-sdk@^0.0.21"
+        "@assistant-ui/ai-sdk@^0.0.23"
       ]
     },
     {
@@ -2289,8 +2268,8 @@
       "dependencies": [
         "ai",
         "@ai-sdk/openai",
-        "@assistant-ui/ai-sdk@^0.0.21",
-        "assistant-stream@^0.3.60",
+        "@assistant-ui/ai-sdk@^0.0.23",
+        "assistant-stream@^0.3.62",
         "next"
       ]
     },
@@ -2476,13 +2455,13 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/eve@^0.0.30",
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/eve@^0.0.32",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react",
         "zustand",
         "class-variance-authority",
         "tw-shimmer@^0.4.15",
-        "@assistant-ui/react-markdown@^0.14.27",
+        "@assistant-ui/react-markdown@^0.14.29",
         "remark-gfm",
         "radix-ui"
       ],
@@ -2527,7 +2506,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/tool-fallback.json"
@@ -2546,7 +2525,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2643,7 +2622,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -2665,7 +2644,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-voice-conversation.json"
@@ -2684,7 +2663,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-task-card.json",
@@ -2706,7 +2685,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-agent-status.json",
@@ -2746,8 +2725,8 @@
         "https://r.assistant-ui.com/elements-href.json"
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
-        "@assistant-ui/react-markdown@^0.14.27",
+        "@assistant-ui/react@^0.15.42",
+        "@assistant-ui/react-markdown@^0.14.29",
         "lucide-react",
         "remark-gfm"
       ]
@@ -2769,7 +2748,7 @@
         "https://r.assistant-ui.com/markdown-text.json"
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ]
     },
     {
@@ -2788,7 +2767,7 @@
         "https://r.assistant-ui.com/elements-conversation-map.json"
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ]
     },
     {
@@ -2856,7 +2835,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "tooltip"
@@ -2875,8 +2854,8 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
-        "@assistant-ui/ai-sdk@^0.0.21"
+        "@assistant-ui/react@^0.15.42",
+        "@assistant-ui/ai-sdk@^0.0.23"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-context-display.json"
@@ -2900,7 +2879,7 @@
         "skeleton"
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ]
     },
@@ -2931,7 +2910,7 @@
         "input"
       ],
       "dependencies": [
-        "@assistant-ui/react-mcp@^0.1.30",
+        "@assistant-ui/react-mcp@^0.1.31",
         "@assistant-ui/store@^0.3.26",
         "lucide-react"
       ]
@@ -2949,7 +2928,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react-mcp@^0.1.30",
+        "@assistant-ui/react-mcp@^0.1.31",
         "@assistant-ui/store@^0.3.26"
       ]
     },
@@ -2966,7 +2945,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "zustand"
       ]
     },
@@ -2983,7 +2962,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/use-attachment-src.json"
@@ -3014,7 +2993,7 @@
         "https://r.assistant-ui.com/elements-attachment-state.json"
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ]
     },
@@ -3032,7 +3011,7 @@
       ],
       "registryDependencies": [],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ]
     },
     {
@@ -3069,7 +3048,7 @@
       ],
       "dependencies": [
         "@assistant-ui/react-syntax-highlighter@^0.14.7",
-        "@assistant-ui/react-markdown@^0.14.27",
+        "@assistant-ui/react-markdown@^0.14.29",
         "react-syntax-highlighter",
         "@types/react-syntax-highlighter"
       ]
@@ -3113,7 +3092,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -3136,7 +3115,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "resizable",
@@ -3156,7 +3135,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react",
         "tw-shimmer@^0.4.15"
       ],
@@ -3200,7 +3179,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react",
         "class-variance-authority",
         "tw-shimmer@^0.4.15"
@@ -3248,8 +3227,8 @@
       "dependencies": [
         "react-shiki",
         "shiki",
-        "@assistant-ui/react@^0.15.40",
-        "@assistant-ui/react-markdown@^0.14.27"
+        "@assistant-ui/react@^0.15.42",
+        "@assistant-ui/react-markdown@^0.14.29"
       ]
     },
     {
@@ -3285,8 +3264,8 @@
         "https://r.assistant-ui.com/elements-mermaid-diagram.json"
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
-        "@assistant-ui/react-markdown@^0.14.27"
+        "@assistant-ui/react@^0.15.42",
+        "@assistant-ui/react-markdown@^0.14.29"
       ]
     },
     {
@@ -3321,7 +3300,7 @@
       "dependencies": [
         "diff",
         "parse-diff",
-        "@assistant-ui/react-markdown@^0.14.27",
+        "@assistant-ui/react-markdown@^0.14.29",
         "class-variance-authority",
         "lucide-react"
       ],
@@ -3367,7 +3346,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ],
       "registryDependencies": []
@@ -3385,7 +3364,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -3406,7 +3385,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react",
         "class-variance-authority"
       ],
@@ -3427,7 +3406,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react",
         "class-variance-authority"
       ],
@@ -3448,7 +3427,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-model-selector.json"
@@ -3665,7 +3644,7 @@
         }
       ],
       "dependencies": [
-        "heat-graph@^0.0.27"
+        "heat-graph@^0.0.29"
       ],
       "registryDependencies": []
     },
@@ -3682,7 +3661,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40",
+        "@assistant-ui/react@^0.15.42",
         "lucide-react"
       ],
       "registryDependencies": []
@@ -3700,7 +3679,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/react@^0.15.40"
+        "@assistant-ui/react@^0.15.42"
       ],
       "registryDependencies": [
         "https://r.assistant-ui.com/elements-directive-text.json"
@@ -5006,7 +4985,7 @@
         }
       ],
       "dependencies": [
-        "@assistant-ui/generative-ui@^0.0.14",
+        "@assistant-ui/generative-ui@^0.0.16",
         "zod"
       ],
       "registryDependencies": [
