@@ -7,7 +7,7 @@
       "name": "base",
       "type": "registry:base",
       "title": "zyx Base",
-      "description": "The zyx.tw design system base: a terminal look in one monospace face on one soft white theme, five type sizes, one corner radius, a window shadow and two motion durations.",
+      "description": "The zyx.tw design system base: a terminal look in one monospace face on one soft white theme, five type sizes, nested corner radii, a window shadow and two motion durations.",
       "author": "zyx1121 (https://github.com/zyx1121)",
       "categories": ["theme", "base"],
       "docs": "Use when: Starting any project on the zyx.tw look: tokens, fonts, type sizes, motion durations.\nNot for: Changing a single color; edit the tokens in your own globals.css instead.\nFonts: put <link rel=\"stylesheet\" href=\"https://ui.zyx.tw/fonts/maple-mono-nf-cn.css\"> in the document head (index.html, or <head> in the root layout). A CSS @import of it after Tailwind is dropped.\nGuide: https://ui.zyx.tw/index.md",
@@ -114,10 +114,12 @@
           "font-sans": "var(--font-maple-mono, Maple Mono NF CN), var(--font-maple-mono-cjk, Maple Mono NF CN), var(--font-noto-sans-tc), ui-monospace, monospace",
           "font-heading": "var(--font-maple-mono, Maple Mono NF CN), var(--font-maple-mono-cjk, Maple Mono NF CN), var(--font-noto-sans-tc), ui-monospace, monospace",
           "font-mono": "var(--font-maple-mono, Maple Mono NF CN), var(--font-maple-mono-cjk, Maple Mono NF CN), var(--font-noto-sans-tc), ui-monospace, monospace",
-          "radius-control": "0.625rem",
+          "radius-control": "0.875rem",
           "container-measure": "72ch",
           "shadow-window": "0 12px 32px -8px oklch(0.24 0.012 60 / 18%), 0 4px 8px -4px oklch(0.24 0.012 60 / 10%)",
-          "radius-inner": "0.375rem"
+          "radius-inner": "0.625rem",
+          "radius-window": "1.625rem",
+          "radius-tile": "0.375rem"
         },
         "light": {
           "background": "oklch(0.993 0.001 90)",
@@ -134,7 +136,7 @@
           "border": "oklch(0.24 0.012 60 / 12%)",
           "input": "oklch(0.24 0.012 60 / 18%)",
           "ring": "oklch(0.24 0.012 60)",
-          "radius": "0.625rem"
+          "radius": "0.875rem"
         }
       }
     },
@@ -368,35 +370,6 @@
         "https://ui.zyx.tw/r/tooltip.json",
         "https://ui.zyx.tw/r/layout.json"
       ],
-      "css": {
-        "[data-slot=\"corner-edge\"]": {
-          "background-color": "var(--background)",
-          "-webkit-backdrop-filter": "blur(12px)",
-          "backdrop-filter": "blur(12px)",
-          "-webkit-mask-image": "linear-gradient(var(--edge-direction), #000 35%, transparent)",
-          "mask-image": "linear-gradient(var(--edge-direction), #000 35%, transparent)"
-        },
-        "[data-slot=\"corner-edge\"]::before": {
-          "content": "\"\"",
-          "position": "absolute",
-          "inset-inline": "0",
-          "height": "0.5rem",
-          "background-color": "var(--background)",
-          "pointer-events": "auto"
-        },
-        "[data-slot=\"corner-edge\"][data-edge=\"top\"]": {
-          "--edge-direction": "to bottom"
-        },
-        "[data-slot=\"corner-edge\"][data-edge=\"top\"]::before": {
-          "top": "0"
-        },
-        "[data-slot=\"corner-edge\"][data-edge=\"bottom\"]": {
-          "--edge-direction": "to top"
-        },
-        "[data-slot=\"corner-edge\"][data-edge=\"bottom\"]::before": {
-          "bottom": "0"
-        }
-      },
       "files": [
         {
           "path": "registry/zyx/components/corners.tsx",
@@ -710,6 +683,7 @@
         "https://ui.zyx.tw/r/utils.json",
         "https://ui.zyx.tw/r/badge.json",
         "https://ui.zyx.tw/r/progress.json",
+        "https://ui.zyx.tw/r/stat.json",
         "https://ui.zyx.tw/r/table.json",
         "https://ui.zyx.tw/r/button.json"
       ],
@@ -1087,7 +1061,7 @@
       "name": "confirm-dialog",
       "type": "registry:block",
       "title": "Confirm Dialog",
-      "description": "Asks before an action, locks both buttons while it runs and closes when it finishes.",
+      "description": "Asks before an action, locks both buttons while it runs and closes when it finishes. Every label can be your own.",
       "author": "zyx1121 (https://github.com/zyx1121)",
       "categories": ["block", "overlay", "form"],
       "docs": "Use when: Asking before an action that cannot be undone, and running it.\nNot for: Forms or long content; use dialog.\nGuide: https://ui.zyx.tw/confirm-dialog.md",
@@ -1112,13 +1086,13 @@
       "name": "empty-state",
       "type": "registry:block",
       "title": "Empty State",
-      "description": "One sentence and the next step when a list or a search has no rows, with a table row variant.",
+      "description": "One sentence and the next step when a list or a search has no rows, with a table row variant. Pass text for a sentence in another language.",
       "author": "zyx1121 (https://github.com/zyx1121)",
       "categories": ["block", "feedback"],
-      "docs": "Use when: A list, table or search with no rows: one sentence and the next step.\nNot for: Errors and missing pages; use status-page.\nGuide: https://ui.zyx.tw/empty-state.md",
+      "docs": "Use when: A list, table or search with no rows: one sentence and the next step.\nNot for: Failed loads; use error-state. Missing pages; use status-page.\nGuide: https://ui.zyx.tw/empty-state.md",
       "meta": {
         "useWhen": "A list, table or search with no rows: one sentence and the next step.",
-        "notFor": "Errors and missing pages; use status-page.",
+        "notFor": "Failed loads; use error-state. Missing pages; use status-page.",
         "related": ["table", "status-page"]
       },
       "registryDependencies": [
@@ -1131,6 +1105,27 @@
           "type": "registry:component"
         }
       ]
+    },
+    {
+      "name": "error-state",
+      "type": "registry:block",
+      "title": "Error State",
+      "description": "The outcome in a few words and Retry when a list or a panel failed to load, or the browser is offline. Pass text for a sentence in another language.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["block", "feedback"],
+      "docs": "Use when: A list or a panel whose data failed to load, or the browser is offline: the outcome and Retry.\nNot for: A failed action; use a toast (sonner). A whole page that failed; use status-page.\nGuide: https://ui.zyx.tw/error-state.md",
+      "meta": {
+        "useWhen": "A list or a panel whose data failed to load, or the browser is offline: the outcome and Retry.",
+        "notFor": "A failed action; use a toast (sonner). A whole page that failed; use status-page.",
+        "related": ["empty-state", "status-page", "sonner"]
+      },
+      "files": [
+        {
+          "path": "registry/zyx/components/error-state.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/button.json"]
     },
     {
       "name": "sign-in-button",
@@ -1316,6 +1311,116 @@
       "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
     },
     {
+      "name": "reaction",
+      "type": "registry:ui",
+      "title": "Reaction",
+      "description": "The emoji reactions under a message, with counts; the person's own is inverted.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["chat"],
+      "docs": "Use when: Reactions under a chat message: one pill per emoji with its count, a tap toggles the person's own.\nNot for: A vote with a question and options; use choice-card.\nGuide: https://ui.zyx.tw/reaction.md",
+      "meta": {
+        "useWhen": "Reactions under a chat message: one pill per emoji with its count, a tap toggles the person's own.",
+        "notFor": "A vote with a question and options; use choice-card.",
+        "related": ["message", "bubble"]
+      },
+      "dependencies": ["cn", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/reaction.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
+    },
+    {
+      "name": "reply-quote",
+      "type": "registry:ui",
+      "title": "Reply Quote",
+      "description": "The message a reply answers: its author and first two lines, behind a rule.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["chat"],
+      "docs": "Use when: Showing which message a reply answers, at the top of the reply's bubble or in the composer's tray.\nNot for: Quoting a source in an article; use a Markdown blockquote.\nGuide: https://ui.zyx.tw/reply-quote.md",
+      "meta": {
+        "useWhen": "Showing which message a reply answers, at the top of the reply's bubble or in the composer's tray.",
+        "notFor": "Quoting a source in an article; use a Markdown blockquote.",
+        "related": ["composer", "bubble", "message"]
+      },
+      "dependencies": ["cn", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/reply-quote.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
+    },
+    {
+      "name": "stat",
+      "type": "registry:ui",
+      "title": "Stat",
+      "description": "Label and value rows between dividers, values in tabular digits, with room for a mark.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["content"],
+      "docs": "Use when: A few labeled numbers: a balance, a count, a size, each on its own row.\nNot for: A table of many rows with several columns; use table.\nGuide: https://ui.zyx.tw/stat.md",
+      "meta": {
+        "useWhen": "A few labeled numbers: a balance, a count, a size, each on its own row.",
+        "notFor": "A table of many rows with several columns; use table.",
+        "related": ["progress", "status-dot", "glyph-chart"]
+      },
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/stat.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
+    },
+    {
+      "name": "status-dot",
+      "type": "registry:ui",
+      "title": "Status Dot",
+      "description": "An 8px dot whose color is a state, labeled for a screen reader.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["feedback"],
+      "docs": "Use when: A row's live state at a glance: running, warning, failing.\nNot for: A state that needs a word on the page; use badge.\nGuide: https://ui.zyx.tw/status-dot.md",
+      "meta": {
+        "useWhen": "A row's live state at a glance: running, warning, failing.",
+        "notFor": "A state that needs a word on the page; use badge.",
+        "related": ["badge", "stat"]
+      },
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/status-dot.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
+    },
+    {
+      "name": "copy-button",
+      "type": "registry:ui",
+      "title": "Copy Button",
+      "description": "Copies a value; the icon turns into a check and the label says Copied for 2 seconds. Labels and the icon can be your own.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["control"],
+      "docs": "Use when: Copying a command, a link or a name from the page, also when the value has to be fetched first.\nNot for: Sharing to another app; use the share sheet.\nGuide: https://ui.zyx.tw/copy-button.md",
+      "meta": {
+        "useWhen": "Copying a command, a link or a name from the page, also when the value has to be fetched first.",
+        "notFor": "Sharing to another app; use the share sheet.",
+        "related": ["button", "input-group"]
+      },
+      "dependencies": ["lucide-react"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/copy-button.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/button.json"]
+    },
+    {
       "name": "bubble",
       "type": "registry:ui",
       "title": "Bubble",
@@ -1332,6 +1437,108 @@
       "files": [
         {
           "path": "registry/zyx/components/ui/bubble.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
+    },
+    {
+      "name": "composer",
+      "type": "registry:ui",
+      "title": "Composer",
+      "description": "The line a person writes a chat message in: a growing field and a send button.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["chat"],
+      "docs": "Use when: Writing a chat message: Enter sends, never while an input method composes, and the keyboard stays up after send.\nNot for: A form with several fields; use textarea.\nGuide: https://ui.zyx.tw/composer.md",
+      "meta": {
+        "useWhen": "Writing a chat message: Enter sends, never while an input method composes, and the keyboard stays up after send.",
+        "notFor": "A form with several fields; use textarea.",
+        "related": [
+          "message",
+          "bubble",
+          "attachment",
+          "reply-quote",
+          "choice-card"
+        ]
+      },
+      "dependencies": ["cn", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/composer.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.zyx.tw/r/utils.json",
+        "https://ui.zyx.tw/r/button.json",
+        "https://ui.zyx.tw/r/frame.json",
+        "https://ui.zyx.tw/r/field-trigger.json"
+      ]
+    },
+    {
+      "name": "choice-card",
+      "type": "registry:ui",
+      "title": "Choice Card",
+      "description": "A question with options in place of the composer: what an agent asks, or a permission it needs.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["chat"],
+      "docs": "Use when: An agent's question or permission request with a few options; one tap answers a single pick.\nNot for: A vote many people answer; a dialog that confirms an action; use confirm-dialog.\nGuide: https://ui.zyx.tw/choice-card.md",
+      "meta": {
+        "useWhen": "An agent's question or permission request with a few options; one tap answers a single pick.",
+        "notFor": "A vote many people answer; a dialog that confirms an action; use confirm-dialog.",
+        "related": ["composer", "message"]
+      },
+      "dependencies": ["cn", "lucide-react"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/choice-card.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": ["https://ui.zyx.tw/r/utils.json"]
+    },
+    {
+      "name": "code-input",
+      "type": "registry:ui",
+      "title": "Code Input",
+      "description": "A one-time code field: large, upper case, picks the code out of a pasted line.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["chat"],
+      "docs": "Use when: Signing in with a short code shown on another device or sent by text.\nNot for: Passwords or free text; use input.\nGuide: https://ui.zyx.tw/code-input.md",
+      "meta": {
+        "useWhen": "Signing in with a short code shown on another device or sent by text.",
+        "notFor": "Passwords or free text; use input.",
+        "related": ["input", "button"]
+      },
+      "dependencies": ["cn", "@base-ui/react"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/code-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.zyx.tw/r/utils.json",
+        "https://ui.zyx.tw/r/input.json"
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "One muted line above the content that asks once, with its actions at the end.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["chat"],
+      "docs": "Use when: Asking once for something the page needs: notifications, an update.\nNot for: Errors and results; use sonner. A whole page; use empty-state.\nGuide: https://ui.zyx.tw/banner.md",
+      "meta": {
+        "useWhen": "Asking once for something the page needs: notifications, an update.",
+        "notFor": "Errors and results; use sonner. A whole page; use empty-state.",
+        "related": ["sonner", "button"]
+      },
+      "dependencies": ["cn"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/banner.tsx",
           "type": "registry:ui"
         }
       ],
@@ -1538,6 +1745,32 @@
           "path": "registry/zyx/components/ui/dialog.tsx",
           "type": "registry:ui"
         }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "The dropdown-menu window opened by right click, a long press or Shift+F10 on an area.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["overlay", "navigation"],
+      "docs": "Use when: Actions on an area or a row, opened where the pointer is: right click, a long press on touch, Shift+F10 or the Menu key.\nNot for: The only way to reach an action; keep a visible button or a row's ⋯ menu as well.\nGuide: https://ui.zyx.tw/context-menu.md",
+      "meta": {
+        "useWhen": "Actions on an area or a row, opened where the pointer is: right click, a long press on touch, Shift+F10 or the Menu key.",
+        "notFor": "The only way to reach an action; keep a visible button or a row's ⋯ menu as well.",
+        "related": ["dropdown-menu"]
+      },
+      "dependencies": ["@base-ui/react", "cn"],
+      "files": [
+        {
+          "path": "registry/zyx/components/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "registryDependencies": [
+        "https://ui.zyx.tw/r/utils.json",
+        "https://ui.zyx.tw/r/frame.json",
+        "https://ui.zyx.tw/r/dropdown-menu.json"
       ]
     },
     {

@@ -4228,6 +4228,61 @@
       }
     },
     {
+      "name": "page-transition",
+      "type": "registry:component",
+      "title": "Page transition",
+      "description": "Pages that crossfade in place as a person moves between them, with no blank between, a picture that travels to its place on the next page, and loaded content that crossfades with its placeholder. Built on React’s ViewTransition, so it moves in any navigation React runs as a transition, such as a Next.js or React Router link, and the browser runs it off the main thread.",
+      "registryDependencies": [
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/kino/page-transition.tsx",
+          "type": "registry:component",
+          "target": "@components/kino/page-transition.tsx"
+        }
+      ],
+      "css": {
+        "@layer base": {
+          "::view-transition": {
+            "pointer-events": "none"
+          },
+          "::view-transition-old(root), ::view-transition-new(root)": {
+            "animation-duration": "var(--motion-layout-duration)",
+            "animation-timing-function": "var(--motion-layout-fade-easing)"
+          },
+          "::view-transition-group(.page-transition-page)": {
+            "animation-duration": "var(--motion-layout-duration)",
+            "animation-timing-function": "var(--motion-layout-easing)"
+          },
+          "::view-transition-old(.page-transition-page)": {
+            "animation-duration": "var(--motion-exit-duration)",
+            "animation-timing-function": "var(--motion-exit-fade-easing)"
+          },
+          "::view-transition-new(.page-transition-page)": {
+            "animation-duration": "var(--motion-enter-duration)",
+            "animation-timing-function": "var(--motion-enter-fade-easing)"
+          },
+          "::view-transition-group(.page-transition-morph)": {
+            "animation-duration": "var(--motion-morph-duration)",
+            "animation-timing-function": "var(--motion-morph-easing)"
+          },
+          "::view-transition-old(.page-transition-morph), ::view-transition-new(.page-transition-morph)": {
+            "animation-duration": "var(--motion-morph-duration)",
+            "animation-timing-function": "var(--motion-morph-fade-easing)"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "::view-transition-group(.page-transition-page), ::view-transition-group(.page-transition-morph)": {
+              "animation": "none"
+            }
+          },
+          ":root[data-motion='reduce']::view-transition-group(.page-transition-page), :root[data-motion='reduce']::view-transition-group(.page-transition-morph)": {
+            "animation": "none"
+          }
+        }
+      }
+    },
+    {
       "name": "skeleton",
       "type": "registry:component",
       "title": "Skeleton",
@@ -5907,6 +5962,7 @@
         "https://kinoui.com/r/collapsible.json",
         "https://kinoui.com/r/kbd.json",
         "https://kinoui.com/r/scroll-area.json",
+        "https://kinoui.com/r/skeleton.json",
         "https://kinoui.com/r/drawer.json",
         "https://kinoui.com/r/tooltip.json",
         "https://kinoui.com/r/dock.json",
@@ -14271,6 +14327,66 @@
           "path": ".registry-examples/phone-input-4.tsx",
           "type": "registry:component",
           "target": "@components/phone-input-4.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-transition-1",
+      "type": "registry:example",
+      "title": "Page transition: List to detail",
+      "description": "The list fades out as the product’s page fades in, and its picture travels to its place on the new page.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/page-transition.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/page-transition-1.tsx",
+          "type": "registry:component",
+          "target": "@components/page-transition-1.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-transition-2",
+      "type": "registry:example",
+      "title": "Page transition: Pages in a frame",
+      "description": "Only the page moves: what stays the same around it, such as a nav, stands still.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/page-transition.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/page-transition-2.tsx",
+          "type": "registry:component",
+          "target": "@components/page-transition-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "page-transition-3",
+      "type": "registry:example",
+      "title": "Page transition: Reveal",
+      "description": "Content that suspends while it loads crossfades with its placeholder when it arrives.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/page-transition.json",
+        "https://kinoui.com/r/skeleton.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/page-transition-3.tsx",
+          "type": "registry:component",
+          "target": "@components/page-transition-3.tsx"
         }
       ]
     },

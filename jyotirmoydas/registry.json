@@ -15,6 +15,18 @@
           "type": "registry:component"
         },
         {
+          "path": "src/registry/liquid-glass-lib/cluster-context.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-lib/cluster-sdf.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-lib/cluster-map.ts",
+          "type": "registry:lib"
+        },
+        {
           "path": "src/lib/displacementMap.ts",
           "type": "registry:lib"
         },
@@ -25,6 +37,39 @@
         {
           "path": "src/lib/surfaceEquations.ts",
           "type": "registry:lib"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    {
+      "name": "liquid-glass-webgpu",
+      "title": "Liquid Glass GPU Runtime",
+      "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+      "description": "Pure TypeScript WebGPU + WebGL2 shader runtime, spring physics, reusable GPU lens, and DOM backdrop snapshot helper ported from rust-glass.",
+      "files": [
+        {
+          "path": "src/registry/liquid-glass-webgpu/webgpu-shaders.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-webgpu/webgpu-physics.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-webgpu/webgpu-dom-snapshot.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-webgpu/webgl2-engine.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-webgpu/webgpu-engine.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "src/registry/liquid-glass-webgpu/webgpu-lens.tsx",
+          "type": "registry:component"
         }
       ],
       "type": "registry:lib"
@@ -89,24 +134,10 @@
       "type": "registry:component"
     },
     {
-      "name": "flip-sentences",
-      "title": "Flip Sentences",
-      "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-      "description": "Cycles through a list of sentences with a smooth flip transition built with Motion.",
-      "dependencies": ["cn", "motion"],
-      "files": [
-        {
-          "path": "src/registry/flip-sentences/flip-sentences.tsx",
-          "type": "registry:component"
-        }
-      ],
-      "type": "registry:component"
-    },
-    {
       "name": "apple-hello-effect",
       "title": "Apple Hello Effect",
       "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-      "description": "Create a Xin chào and Hello writing effect inspired by Apple using Motion for React.",
+      "description": "Create a multilingual Hello writing effect inspired by Apple using Motion for React.",
       "dependencies": ["cn", "motion"],
       "files": [
         {
@@ -164,17 +195,16 @@
           "type": "registry:component"
         }
       ],
+      "docs": "https://jyotimoydas.in/components/shimmering-text",
       "type": "registry:component"
     },
     {
       "name": "slide-to-unlock",
       "title": "Slide to Unlock",
       "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-      "description": "An iOS 26-inspired liquid glass slide-to-unlock switch with refraction effects.",
-      "dependencies": ["cn", "motion", "sonner"],
+      "description": "A WebGPU/WebGL2 liquid glass slide-to-confirm track whose glass thumb refracts the track and fill as you slide.",
       "registryDependencies": [
-        "https://jyotimoydas.in/r/use-sound.json",
-        "https://jyotimoydas.in/r/liquid-glass-lib.json"
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json"
       ],
       "files": [
         {
@@ -186,13 +216,32 @@
       "type": "registry:component"
     },
     {
+      "name": "liquid-glass-switch",
+      "title": "Liquid Glass Switch",
+      "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+      "description": "An iOS 26-inspired liquid glass switch with WebGPU/WebGL2 optical refraction and smooth cursor rim lighting.",
+      "dependencies": ["cn", "motion", "sonner"],
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/use-sound.json",
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/liquid-glass-switch/liquid-glass-switch.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "https://jyotimoydas.in/components/liquid-glass-switch",
+      "type": "registry:component"
+    },
+    {
       "name": "liquid-glass-slider",
       "title": "Liquid Glass Slider",
       "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-      "description": "An iOS 26-inspired liquid glass slider with draggable thumb and SVG refraction effects.",
+      "description": "An iOS 26-inspired liquid glass slider with draggable thumb, size variants, and WebGPU/WebGL2 optical refraction.",
       "dependencies": ["cn", "motion"],
       "registryDependencies": [
-        "https://jyotimoydas.in/r/liquid-glass-lib.json"
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json"
       ],
       "files": [
         {
@@ -207,10 +256,10 @@
       "name": "liquid-glass-searchbox",
       "title": "Liquid Glass Searchbox",
       "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
-      "description": "An iOS 26-inspired liquid glass searchbox with focus animations and SVG refraction effects.",
+      "description": "An iOS 26-inspired liquid glass searchbox with focus animations and WebGPU/WebGL2 optical refraction.",
       "dependencies": ["cn", "motion", "lucide-react"],
       "registryDependencies": [
-        "https://jyotimoydas.in/r/liquid-glass-lib.json"
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json"
       ],
       "files": [
         {
@@ -219,6 +268,64 @@
         }
       ],
       "docs": "https://jyotimoydas.in/components/liquid-glass-searchbox",
+      "type": "registry:component"
+    },
+    {
+      "name": "liquid-glass-button",
+      "title": "Liquid Glass Button",
+      "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+      "description": "A bouncy liquid glass button with WebGPU/WebGL2 shader refraction, rubber-band gel pull physics, proximity melting, and automatic CSS fallback.",
+      "dependencies": ["cn", "motion", "lucide-react"],
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-lib.json",
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json",
+        "https://jyotimoydas.in/r/liquid-glass-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/liquid-glass-button/liquid-glass-button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "https://jyotimoydas.in/components/liquid-glass-button",
+      "type": "registry:component"
+    },
+    {
+      "name": "liquid-glass-group",
+      "title": "Liquid Glass Group",
+      "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+      "description": "Decoupled SDF liquid melt and unified WebGPU/SVG bezel refraction container for neighbouring Liquid Glass buttons.",
+      "dependencies": ["cn"],
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-lib.json",
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/liquid-glass-group/liquid-glass-group.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "https://jyotimoydas.in/components/liquid-glass-button",
+      "type": "registry:component"
+    },
+    {
+      "name": "liquid-glass-dialog",
+      "title": "Liquid Glass Dialog",
+      "author": "jyotirmoydas <jyotirmoydas12345@gmail.com>",
+      "description": "An Apple-inspired liquid glass dialog and alert dialog built on Base UI with WebGPU/WebGL2 optical refraction.",
+      "dependencies": ["cn", "@base-ui/react", "motion", "lucide-react"],
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-webgpu.json",
+        "https://jyotimoydas.in/r/liquid-glass-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/liquid-glass-dialog/liquid-glass-dialog.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "docs": "https://jyotimoydas.in/components/liquid-glass-dialog",
       "type": "registry:component"
     },
     {
@@ -249,6 +356,7 @@
           "type": "registry:component"
         }
       ],
+      "docs": "https://jyotimoydas.in/components/github-stars",
       "type": "registry:component"
     },
     {
@@ -433,11 +541,8 @@
     {
       "name": "slide-to-unlock-block-01",
       "title": "Slide to Unlock Block 01",
-      "description": "The default slide-to-unlock switch.",
-      "registryDependencies": [
-        "https://jyotimoydas.in/r/slide-to-unlock.json",
-        "https://jyotimoydas.in/r/use-sound.json"
-      ],
+      "description": "A bare WebGPU/WebGL2 liquid glass slide-to-unlock track with interactive lock animation and rim mirroring.",
+      "registryDependencies": ["https://jyotimoydas.in/r/slide-to-unlock.json"],
       "files": [
         {
           "path": "src/registry/examples/slide-to-unlock-demo-01.tsx",
@@ -449,7 +554,7 @@
     {
       "name": "slide-to-unlock-block-02",
       "title": "Slide to Unlock Block 02",
-      "description": "A slide-to-unlock switch with custom thumb, track and toast colors.",
+      "description": "A slide-to-unlock track with async pending and success states.",
       "registryDependencies": ["https://jyotimoydas.in/r/slide-to-unlock.json"],
       "files": [
         {
@@ -462,7 +567,7 @@
     {
       "name": "slide-to-unlock-block-03",
       "title": "Slide to Unlock Block 03",
-      "description": "A slide-to-unlock switch with tuned glass refraction settings.",
+      "description": "A slide-to-confirm track with custom fill colors and large size.",
       "registryDependencies": ["https://jyotimoydas.in/r/slide-to-unlock.json"],
       "files": [
         {
@@ -475,11 +580,71 @@
     {
       "name": "slide-to-unlock-block-04",
       "title": "Slide to Unlock Block 04",
-      "description": "A disabled slide-to-unlock switch.",
+      "description": "A disabled slide-to-unlock track.",
       "registryDependencies": ["https://jyotimoydas.in/r/slide-to-unlock.json"],
       "files": [
         {
           "path": "src/registry/examples/slide-to-unlock-demo-04.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-switch-block-01",
+      "title": "Liquid Glass Switch Block 01",
+      "description": "The default liquid glass switch.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-switch-demo-01.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-switch-block-02",
+      "title": "Liquid Glass Switch Block 02",
+      "description": "A liquid glass switch with custom thumb, track and toast colors.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-switch-demo-02.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-switch-block-03",
+      "title": "Liquid Glass Switch Block 03",
+      "description": "A liquid glass switch with tuned glass refraction settings.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-switch-demo-03.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-switch-block-04",
+      "title": "Liquid Glass Switch Block 04",
+      "description": "A disabled liquid glass switch.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-switch.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-switch-demo-04.tsx",
           "type": "registry:component"
         }
       ],
@@ -548,13 +713,167 @@
     {
       "name": "liquid-glass-searchbox-block-02",
       "title": "Liquid Glass Searchbox Block 02",
-      "description": "A liquid glass searchbox with a custom width and placeholder.",
+      "description": "A liquid glass searchbox with custom dimensions, placeholder, and optical refraction settings.",
       "registryDependencies": [
         "https://jyotimoydas.in/r/liquid-glass-searchbox.json"
       ],
       "files": [
         {
           "path": "src/registry/examples/liquid-glass-searchbox-demo-02.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-button-block-01",
+      "title": "Liquid Glass Button Block 01",
+      "description": "A clear liquid glass button with live WebGPU/WebGL2 refraction over a subtle grid.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-button-demo-01.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-button-block-02",
+      "title": "Liquid Glass Button Block 02",
+      "description": "Clear and tinted liquid glass buttons across sizes and colors.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-button-demo-02.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-button-block-03",
+      "title": "Liquid Glass Button Block 03",
+      "description": "Interactive hold-and-drag gel pull physics and proximity melting on liquid glass buttons.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-button.json",
+        "https://jyotimoydas.in/r/liquid-glass-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-button-demo-03.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-button-block-04",
+      "title": "Liquid Glass Button Block 04",
+      "description": "Props showcase comparing material, tint, size, icon, and pull options.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-button.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-button-demo-04.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-button-block-05",
+      "title": "Liquid Glass Button Block 05",
+      "description": "Interactive proximity melt demo showing decoupled SDF shape merging and concave neck refraction.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-button.json",
+        "https://jyotimoydas.in/r/liquid-glass-group.json",
+        "https://jyotimoydas.in/r/liquid-glass-slider.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-button-demo-05.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-button-block-06",
+      "title": "Liquid Glass Button Block 06",
+      "description": "Liquid glass split button that parts into colorful translucent drops and fuses smoothly back together.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-button.json",
+        "https://jyotimoydas.in/r/liquid-glass-group.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-button-demo-06.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-dialog-block-01",
+      "title": "Liquid Glass Dialog Block 01",
+      "description": "A liquid glass rename dialog with form submission and WebGPU/WebGL2 optical refraction.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-dialog-demo-01.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-dialog-block-02",
+      "title": "Liquid Glass Dialog Block 02",
+      "description": "An alert confirmation dialog with an icon and suppression checkbox.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-dialog-demo-02.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-dialog-block-03",
+      "title": "Liquid Glass Dialog Block 03",
+      "description": "A stacked three-action alert dialog controlled imperatively.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-dialog-demo-03.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "type": "registry:block"
+    },
+    {
+      "name": "liquid-glass-dialog-block-04",
+      "title": "Liquid Glass Dialog Block 04",
+      "description": "An inline liquid glass dialog over colorful tiles inside a frame.",
+      "registryDependencies": [
+        "https://jyotimoydas.in/r/liquid-glass-dialog.json"
+      ],
+      "files": [
+        {
+          "path": "src/registry/examples/liquid-glass-dialog-demo-04.tsx",
           "type": "registry:component"
         }
       ],
