@@ -705,12 +705,13 @@
       "name": "chat",
       "type": "registry:component",
       "title": "Chat",
-      "description": "An AI Elements pattern: the thread of a conversation with an agent. AI Messages in a Message Scroller that anchors each question and follows the streamed reply, with Suggestions and a Prompt Input below.",
+      "description": "An AI Elements pattern: the thread of a conversation with an agent. AI Messages in a Message Scroller that anchors each question and follows the streamed reply, with Suggestions and a Prompt Input below, with chat mixins for the elements you render.",
       "registryDependencies": [
         "https://remixcn.com/r/ai-message.json",
         "https://remixcn.com/r/attachment.json",
         "https://remixcn.com/r/bubble.json",
         "https://remixcn.com/r/button.json",
+        "https://remixcn.com/r/chat-mixins.json",
         "https://remixcn.com/r/empty.json",
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/input-group.json",
@@ -719,7 +720,6 @@
         "https://remixcn.com/r/model-selector.json",
         "https://remixcn.com/r/prompt-input.json",
         "https://remixcn.com/r/spinner.json",
-        "https://remixcn.com/r/styles.json",
         "https://remixcn.com/r/suggestion.json",
         "https://remixcn.com/r/tooltip.json"
       ],
@@ -728,6 +728,33 @@
           "path": "registry/examples/chat.tsx",
           "type": "registry:component",
           "target": "@components/chat.tsx"
+        }
+      ],
+      "meta": {
+        "remix": "3.5.0",
+        "license": "MIT",
+        "homepage": "https://remixcn.com/",
+        "source": "https://github.com/shadcn-ui/ui/blob/96da9cc7f1aa10580a3741664e2a77c721206c00/apps/v4/content/docs/ai-elements/base/chat.mdx"
+      }
+    },
+    {
+      "name": "chat-mixins",
+      "type": "registry:lib",
+      "title": "Chat mixins",
+      "description": "chat.Context, the chat() root and the roles that Chat exposes: a conversation's thread and field on the elements you render, with bubbling events to send a message or a suggestion and to stop the reply.",
+      "registryDependencies": [
+        "https://remixcn.com/r/ai-message-mixins.json",
+        "https://remixcn.com/r/aria.json",
+        "https://remixcn.com/r/prompt-input-mixins.json",
+        "https://remixcn.com/r/state.json",
+        "https://remixcn.com/r/styles.json",
+        "https://remixcn.com/r/suggestion-mixins.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chat-mixins.tsx",
+          "type": "registry:lib",
+          "target": "@lib/chat-mixins.tsx"
         }
       ],
       "meta": {
@@ -1645,7 +1672,7 @@
       "name": "form",
       "type": "registry:component",
       "title": "Form",
-      "description": "A native form that posts to your action, built from Field, Input, Native Select, Textarea and Alert: browser and server validation, field errors, an error for the whole form, and a saved notice, also without JavaScript.",
+      "description": "A native form that posts to your action, built from Field, Input, Native Select, Textarea and Alert: browser and server validation, field errors, an error for the whole form, and a saved notice, also without JavaScript. pending() marks the submit button busy while a post is on its way.",
       "registryDependencies": [
         "https://remixcn.com/r/alert.json",
         "https://remixcn.com/r/button.json",
@@ -1653,6 +1680,7 @@
         "https://remixcn.com/r/icons.json",
         "https://remixcn.com/r/input.json",
         "https://remixcn.com/r/native-select.json",
+        "https://remixcn.com/r/navigation.json",
         "https://remixcn.com/r/textarea.json"
       ],
       "files": [

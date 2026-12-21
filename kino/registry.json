@@ -1069,7 +1069,7 @@
       "name": "highlight",
       "type": "registry:lib",
       "title": "Highlight",
-      "description": "One highlight that glides between the items of a group: it appears in place, slides from item to item and fades where it last was. Menus, Select, Tabs, Button group, Navigation menu and Date input share it.",
+      "description": "One highlight that glides between the items of a group: it appears in place, slides from item to item and fades where it last was. Tabs, Button group, Navigation menu and Date input share it, and its row tint lights a row in place, as on the Sidebar, Table and Tree.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/theme.json",
@@ -1619,6 +1619,21 @@
       ]
     },
     {
+      "name": "kino-mark",
+      "type": "registry:lib",
+      "title": "Kino mark",
+      "description": "Kino’s mark, in the colour of the text around it: the demo logo the auth screens and the screens’ workspaces show, for you to swap for your own.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/kino-mark.tsx",
+          "type": "registry:lib",
+          "target": "@lib/kino-mark.tsx"
+        }
+      ]
+    },
+    {
       "name": "live",
       "type": "registry:lib",
       "title": "Live",
@@ -2015,7 +2030,7 @@
       "name": "list-rows",
       "type": "registry:lib",
       "title": "List rows",
-      "description": "What the Menu and every list you pick from share: its rows, their ticks and headings, and one highlight that glides between them.",
+      "description": "What the Menu and every list you pick from share: its rows, their ticks and headings, and how a row lights under the pointer and the keys.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -2053,7 +2068,7 @@
       "name": "filter-list",
       "type": "registry:lib",
       "title": "Filter list",
-      "description": "The parts Combobox, Autocomplete, Command and Trigger menu share: the field, a box that grows out of it and moves to the height of what still matches, its rows, and one highlight that glides between them.",
+      "description": "The parts Combobox, Autocomplete, Command and Trigger menu share: the field, a box that grows out of it and moves to the height of what still matches, and its rows, each lit in place under the pointer and the keys.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -2062,7 +2077,6 @@
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/select.json",
         "https://kinoui.com/r/list-rows.json",
-        "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/theme.json",
@@ -2414,7 +2428,7 @@
       "name": "listbox",
       "type": "registry:component",
       "title": "Listbox",
-      "description": "A list of options that is always in view, by the WAI-ARIA listbox pattern: arrows, Home, End and typing a name move focus, and one option or many can be picked, with Shift for a range. Its rows and tick are the Select’s, and one highlight glides from row to row as in the Tree.",
+      "description": "A list of options that is always in view, by the WAI-ARIA listbox pattern: arrows, Home, End and typing a name move focus, and one option or many can be picked, with Shift for a range. Its rows and tick are the Select’s, and a row takes a tint under the pointer and with focus, as in the Tree.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -2436,7 +2450,7 @@
       "name": "tree",
       "type": "registry:component",
       "title": "Tree",
-      "description": "A hierarchy, such as files or pages, by the WAI-ARIA tree pattern: arrows, Home, End and typing a name move focus, and one item or many can be picked. Its rows are the Collapsible’s, a branch opening on its height under a rail, and one highlight glides from row to row as in the Table.",
+      "description": "A hierarchy, such as files or pages, by the WAI-ARIA tree pattern: arrows, Home, End and typing a name move focus, and one item or many can be picked. Its rows are the Collapsible’s, a branch opening on its height under a rail, and a row takes a tint under the pointer and with focus, as in the Table.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core"
@@ -2606,6 +2620,23 @@
       }
     },
     {
+      "name": "file-change",
+      "type": "registry:lib",
+      "title": "File change",
+      "description": "A file a change touched, as a list of changed files names it: an icon for an edited, new or deleted file, its path cut from the start with its folders quieter, a rename read as old path, arrow, new name, and a New or Deleted badge.",
+      "registryDependencies": [
+        "https://kinoui.com/r/badge.json",
+        "https://kinoui.com/r/code-lines.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/file-change.tsx",
+          "type": "registry:lib",
+          "target": "@lib/file-change.tsx"
+        }
+      ]
+    },
+    {
       "name": "diff-review",
       "type": "registry:lib",
       "title": "Diff review",
@@ -2621,6 +2652,28 @@
           "path": "registry/lib/diff-review.ts",
           "type": "registry:lib",
           "target": "@lib/diff-review.ts"
+        }
+      ]
+    },
+    {
+      "name": "diff-decisions",
+      "type": "registry:lib",
+      "title": "Diff decisions",
+      "description": "A diff’s review as a view holds it: the Diff review, focus that moves on to the next change still open, the words a decision is said in, and the lines the open changes add and remove.",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/diff-math.json",
+        "https://kinoui.com/r/diff-review.json",
+        "https://kinoui.com/r/number-format.json",
+        "https://kinoui.com/r/refs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/diff-decisions.ts",
+          "type": "registry:lib",
+          "target": "@lib/diff-decisions.ts"
         }
       ]
     },
@@ -2642,6 +2695,7 @@
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/code-lines.json",
         "https://kinoui.com/r/controllable.json",
+        "https://kinoui.com/r/diff-decisions.json",
         "https://kinoui.com/r/diff-math.json",
         "https://kinoui.com/r/diff-review.json",
         "https://kinoui.com/r/flow.json",
@@ -2840,6 +2894,7 @@
         "https://kinoui.com/r/social-sign-in.json",
         "https://kinoui.com/r/spinner.json",
         "https://kinoui.com/r/announce.json",
+        "https://kinoui.com/r/kino-mark.json",
         "https://kinoui.com/r/focus-step.json",
         "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/refs.json",
@@ -3658,7 +3713,7 @@
       "name": "item",
       "type": "registry:component",
       "title": "Item",
-      "description": "A row of content: a picture or an icon, a title and a line under it, and actions at the end, alone or in a group that reads as a list. One that is a link or a button takes the rows’ tint, and in a group one highlight glides from row to row, as in the Listbox and the Sidebar.",
+      "description": "A row of content: a picture or an icon, a title and a line under it, and actions at the end, alone or in a group that reads as a list. One that is a link or a button takes the rows’ tint under the pointer and with focus, as in the Listbox and the Sidebar.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core",
@@ -3828,7 +3883,7 @@
       "name": "table",
       "type": "registry:component",
       "title": "Table",
-      "description": "Rows of records with their numbers lined up, plain or with the data work a list in an app needs: sorting, search, filters, pages, picked rows and hidden columns, in the browser or on a server, through `useTableData`. A tinted band holds the header and the total, with a hairline between rows, framed by the card it sits in, a border of its own, or nothing in a document. One highlight glides from row to row, and rows glide to their new places as they are sorted, filtered, added or removed, while the box follows the table’s height. A wide table scrolls sideways and a tall one under a sticky header.",
+      "description": "Rows of records with their numbers lined up, plain or with the data work a list in an app needs: sorting, search, filters, pages, picked rows and hidden columns, in the browser or on a server, through `useTableData`. A tinted band holds the header and the total, with a hairline between rows, framed by the card it sits in, a border of its own, or nothing in a document. A row takes a tint under the pointer and with focus, and rows glide to their new places as they are sorted, filtered, added or removed, while the box follows the table’s height. A wide table scrolls sideways and a tall one under a sticky header.",
       "dependencies": [
         "@ui-sdk/react",
         "class-variance-authority"
@@ -4621,7 +4676,7 @@
       "name": "select",
       "type": "registry:component",
       "title": "Select",
-      "description": "A select that opens over its trigger, with the picked option on the value, and unfolds out of the trigger's own outline. One highlight glides between options; groups, long lists that scroll and multiple values.",
+      "description": "A select that opens over its trigger, with the picked option on the value, and unfolds out of the trigger's own outline. Each option lights in place under the pointer and the keys; groups, long lists that scroll and multiple values.",
       "dependencies": [
         "class-variance-authority",
         "@ui-sdk/react"
@@ -4630,7 +4685,6 @@
         "https://kinoui.com/r/panel.json",
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/list-rows.json",
-        "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/refs.json",
@@ -4648,7 +4702,7 @@
       "name": "autocomplete",
       "type": "registry:component",
       "title": "Autocomplete",
-      "description": "A text field that suggests as you type: the text is the value, and a suggestion only fills it in. The list grows out of the field and moves to the height of what still matches, while one highlight glides between the rows.",
+      "description": "A text field that suggests as you type: the text is the value, and a suggestion only fills it in. The list grows out of the field and moves to the height of what still matches, and each row lights in place under the pointer and the keys.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -4753,7 +4807,7 @@
       "name": "combobox",
       "type": "registry:component",
       "title": "Combobox",
-      "description": "An input that filters a list as you type: one value, many as chips, or a button whose list has its own search. The list grows out of the field and moves to the height of what still matches, while one highlight glides between the rows.",
+      "description": "An input that filters a list as you type: one value, many as chips, or a button whose list has its own search. The list grows out of the field and moves to the height of what still matches, and each row lights in place under the pointer and the keys.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -5852,7 +5906,7 @@
       "name": "menu",
       "type": "registry:component",
       "title": "Menu",
-      "description": "A menu of actions and settings, opened from a button or by a right click: it grows out of what opened it, with one highlight that glides from item to item and into submenus. Checkbox and radio items, shortcuts, and submenus that grow out of their item.",
+      "description": "A menu of actions and settings, opened from a button or by a right click: it grows out of what opened it, and each item lights in place under the pointer and the keys. Checkbox and radio items, shortcuts, and submenus that grow out of their item.",
       "dependencies": [
         "@ui-sdk/react"
       ],
@@ -5878,13 +5932,12 @@
       "name": "menubar",
       "type": "registry:component",
       "title": "Menubar",
-      "description": "A bar of menus, as in a desktop app: open one and move across the others with the pointer or the arrow keys. One highlight glides along the bar, and each menu grows out from under its trigger with one that glides between its items.",
+      "description": "A bar of menus, as in a desktop app: open one and move across the others with the pointer or the arrow keys. A trigger lights in place, and each menu grows out from under it.",
       "dependencies": [
         "@ui-sdk/react"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/menu.json",
-        "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -5948,7 +6001,7 @@
       "name": "sidebar",
       "type": "registry:component",
       "title": "Sidebar",
-      "description": "An app's navigation beside its page, built from the Tree's rows: one highlight glides with the pointer and focus, and the current page's tint glides to the next. Collapsed, it narrows to its icons, named by tooltips, or slides out of sight and peeks back from the screen's edge. On a phone it is a Drawer.",
+      "description": "An app's navigation beside its page, built from the Tree's rows: a row takes a tint under the pointer and with focus, and the current page's row sinks a step deeper. Collapsed, it narrows to its icons, named by tooltips, or slides out of sight and peeks back from the screen's edge. On a phone it is a Drawer.",
       "dependencies": [
         "@ui-sdk/react",
         "@ui-sdk/core",
@@ -8632,6 +8685,26 @@
           "path": ".registry-examples/bar-chart-4.tsx",
           "type": "registry:component",
           "target": "@components/bar-chart-4.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-16",
+      "type": "registry:example",
+      "title": "Bar chart: Net of a signed stack",
+      "description": "Money in stacks above zero and money out below, and a BarTick marks where each month ends up.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/bar-chart.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/bar-chart-16.tsx",
+          "type": "registry:component",
+          "target": "@components/bar-chart-16.tsx"
         }
       ]
     },
@@ -11872,7 +11945,7 @@
       "name": "item-4",
       "type": "registry:example",
       "title": "Item: Links",
-      "description": "With render, an item is a link or a button. In a group, one highlight glides from item to item under the pointer and with the keyboard’s focus.",
+      "description": "With render, an item is a link or a button. It lights under the pointer and with the keyboard’s focus.",
       "dependencies": [
         "lucide-react"
       ],
@@ -13604,7 +13677,7 @@
       "name": "menu-1",
       "type": "registry:example",
       "title": "Menu: Default",
-      "description": "It grows out from under its button, and one highlight glides from item to item.",
+      "description": "It grows out from under its button, and the item under the pointer or the keys lights.",
       "dependencies": [
         "lucide-react"
       ],
@@ -13644,7 +13717,7 @@
       "name": "menu-3",
       "type": "registry:example",
       "title": "Menu: Submenus",
-      "description": "A submenu grows out of its item, and the highlight glides into it.",
+      "description": "A submenu grows out of its item.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
