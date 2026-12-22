@@ -7,7 +7,7 @@
       "name": "theme",
       "type": "registry:item",
       "title": "Theme",
-      "description": "Kino's rules for a project's global CSS: the feels that time every motion role, the density tokens that size controls, rows and surfaces, the shape tokens that round their corners, the print rules that print a block marked data-print-page alone, and the success and warning colours. The feels, density and shape are each set with data-feel, data-density or data-shape on the page or on any part of it.",
+      "description": "Kino's rules for a project's global CSS: the feels that time every motion role, the density tokens that size controls, rows and surfaces, the shape tokens that round their corners, the print rules that print a block marked data-print-page alone, --dir, 1 or -1 by the nearest dir, which tracks and areas move along, and the success and warning colours. The feels, density and shape are each set with data-feel, data-density or data-shape on the page or on any part of it.",
       "css": {
         ":root, [data-feel='crisp']": {
           "--motion-press-duration": "400ms",
@@ -173,6 +173,12 @@
           ":is(button, [role='button'])[aria-disabled='true'][aria-disabled], button[aria-readonly='true'][aria-readonly]": {
             "cursor": "default"
           }
+        },
+        ":where(:root, [dir='ltr' i])": {
+          "--dir": "1"
+        },
+        ":where([dir='rtl' i])": {
+          "--dir": "-1"
         }
       },
       "cssVars": {
@@ -1136,6 +1142,21 @@
       ]
     },
     {
+      "name": "chart-colour",
+      "type": "registry:lib",
+      "title": "Chart colour",
+      "description": "The chart colour for a series or a share by its place, which the charts and anything that colours shares the same way, such as the Allocation, share.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/chart-colour.ts",
+          "type": "registry:lib",
+          "target": "@lib/chart-colour.ts"
+        }
+      ]
+    },
+    {
       "name": "chart-math",
       "type": "registry:lib",
       "title": "Chart maths",
@@ -1159,6 +1180,11 @@
           "path": "registry/lib/chart-scale.ts",
           "type": "registry:lib",
           "target": "@lib/chart-scale.ts"
+        },
+        {
+          "path": "registry/lib/chart-range.ts",
+          "type": "registry:lib",
+          "target": "@lib/chart-range.ts"
         }
       ]
     },
@@ -1312,6 +1338,7 @@
         "@types/d3-hierarchy"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/chart-colour.json",
         "https://kinoui.com/r/chart-math.json"
       ],
       "files": [
@@ -1604,6 +1631,23 @@
       ]
     },
     {
+      "name": "range-end",
+      "type": "registry:lib",
+      "title": "Range end",
+      "description": "One end of a range typed in a field, such as a minimum price: a draft while typed, applied once entered, while a step or an agent applies at once, and the field shows the end the range took. The Product grid and the Histogram slider share it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/range-end.tsx",
+          "type": "registry:lib",
+          "target": "@lib/range-end.tsx"
+        }
+      ]
+    },
+    {
       "name": "controllable",
       "type": "registry:lib",
       "title": "Controllable",
@@ -1686,6 +1730,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/chart-colour.json",
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/animated-number.json",
         "https://kinoui.com/r/announce.json",
@@ -1745,6 +1790,8 @@
       "description": "What every family of charts shares beside the chart root (how a chart loads, plays its entrance and keeps what leaves, picking, `activeIndex`, its parts, its axes and its words), the still chart with nothing to browse, such as a meter, and the families on it. The cartesian family: the stops along x and the ones leaving, the frame the cartesian model fits, what its parts declare, and the reader that tells the root how the pointer and the keys reach the stops, every series at once, one at a time, or points placed by both values. The family of charts whose stops are a list, such as a donut’s slices, with its reader. The readers of the tree, flow and grid families, for the Treemap, the Sankey and the Heatmap.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/announce.json",
+        "https://kinoui.com/r/chart-colour.json",
         "https://kinoui.com/r/chart-frame.json",
         "https://kinoui.com/r/chart-live.json",
         "https://kinoui.com/r/chart-math.json",
@@ -1770,6 +1817,11 @@
           "path": "registry/lib/chart-cartesian.tsx",
           "type": "registry:lib",
           "target": "@lib/chart-cartesian.tsx"
+        },
+        {
+          "path": "registry/lib/chart-range-layer.tsx",
+          "type": "registry:lib",
+          "target": "@lib/chart-range-layer.tsx"
         },
         {
           "path": "registry/lib/chart-list.tsx",
@@ -1837,8 +1889,11 @@
       "name": "picker-box",
       "type": "registry:lib",
       "title": "Picker box",
-      "description": "The field box a picker is typed into: the box, the invalid mark at its end, a Clear button that fades in while there is something to clear, and the calendar button. The Date picker and the Date and time range picker share it.",
-      "dependencies": [],
+      "description": "The field box a picker is typed into: the box, the invalid mark at its end, a Clear button that fades in while there is something to clear, and the calendar button. The Date picker, the Date and time range picker and the Filter builder share it.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/input-group.json"
@@ -1855,8 +1910,11 @@
       "name": "preset-group",
       "type": "registry:lib",
       "title": "Preset group",
-      "description": "A column of presets beside a calendar, drawn as a vertical Segmented control: the pill slides to the preset the value matches and a backdrop follows the pointer. The Date picker and the Date and time range picker share it.",
-      "dependencies": [],
+      "description": "A column of presets beside a calendar, drawn as a vertical Segmented control: the pill slides to the preset the value matches and a backdrop follows the pointer. The Date picker, the Date and time range picker and the Filter builder share it.",
+      "dependencies": [
+        "@ui-sdk/core",
+        "@ui-sdk/react"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/pill.json",
@@ -2158,6 +2216,21 @@
           "path": "registry/lib/step.tsx",
           "type": "registry:lib",
           "target": "@lib/step.tsx"
+        }
+      ]
+    },
+    {
+      "name": "apportion",
+      "type": "registry:lib",
+      "title": "Apportion",
+      "description": "Whole counts for shares that don’t come out whole, by largest remainder, so they always add up to the total. The Waffle chart and the Allocation share it.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/apportion.ts",
+          "type": "registry:lib",
+          "target": "@lib/apportion.ts"
         }
       ]
     },
@@ -3927,7 +4000,8 @@
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/step.json",
         "https://kinoui.com/r/swap.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/theme.json",
+        "https://kinoui.com/r/track.json"
       ],
       "files": [
         {
@@ -3974,6 +4048,7 @@
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/deck.json",
         "https://kinoui.com/r/resize.json",
+        "https://kinoui.com/r/track.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -4218,18 +4293,18 @@
       "css": {
         "@keyframes kino-progress-sheen": {
           "from": {
-            "translate": "calc(var(--track-dir, 1) * -100%) 0"
+            "translate": "-100% 0"
           },
           "to": {
-            "translate": "calc(var(--track-dir, 1) * 340%) 0"
+            "translate": "340% 0"
           }
         },
         "@keyframes kino-progress-slide": {
           "from": {
-            "translate": "calc(var(--track-dir, 1) * -100%) 0"
+            "translate": "calc(var(--dir, 1) * -100%) 0"
           },
           "to": {
-            "translate": "calc(var(--track-dir, 1) * 250%) 0"
+            "translate": "calc(var(--dir, 1) * 250%) 0"
           }
         }
       }
@@ -4258,18 +4333,18 @@
       "css": {
         "@keyframes kino-text-shimmer-sweep": {
           "0%": {
-            "mask-position": "calc(50% + 50% * var(--text-shimmer-dir, 1)) 0"
+            "mask-position": "calc(50% + 50% * var(--dir, 1)) 0"
           },
           "65%, 100%": {
-            "mask-position": "calc(50% - 50% * var(--text-shimmer-dir, 1)) 0"
+            "mask-position": "calc(50% - 50% * var(--dir, 1)) 0"
           }
         },
         "@keyframes kino-text-shimmer-sweep-b": {
           "0%": {
-            "mask-position": "calc(50% + 50% * var(--text-shimmer-dir, 1)) 0"
+            "mask-position": "calc(50% + 50% * var(--dir, 1)) 0"
           },
           "65%, 100%": {
-            "mask-position": "calc(50% - 50% * var(--text-shimmer-dir, 1)) 0"
+            "mask-position": "calc(50% - 50% * var(--dir, 1)) 0"
           }
         },
         "@keyframes kino-text-shimmer-breathe": {
@@ -4562,6 +4637,7 @@
       ],
       "registryDependencies": [
         "https://kinoui.com/r/choice.json",
+        "https://kinoui.com/r/track.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -4948,7 +5024,8 @@
       "description": "A label for a control outside a Field, such as a checkbox or a switch.",
       "dependencies": [
         "@ui-sdk/react",
-        "@ui-sdk/core"
+        "@ui-sdk/core",
+        "class-variance-authority"
       ],
       "files": [
         {
@@ -4965,7 +5042,8 @@
       "description": "A label, a control and a message line under it, where the description rolls out and the error rolls in. With no description, the line opens as an error arrives and closes as it goes, so fields sit close together. Errors are read out as they appear.",
       "dependencies": [
         "@ui-sdk/react",
-        "@ui-sdk/core"
+        "@ui-sdk/core",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/label.json",
@@ -5207,8 +5285,7 @@
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/preset-group.json",
         "https://kinoui.com/r/refs.json",
-        "https://kinoui.com/r/roomy.json",
-        "https://kinoui.com/r/theme.json"
+        "https://kinoui.com/r/roomy.json"
       ],
       "files": [
         {
@@ -5662,6 +5739,7 @@
       "description": "Shares of a whole as a grid of squares, a hundred by default, dealt out so they always fill the grid and any share takes at least one. A total larger than the values leaves the rest as remaining room. The share under the pointer, the keys or the legend stays bright while the rest step back, and new data turns each square to its new share in a wave along the fill.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/apportion.json",
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/chart-cells.json",
         "https://kinoui.com/r/chart-core.json",

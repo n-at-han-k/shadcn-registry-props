@@ -184,35 +184,6 @@
       ]
     },
     {
-      "name": "base-bento-grid-three",
-      "type": "registry:block",
-      "title": "Bento Grid Three",
-      "description": "A workflow bento with a revision comparison, latency bars, and an activity matrix.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@navui/activity-matrix",
-        "@navui/latency-visualization",
-        "@navui/revision-cycles"
-      ],
-      "meta": {
-        "category": "bento-grid",
-        "series": "three",
-        "seriesNumber": 3,
-        "designSystem": "base",
-        "implementation": "independent",
-        "logicalId": "bento-grid-three"
-      },
-      "files": [
-        {
-          "path": "registry/blocks/base/bento-grid/bento-grid-three/bento-grid-three.tsx",
-          "target": "@components/blocks/bento-grid-three.tsx",
-          "type": "registry:component"
-        }
-      ]
-    },
-    {
       "name": "base-call-to-action-one",
       "type": "registry:block",
       "title": "Call To Action One",
@@ -1336,11 +1307,15 @@
       "type": "registry:block",
       "title": "Bento Grid One",
       "description": "An asymmetric grid featuring global reach, availability, connectivity, and growth.",
-      "dependencies": [],
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "@navui/connected-nodes",
-        "@navui/globe",
-        "@navui/growth-sparkline",
+        "@navui/ai-semantic-search",
+        "@navui/integration-hub",
+        "@navui/integration-workflow",
+        "@navui/radial-gauge",
         "@navui/uptime-tracker"
       ],
       "meta": {
@@ -1356,6 +1331,11 @@
           "path": "registry/blocks/base/bento-grid/bento-grid-one/bento-grid-one.tsx",
           "target": "@components/blocks/bento-grid-one.tsx",
           "type": "registry:component"
+        },
+        {
+          "path": "registry/blocks/base/bento-grid/bento-card.tsx",
+          "target": "@components/blocks/bento-card.tsx",
+          "type": "registry:component"
         }
       ]
     },
@@ -1364,9 +1344,11 @@
       "type": "registry:block",
       "title": "How It Works One",
       "description": "A plain-language sequence that shows how a revision moves from proposal to rollout.",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
-        "@navui/block-ui-badge"
+        "@navui/block-ui-svgs-index"
       ],
       "meta": {
         "category": "how-it-works",
@@ -3261,8 +3243,7 @@
       "title": "AI Context Window",
       "description": "PDF, Markdown and knowledge sources assemble into a token-budgeted context window.",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "lucide-react"
       ],
       "registryDependencies": [],
       "files": [
@@ -3279,6 +3260,7 @@
       "title": "AI Semantic Search",
       "description": "A query and embedding vector retrieve ranked documents with illustrative relevance scores.",
       "dependencies": [
+        "cn",
         "lucide-react",
         "motion"
       ],
@@ -3297,8 +3279,10 @@
       "title": "AI Model Routing",
       "description": "A task-aware router selects a model profile for a document summarization request.",
       "dependencies": [
+        "cn",
         "lucide-react",
-        "motion"
+        "motion",
+        "simple-icons"
       ],
       "registryDependencies": [
         "@navui/block-ui-svgs-openai"
@@ -3312,31 +3296,13 @@
       ]
     },
     {
-      "name": "ai-document-processing",
-      "type": "registry:ui",
-      "title": "AI Document Processing",
-      "description": "An invoice scan resolves into validated, structured fields with processing states.",
-      "dependencies": [
-        "lucide-react",
-        "motion"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/illustrations/ai-document-processing.tsx",
-          "target": "@components/illustrations/ai-document-processing.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
       "name": "ai-token-stream",
       "type": "registry:ui",
       "title": "AI Token Stream",
       "description": "A grounded response reveals text, a source citation and illustrative token usage.",
       "dependencies": [
-        "lucide-react",
-        "motion"
+        "cn",
+        "lucide-react"
       ],
       "registryDependencies": [
         "@navui/block-ui-svgs-openai"
@@ -3350,19 +3316,38 @@
       ]
     },
     {
-      "name": "ai-agent-handoff",
+      "name": "ai-cost-routing",
       "type": "registry:ui",
-      "title": "AI Agent Handoff",
-      "description": "A planner hands work to a coding agent with file, patch and verification tool states.",
+      "title": "AI Cost Routing",
+      "description": "A routing policy selects a lower-cost model from two illustrative rates.",
       "dependencies": [
+        "cn",
         "lucide-react",
         "motion"
       ],
       "registryDependencies": [],
       "files": [
         {
-          "path": "registry/illustrations/ai-agent-handoff.tsx",
-          "target": "@components/illustrations/ai-agent-handoff.tsx",
+          "path": "registry/illustrations/ai-cost-routing.tsx",
+          "target": "@components/illustrations/ai-cost-routing.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "search-input",
+      "type": "registry:ui",
+      "title": "Search Input",
+      "description": "A compact search field with a subtle multicolor glow beneath its surface.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/illustrations/search-input.tsx",
+          "target": "@components/illustrations/search-input.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3397,44 +3382,6 @@
         {
           "path": "registry/illustrations/contour-stack.tsx",
           "target": "@components/illustrations/contour-stack.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "connection-knot",
-      "type": "registry:ui",
-      "title": "Connection Knot",
-      "description": "Three intertwined strands with theme-aware electrical light.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/illustrations/connection-knot.tsx",
-          "target": "@components/illustrations/connection-knot.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "brand-connection",
-      "type": "registry:ui",
-      "title": "Brand Connection",
-      "description": "A connection between a product and its customer.",
-      "dependencies": [
-        "cn"
-      ],
-      "registryDependencies": [
-        "@navui/block-ui-svgs-linear",
-        "@navui/block-ui-svgs-openai",
-        "@navui/connection-knot"
-      ],
-      "files": [
-        {
-          "path": "registry/illustrations/brand-connection.tsx",
-          "target": "@components/illustrations/brand-connection.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3476,7 +3423,9 @@
       "type": "registry:ui",
       "title": "Radial Gauge",
       "description": "A segmented gauge for percentages and completion.",
-      "dependencies": [],
+      "dependencies": [
+        "motion"
+      ],
       "registryDependencies": [],
       "files": [
         {
@@ -3497,21 +3446,6 @@
         {
           "path": "registry/illustrations/activity-matrix.tsx",
           "target": "@components/illustrations/activity-matrix.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "latency-visualization",
-      "type": "registry:ui",
-      "title": "Latency Visualization",
-      "description": "A precise latency trace with sample stems, endpoints and a reference limit.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/illustrations/latency-visualization.tsx",
-          "target": "@components/illustrations/latency-visualization.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3563,21 +3497,6 @@
         {
           "path": "registry/illustrations/floating-logos.tsx",
           "target": "@components/illustrations/floating-logos.tsx",
-          "type": "registry:ui"
-        }
-      ]
-    },
-    {
-      "name": "connected-nodes",
-      "type": "registry:ui",
-      "title": "Connected Nodes",
-      "description": "A set of nodes that converge on a central destination.",
-      "dependencies": [],
-      "registryDependencies": [],
-      "files": [
-        {
-          "path": "registry/illustrations/connected-nodes.tsx",
-          "target": "@components/illustrations/connected-nodes.tsx",
           "type": "registry:ui"
         }
       ]
@@ -3706,6 +3625,26 @@
       ]
     },
     {
+      "name": "integration-hub",
+      "type": "registry:ui",
+      "title": "Integration Hub",
+      "description": "Connected applications with smooth paths converging into a central workspace.",
+      "dependencies": [
+        "cn",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "@navui/block-ui-svgs-index"
+      ],
+      "files": [
+        {
+          "path": "registry/illustrations/integration-hub.tsx",
+          "target": "@components/illustrations/integration-hub.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "base-page-customer-story-one",
       "type": "registry:block",
       "title": "Customer Story One",
@@ -3714,8 +3653,8 @@
         "lucide-react"
       ],
       "registryDependencies": [
-        "@navui/block-ui-svgs-openai",
-        "@navui/brand-connection"
+        "@navui/block-ui-brand-connection",
+        "@navui/block-ui-svgs-openai"
       ],
       "meta": {
         "category": "customer-stories",
@@ -3742,11 +3681,11 @@
       "dependencies": [],
       "registryDependencies": [
         "@navui/block-ui-badge",
+        "@navui/block-ui-brand-connection",
         "@navui/block-ui-svgs-index",
         "@navui/block-ui-svgs-linear",
         "@navui/block-ui-svgs-openai",
-        "@navui/block-ui-svgs-vercel",
-        "@navui/brand-connection"
+        "@navui/block-ui-svgs-vercel"
       ],
       "meta": {
         "category": "customers",
