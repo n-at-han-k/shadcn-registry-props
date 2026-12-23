@@ -5363,6 +5363,82 @@
       ]
     },
     {
+      "name": "pricing-section",
+      "type": "registry:block",
+      "title": "Matrix counter pricing section",
+      "description": "A split pricing section with pixel-matrix digits that morph between yearly and lifetime plans, paired with a segmented toggle and feature list.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "id": "SEC-HE05R6",
+        "library": "templates",
+        "types": [
+          "pricing"
+        ],
+        "styles": [
+          "minimal",
+          "dark-mode",
+          "motion"
+        ],
+        "publishedAt": "2026-12-22",
+        "useCases": [
+          "SaaS and UI library pricing pages",
+          "Products offering yearly and lifetime plans",
+          "Developer tools and indie software launches"
+        ],
+        "a11y": {
+          "reducedMotion": "Digit blocks and the active tab indicator snap into place without sliding or morphing, feature lists fade cleanly without vertical motion, and the CTA press scale is disabled.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves focus through the Yearly tab, the Lifetime tab, and the primary plan CTA button."
+            },
+            {
+              "keys": "← / →",
+              "action": "Switches between Yearly and Lifetime billing tabs while moving focus."
+            },
+            {
+              "keys": "Home / End",
+              "action": "Jumps focus and selection to the first (Yearly) or last (Lifetime) tab."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Activates the primary CTA button for the selected plan."
+            }
+          ],
+          "notes": [
+            "A visually hidden h2 names the section (“Pricing” by default, configurable via `title`).",
+            "The billing cycle toggle uses `role=\"tablist\"`, `role=\"tab\"`, `aria-selected`, and `aria-controls` linked to the `role=\"tabpanel\"`.",
+            "The decorative pixel-matrix dollar sign, digit blocks, and check/plus icons are `aria-hidden`; a screen-reader-only summary states the full price and cadence.",
+            "A polite `role=\"status\"` live region announces plan switches with the plan label, price, and cadence."
+          ],
+          "gaps": []
+        },
+        "motion": [
+          "Switching plans sends the price's blocks to their new cells along the shortest paths, and a digit fades in or out when the price gains or loses one.",
+          "The tab pill slides to the chosen plan with a small stretch, the caption crossfades and the feature list swaps, each in under 300ms, while the card keeps its size.",
+          "On load the tab pill opens from its centre; pressing the button scales it down slightly.",
+          "With reduced motion the blocks, the price and the tab pill swap in place, the list and caption change without moving, and the button doesn't scale."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/sections/pricing-section/pricing-section.tsx",
+          "type": "registry:block",
+          "target": "components/sections/pricing-section/pricing-section.tsx"
+        },
+        {
+          "path": "registry/sections/pricing-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/pricing-section/DESIGN.md"
+        }
+      ]
+    },
+    {
       "name": "testimonials-section-03",
       "type": "registry:block",
       "title": "Editorial testimonial section",
