@@ -227,6 +227,90 @@
       ]
     },
     {
+      "name": "sync",
+      "type": "registry:file",
+      "title": "Sync",
+      "description": "Takes the colors and the files of registry items from ui.zyx.tw into a site, and fails its lint when one was edited by hand.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["lib"],
+      "docs": "Use when: A site shares colors or server code with the others and must not drift.\nNot for: Starting a project; init the base item instead.\nGuide: https://ui.zyx.tw/index.md",
+      "meta": {
+        "useWhen": "A site shares colors or server code with the others and must not drift.",
+        "notFor": "Starting a project; init the base item instead.",
+        "related": ["base", "gate"]
+      },
+      "files": [
+        {
+          "path": "registry/zyx/sync/sync-ui.mjs",
+          "type": "registry:file",
+          "target": "~/scripts/sync-ui.mjs"
+        }
+      ]
+    },
+    {
+      "name": "gate",
+      "type": "registry:lib",
+      "title": "Gate",
+      "description": "Sign-in through auth.zyx.tw for a zyx.tw service: the signed-token protocol, the service's own session, and the tests every service runs against its own routes.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["lib", "security"],
+      "docs": "Use when: A zyx.tw service that only the owner, or people known to auth.zyx.tw, may open.\nNot for: Sites with their own accounts, or anything outside zyx.tw.\nGuide: https://ui.zyx.tw/index.md",
+      "meta": {
+        "useWhen": "A zyx.tw service that only the owner, or people known to auth.zyx.tw, may open.",
+        "notFor": "Sites with their own accounts, or anything outside zyx.tw.",
+        "related": ["sync"]
+      },
+      "dependencies": ["jose"],
+      "files": [
+        {
+          "path": "registry/zyx/gate/gate.ts",
+          "type": "registry:lib",
+          "target": "lib/server/gate.ts"
+        },
+        {
+          "path": "registry/zyx/gate/gate-session.ts",
+          "type": "registry:lib",
+          "target": "lib/server/gate-session.ts"
+        },
+        {
+          "path": "registry/zyx/gate/gate-contract.ts",
+          "type": "registry:lib",
+          "target": "lib/server/gate-contract.ts"
+        }
+      ]
+    },
+    {
+      "name": "gate-py",
+      "type": "registry:file",
+      "title": "Gate for Python",
+      "description": "Sign-in through auth.zyx.tw for a zyx.tw service in Python: the signed-token protocol of the gate item, with the cases both run.",
+      "author": "zyx1121 (https://github.com/zyx1121)",
+      "categories": ["lib", "security"],
+      "docs": "Use when: A zyx.tw service in Python that only the owner, or people known to auth.zyx.tw, may open.\nNot for: Services in TypeScript; use the gate item.\nGuide: https://ui.zyx.tw/index.md",
+      "meta": {
+        "useWhen": "A zyx.tw service in Python that only the owner, or people known to auth.zyx.tw, may open.",
+        "notFor": "Services in TypeScript; use the gate item.",
+        "related": ["gate", "sync"]
+      },
+      "files": [
+        {
+          "path": "registry/zyx/gate-py/gate.py",
+          "type": "registry:file",
+          "target": "~/gate.py"
+        },
+        {
+          "path": "registry/zyx/gate-py/test_gate.py",
+          "type": "registry:file",
+          "target": "~/test_gate.py"
+        },
+        {
+          "path": "registry/zyx/gate-py/gate-cases.json",
+          "type": "registry:file",
+          "target": "~/gate-cases.json"
+        }
+      ]
+    },
+    {
       "name": "film-colors",
       "type": "registry:lib",
       "title": "Film Colors",

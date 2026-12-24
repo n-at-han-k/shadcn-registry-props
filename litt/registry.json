@@ -248,6 +248,12 @@
           "--matter-control-group-gap": "12px",
           "--matter-dur-instant": "100ms",
           "--matter-ease-out": "cubic-bezier(0.23, 1, 0.32, 1)",
+          "--matter-card-fill-lead": "0px",
+          "--matter-card-fill-alpha": "0%",
+          "--matter-card-fill-size-dur": "0s",
+          "--matter-card-fill-size-ease": "var(--matter-ease-out)",
+          "--matter-card-fill-alpha-dur": "0s",
+          "--matter-card-fill-alpha-ease": "var(--matter-ease-out)",
           "--matter-dur-down": "60ms",
           "--matter-ease-down": "var(--matter-ease-out)",
           "--matter-dur-back": "260ms",
@@ -255,6 +261,11 @@
           "--matter-press-scale": "1",
           "--matter-press-depth": "0.5px",
           "--matter-press-sink": "3px",
+          "--matter-lit-on": "0",
+          "--matter-lit-x": "50%",
+          "--matter-lit-y": "0%",
+          "--matter-bead-long": "1",
+          "--matter-bead-room": "9",
           "--matter-focus-width": "2px",
           "--matter-focus-gap": "3px",
           "--matter-selection": "color-mix(in oklab, var(--matter-accent-text) 24%, var(--matter-canvas))",
@@ -331,18 +342,18 @@
           }
         },
         ":root, [data-theme=\"light\"], .light": {
-          "--matter-canvas": "#ffffff",
-          "--matter-well": "#fafbfd",
-          "--matter-surface-1": "#ffffff",
-          "--matter-surface-2": "#f3f5f8",
-          "--matter-surface-3": "#eaeef2",
-          "--matter-line": "#e2e6eb",
-          "--matter-line-strong": "#ced3da",
-          "--matter-line-control": "#808690",
-          "--matter-fg": "#0d1014",
-          "--matter-fg-muted": "#636871",
-          "--matter-fg-subtle": "#636871",
-          "--matter-fg-disabled": "#999fa9",
+          "--matter-canvas": "#dceaf4",
+          "--matter-well": "#e5f0f8",
+          "--matter-surface-1": "#f0f7fb",
+          "--matter-surface-2": "#dae9f3",
+          "--matter-surface-3": "#cddde9",
+          "--matter-line": "#c4d4df",
+          "--matter-line-strong": "#a9bac6",
+          "--matter-line-control": "#6b7584",
+          "--matter-fg": "#0e1217",
+          "--matter-fg-muted": "#48505b",
+          "--matter-fg-subtle": "#48505b",
+          "--matter-fg-disabled": "#87949e",
           "--matter-flat-canvas": "#ffffff",
           "--matter-flat-well": "#fbfbfb",
           "--matter-flat-surface-1": "#ffffff",
@@ -780,7 +791,7 @@
           "--matter-heat-warning": "#0d0c0a",
           "--matter-heat-danger": "#a60e1d",
           "--matter-heat-info": "#005592",
-          "--matter-heat-status-warning-mark": "#E4A230",
+          "--matter-heat-status-warning-mark": "#C05A00",
           "--matter-heat-status-warning-fill": "#EAD6AD",
           "--matter-heat-status-success-mark": "#1E8E4E",
           "--matter-heat-status-success-fill": "#CFE4D2",
@@ -816,6 +827,7 @@
           "--matter-matte-ground": "#f2f2f2",
           "--matter-matte-paper": "#ffffff",
           "--matter-matte-well": "#f5f4f4",
+          "--matter-matte-card-tint": "#e6e9ee",
           "--matter-matte-hairline": "#ececec",
           "--matter-matte-line-strong": "#dcdcdc",
           "--matter-matte-line-control": "#858585",
@@ -863,10 +875,21 @@
           "--matter-matte-drop-key": "rgba(0, 0, 0, 0.05)",
           "--matter-matte-pop": "rgba(0, 0, 0, 0.25)",
           "--matter-matte-backdrop": "rgba(0, 0, 0, 0.28)",
+          "--matter-matte-field": "var(--matter-surface-1)",
+          "--matter-matte-field-edge": "color-mix(in srgb, var(--matter-fg) 18%, transparent)",
+          "--matter-matte-field-edge-hover": "color-mix(in srgb, var(--matter-fg) 37%, transparent)",
+          "--matter-matte-field-off": "var(--matter-matte-well)",
+          "--matter-matte-field-off-edge": "var(--matter-matte-hairline)",
+          "--matter-matte-tray": "color-mix(in srgb, var(--matter-fg) 11%, var(--matter-surface-1))",
+          "--matter-matte-slab": "var(--matter-surface-1)",
+          "--matter-matte-slab-grip": "#858585",
+          "--matter-matte-slab-edge": "color-mix(in srgb, var(--matter-fg) 18%, transparent)",
+          "--matter-matte-tray-shade": "inset 0 0 0 0.5px var(--matter-matte-slab-edge), inset 0 1px 2px rgba(0, 0, 0, 0.05)",
+          "--matter-matte-slab-lift": "0 0 0 0.5px var(--matter-matte-slab-edge), 0 1px 2px rgba(0, 0, 0, 0.12)",
           "--matter-accent-blue": "#0957fd",
           "--matter-accent-blue-hover": "#0e4ada",
           "--matter-accent-blue-fg": "#ffffff",
-          "--matter-accent-blue-text": "#104dfd",
+          "--matter-accent-blue-text": "#0d49f9",
           "--matter-accent-blue-tint": "#e7f0ff",
           "--matter-focus-blue": "#0957fd",
           "--matter-accent": "var(--matter-accent-blue)",
@@ -881,11 +904,11 @@
           "--matter-accent-pink-text": "#90005d",
           "--matter-accent-pink-tint": "#feeaf2",
           "--matter-focus-pink": "#c0007e",
-          "--matter-success": "#007c3b",
-          "--matter-warning": "#0d1014",
+          "--matter-success": "#007838",
+          "--matter-warning": "#0e1217",
           "--matter-danger": "#be2e31",
           "--matter-danger-fg": "#ffffff",
-          "--matter-info": "#006ebe",
+          "--matter-info": "#0069b9",
           "--matter-status-warning-mark": "#FFB224",
           "--matter-status-warning-fill": "#FFF1C2",
           "--matter-status-success-mark": "#1FA55B",
@@ -894,16 +917,16 @@
           "--matter-status-danger-fill": "#FDE8E8",
           "--matter-status-info-mark": "#2D90E9",
           "--matter-status-info-fill": "#E4F1FD",
-          "--matter-data-blue": "#2d90e9",
-          "--matter-data-blue-text": "#006ebe",
-          "--matter-data-amber": "#c47d04",
-          "--matter-data-amber-text": "#986002",
-          "--matter-data-teal": "#099d95",
-          "--matter-data-teal-text": "#027972",
-          "--matter-data-violet": "#9579ef",
-          "--matter-data-violet-text": "#7658ca",
-          "--matter-data-rose": "#e25f93",
-          "--matter-data-rose-text": "#bb3c72",
+          "--matter-data-blue": "#2187e0",
+          "--matter-data-blue-text": "#0069b9",
+          "--matter-data-amber": "#bb7400",
+          "--matter-data-amber-text": "#935b00",
+          "--matter-data-teal": "#00948d",
+          "--matter-data-teal-text": "#00746d",
+          "--matter-data-violet": "#8d70e5",
+          "--matter-data-violet-text": "#7153c4",
+          "--matter-data-rose": "#d45a86",
+          "--matter-data-rose-text": "#c6196a",
           "--matter-tint-strength": "12%",
           "--matter-glass-bg": "rgba(255, 255, 255, 0.72)",
           "--matter-glass-bg-solid": "rgba(255, 255, 255, 0.94)",
@@ -915,21 +938,23 @@
           "--matter-light-strength": "12%",
           "--matter-glow-strength": "28%",
           "--matter-grain-opacity": "0.02",
-          "--matter-tray": "#f2f4f7",
+          "--matter-tray": "#bed3e1",
           "--matter-tray-shade": "inset 0 0 0 1px rgba(13, 16, 20, 0.14), inset 0 1px 2px rgba(13, 16, 20, 0.16)",
-          "--matter-cut": "#ffffff",
+          "--matter-cut": "#f8fafc",
           "--matter-cut-shade": "inset 0 1px 2px rgba(13, 16, 20, 0.11)",
-          "--matter-block": "#ffffff",
+          "--matter-block": "#fdfdfe",
           "--matter-block-lift": "0 0.5px 1px rgba(13, 16, 20, 0.2), 0 0.5px 3px rgba(13, 16, 20, 0.14)",
           "--matter-block-press": "0 0.5px 1px rgba(13, 16, 20, 0.2), 0 0 1.5px rgba(13, 16, 20, 0.11)",
+          "--matter-plot": "var(--matter-surface-2)",
+          "--matter-link-line": "none",
           "--matter-key-lift": "0 0.5px 1px rgba(13, 16, 20, 0.2), 0 0.5px 3px rgba(13, 16, 20, 0.14), inset 0 -1px 0 rgba(13, 16, 20, 0.11)",
-          "--matter-slot": "#e9ecf0",
+          "--matter-slot": "#b2c8d6",
           "--matter-slot-shade": "inset 0 1px 2px rgba(13, 16, 20, 0.24), inset 0 0 0 1px rgba(13, 16, 20, 0.09), inset 0 -1px 0 rgba(255, 255, 255, 0.85)",
-          "--matter-slot-fill": "#c7cdd6",
+          "--matter-slot-fill": "#819daf",
           "--matter-slot-fill-shade": "inset 0 1px 1.5px rgba(13, 16, 20, 0.2)",
           "--matter-plate-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.9), 0 0 0 1px rgba(13, 16, 20, 0.07), 0 1px 1px rgba(13, 16, 20, 0.08), 0 3px 6px -2px rgba(13, 16, 20, 0.15)",
           "--matter-cap": "#ffffff",
-          "--matter-cap-held": "#eef1f5",
+          "--matter-cap-held": "#e8f0f5",
           "--matter-cap-lift": "inset 0 1px 0 rgba(255, 255, 255, 1), inset 0 -1px 0 rgba(13, 16, 20, 0.08), 0 0 0 0.5px rgba(13, 16, 20, 0.22), 0 1px 1px rgba(13, 16, 20, 0.18), 0 3px 5px -1px rgba(13, 16, 20, 0.22)",
           "--matter-cap-press": "inset 0 1px 0 rgba(255, 255, 255, 0.9), inset 0 -1px 0 rgba(13, 16, 20, 0.06), 0 0 0 0.5px rgba(13, 16, 20, 0.26), 0 0.5px 1px rgba(13, 16, 20, 0.22), 0 1px 2px rgba(13, 16, 20, 0.13)",
           "--matter-cap-grip": "rgba(13, 16, 20, 0.24)",
@@ -955,18 +980,18 @@
           "--matter-device-window-rim": "0 0 0 0.32em #0d0d0e"
         },
         "[data-theme=\"dark\"], .dark": {
-          "--matter-canvas": "#08090b",
-          "--matter-well": "#0e1013",
-          "--matter-surface-1": "#0e1013",
-          "--matter-surface-2": "#14171b",
-          "--matter-surface-3": "#1a1e24",
-          "--matter-line": "#21252c",
-          "--matter-line-strong": "#2f343d",
-          "--matter-line-control": "#626872",
-          "--matter-fg": "#f7f8fa",
-          "--matter-fg-muted": "#c2c7d0",
-          "--matter-fg-subtle": "#c2c7d0",
-          "--matter-fg-disabled": "#5f656f",
+          "--matter-canvas": "#11161e",
+          "--matter-well": "#161b24",
+          "--matter-surface-1": "#181e26",
+          "--matter-surface-2": "#232932",
+          "--matter-surface-3": "#2d333c",
+          "--matter-line": "#323841",
+          "--matter-line-strong": "#474e57",
+          "--matter-line-control": "#7c8890",
+          "--matter-fg": "#f2f6f8",
+          "--matter-fg-muted": "#b6bfc5",
+          "--matter-fg-subtle": "#b6bfc5",
+          "--matter-fg-disabled": "#626a74",
           "--matter-flat-canvas": "#090909",
           "--matter-flat-well": "#101010",
           "--matter-flat-surface-1": "#101010",
@@ -1440,6 +1465,7 @@
           "--matter-matte-ground": "#0b0b0b",
           "--matter-matte-paper": "#171717",
           "--matter-matte-well": "#202020",
+          "--matter-matte-card-tint": "#34363b",
           "--matter-matte-hairline": "#242424",
           "--matter-matte-line-strong": "#333333",
           "--matter-matte-line-control": "#7c7c7c",
@@ -1487,27 +1513,38 @@
           "--matter-matte-drop-key": "rgba(0, 0, 0, 0.4)",
           "--matter-matte-pop": "rgba(0, 0, 0, 0.25)",
           "--matter-matte-backdrop": "rgba(0, 0, 0, 0.28)",
+          "--matter-matte-field": "var(--matter-matte-field)",
+          "--matter-matte-field-edge": "color-mix(in srgb, var(--matter-fg) 11%, transparent)",
+          "--matter-matte-field-edge-hover": "color-mix(in srgb, var(--matter-fg) 22%, transparent)",
+          "--matter-matte-field-off": "var(--matter-matte-field-off)",
+          "--matter-matte-field-off-edge": "var(--matter-matte-field-off-edge)",
+          "--matter-matte-tray": "#202020",
+          "--matter-matte-slab": "#3a3a3a",
+          "--matter-matte-slab-grip": "#a5a5a5",
+          "--matter-matte-slab-edge": "rgba(255, 255, 255, 0.06)",
+          "--matter-matte-tray-shade": "inset 0 0 0 0.5px var(--matter-matte-slab-edge), inset 0 1px 2px rgba(0, 0, 0, 0.05)",
+          "--matter-matte-slab-lift": "0 0 0 0.5px var(--matter-matte-slab-edge), 0 1px 2px rgba(0, 0, 0, 0.12)",
           "--matter-accent-blue": "#0957fd",
           "--matter-accent-blue-hover": "#1e64fe",
           "--matter-accent-blue-fg": "#ffffff",
-          "--matter-accent-blue-text": "#6579fd",
+          "--matter-accent-blue-text": "#bed2ff",
           "--matter-accent-blue-tint": "#0e1a31",
-          "--matter-focus-blue": "#5e78fe",
+          "--matter-focus-blue": "#6d89ff",
           "--matter-accent": "var(--matter-accent-blue)",
           "--matter-accent-hover": "var(--matter-accent-blue-hover)",
           "--matter-accent-fg": "var(--matter-accent-blue-fg)",
           "--matter-accent-text": "var(--matter-accent-blue-text)",
           "--matter-accent-tint": "var(--matter-accent-blue-tint)",
           "--matter-focus": "var(--matter-focus-blue)",
-          "--matter-accent-pink": "#c0007e",
+          "--matter-accent-pink": "#bd1d98",
           "--matter-accent-pink-hover": "#cd1c89",
           "--matter-accent-pink-fg": "#ffffff",
           "--matter-accent-pink-text": "#feb9db",
           "--matter-accent-pink-tint": "#2b0d1d",
           "--matter-focus-pink": "#feb9db",
           "--matter-success": "#4bc680",
-          "--matter-warning": "#f7f8fa",
-          "--matter-danger": "#ff756f",
+          "--matter-warning": "#f2f6f8",
+          "--matter-danger": "#ff978f",
           "--matter-danger-fg": "#0a0908",
           "--matter-info": "#5aa8f4",
           "--matter-status-warning-mark": "#FFB224",
@@ -1529,8 +1566,8 @@
           "--matter-data-rose": "#d55c8c",
           "--matter-data-rose-text": "#eb81a7",
           "--matter-tint-strength": "18%",
-          "--matter-glass-bg": "rgba(17, 16, 15, 0.72)",
-          "--matter-glass-bg-solid": "rgba(17, 16, 15, 0.94)",
+          "--matter-glass-bg": "rgba(24, 30, 38, 0.72)",
+          "--matter-glass-bg-solid": "rgba(24, 30, 38, 0.94)",
           "--matter-glass-border": "rgba(255, 255, 255, 0.08)",
           "--matter-highlight": "inset 0 1px 0 rgba(255, 255, 255, 0.06)",
           "--matter-shadow-tooltip": "0 0 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--matter-line-strong)",
@@ -1539,21 +1576,23 @@
           "--matter-light-strength": "22%",
           "--matter-glow-strength": "40%",
           "--matter-grain-opacity": "0.04",
-          "--matter-tray": "#060709",
+          "--matter-tray": "#070d14",
           "--matter-tray-shade": "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 2px rgba(0, 0, 0, 0.8)",
-          "--matter-cut": "#0c0e11",
+          "--matter-cut": "#0b1016",
           "--matter-cut-shade": "inset 0 1px 2px rgba(0, 0, 0, 0.8)",
-          "--matter-block": "#242830",
+          "--matter-block": "#39404b",
           "--matter-block-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0.5px 3px rgba(0, 0, 0, 0.55)",
           "--matter-block-press": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0 1.5px rgba(0, 0, 0, 0.5)",
+          "--matter-plot": "var(--matter-tray)",
+          "--matter-link-line": "underline",
           "--matter-key-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0.5px 3px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.35)",
-          "--matter-slot": "#0a0c0f",
+          "--matter-slot": "#050911",
           "--matter-slot-shade": "inset 0 1px 2px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(255, 255, 255, 0.07)",
-          "--matter-slot-fill": "#323842",
+          "--matter-slot-fill": "#495361",
           "--matter-slot-fill-shade": "inset 0 1px 1.5px rgba(0, 0, 0, 0.55)",
           "--matter-plate-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.6), 0 3px 6px -2px rgba(0, 0, 0, 0.7)",
-          "--matter-cap": "#3d434e",
-          "--matter-cap-held": "#333942",
+          "--matter-cap": "#515964",
+          "--matter-cap-held": "#434b56",
           "--matter-cap-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.7), 0 1px 1px rgba(0, 0, 0, 0.7), 0 3px 5px -1px rgba(0, 0, 0, 0.7)",
           "--matter-cap-press": "inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.75), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5)",
           "--matter-cap-grip": "rgba(0, 0, 0, 0.5)",
@@ -1562,18 +1601,18 @@
         },
         "@media (prefers-color-scheme: dark)": {
           ":root:not([data-theme=\"light\"], .light), :root[data-finish=\"silver\"]:not([data-theme], .dark, .light)": {
-            "--matter-canvas": "#08090b",
-            "--matter-well": "#0e1013",
-            "--matter-surface-1": "#0e1013",
-            "--matter-surface-2": "#14171b",
-            "--matter-surface-3": "#1a1e24",
-            "--matter-line": "#21252c",
-            "--matter-line-strong": "#2f343d",
-            "--matter-line-control": "#626872",
-            "--matter-fg": "#f7f8fa",
-            "--matter-fg-muted": "#c2c7d0",
-            "--matter-fg-subtle": "#c2c7d0",
-            "--matter-fg-disabled": "#5f656f",
+            "--matter-canvas": "#11161e",
+            "--matter-well": "#161b24",
+            "--matter-surface-1": "#181e26",
+            "--matter-surface-2": "#232932",
+            "--matter-surface-3": "#2d333c",
+            "--matter-line": "#323841",
+            "--matter-line-strong": "#474e57",
+            "--matter-line-control": "#7c8890",
+            "--matter-fg": "#f2f6f8",
+            "--matter-fg-muted": "#b6bfc5",
+            "--matter-fg-subtle": "#b6bfc5",
+            "--matter-fg-disabled": "#626a74",
             "--matter-flat-canvas": "#090909",
             "--matter-flat-well": "#101010",
             "--matter-flat-surface-1": "#101010",
@@ -2047,6 +2086,7 @@
             "--matter-matte-ground": "#0b0b0b",
             "--matter-matte-paper": "#171717",
             "--matter-matte-well": "#202020",
+            "--matter-matte-card-tint": "#34363b",
             "--matter-matte-hairline": "#242424",
             "--matter-matte-line-strong": "#333333",
             "--matter-matte-line-control": "#7c7c7c",
@@ -2094,27 +2134,38 @@
             "--matter-matte-drop-key": "rgba(0, 0, 0, 0.4)",
             "--matter-matte-pop": "rgba(0, 0, 0, 0.25)",
             "--matter-matte-backdrop": "rgba(0, 0, 0, 0.28)",
+            "--matter-matte-field": "var(--matter-matte-field)",
+            "--matter-matte-field-edge": "color-mix(in srgb, var(--matter-fg) 11%, transparent)",
+            "--matter-matte-field-edge-hover": "color-mix(in srgb, var(--matter-fg) 22%, transparent)",
+            "--matter-matte-field-off": "var(--matter-matte-field-off)",
+            "--matter-matte-field-off-edge": "var(--matter-matte-field-off-edge)",
+            "--matter-matte-tray": "#202020",
+            "--matter-matte-slab": "#3a3a3a",
+            "--matter-matte-slab-grip": "#a5a5a5",
+            "--matter-matte-slab-edge": "rgba(255, 255, 255, 0.06)",
+            "--matter-matte-tray-shade": "inset 0 0 0 0.5px var(--matter-matte-slab-edge), inset 0 1px 2px rgba(0, 0, 0, 0.05)",
+            "--matter-matte-slab-lift": "0 0 0 0.5px var(--matter-matte-slab-edge), 0 1px 2px rgba(0, 0, 0, 0.12)",
             "--matter-accent-blue": "#0957fd",
             "--matter-accent-blue-hover": "#1e64fe",
             "--matter-accent-blue-fg": "#ffffff",
-            "--matter-accent-blue-text": "#6579fd",
+            "--matter-accent-blue-text": "#bed2ff",
             "--matter-accent-blue-tint": "#0e1a31",
-            "--matter-focus-blue": "#5e78fe",
+            "--matter-focus-blue": "#6d89ff",
             "--matter-accent": "var(--matter-accent-blue)",
             "--matter-accent-hover": "var(--matter-accent-blue-hover)",
             "--matter-accent-fg": "var(--matter-accent-blue-fg)",
             "--matter-accent-text": "var(--matter-accent-blue-text)",
             "--matter-accent-tint": "var(--matter-accent-blue-tint)",
             "--matter-focus": "var(--matter-focus-blue)",
-            "--matter-accent-pink": "#c0007e",
+            "--matter-accent-pink": "#bd1d98",
             "--matter-accent-pink-hover": "#cd1c89",
             "--matter-accent-pink-fg": "#ffffff",
             "--matter-accent-pink-text": "#feb9db",
             "--matter-accent-pink-tint": "#2b0d1d",
             "--matter-focus-pink": "#feb9db",
             "--matter-success": "#4bc680",
-            "--matter-warning": "#f7f8fa",
-            "--matter-danger": "#ff756f",
+            "--matter-warning": "#f2f6f8",
+            "--matter-danger": "#ff978f",
             "--matter-danger-fg": "#0a0908",
             "--matter-info": "#5aa8f4",
             "--matter-status-warning-mark": "#FFB224",
@@ -2136,8 +2187,8 @@
             "--matter-data-rose": "#d55c8c",
             "--matter-data-rose-text": "#eb81a7",
             "--matter-tint-strength": "18%",
-            "--matter-glass-bg": "rgba(17, 16, 15, 0.72)",
-            "--matter-glass-bg-solid": "rgba(17, 16, 15, 0.94)",
+            "--matter-glass-bg": "rgba(24, 30, 38, 0.72)",
+            "--matter-glass-bg-solid": "rgba(24, 30, 38, 0.94)",
             "--matter-glass-border": "rgba(255, 255, 255, 0.08)",
             "--matter-highlight": "inset 0 1px 0 rgba(255, 255, 255, 0.06)",
             "--matter-shadow-tooltip": "0 0 2px rgba(0, 0, 0, 0.4), 0 0 0 1px var(--matter-line-strong)",
@@ -2146,21 +2197,23 @@
             "--matter-light-strength": "22%",
             "--matter-glow-strength": "40%",
             "--matter-grain-opacity": "0.04",
-            "--matter-tray": "#060709",
+            "--matter-tray": "#070d14",
             "--matter-tray-shade": "inset 0 0 0 1px rgba(255, 255, 255, 0.07), inset 0 1px 2px rgba(0, 0, 0, 0.8)",
-            "--matter-cut": "#0c0e11",
+            "--matter-cut": "#0b1016",
             "--matter-cut-shade": "inset 0 1px 2px rgba(0, 0, 0, 0.8)",
-            "--matter-block": "#242830",
+            "--matter-block": "#39404b",
             "--matter-block-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0.5px 3px rgba(0, 0, 0, 0.55)",
             "--matter-block-press": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0 1.5px rgba(0, 0, 0, 0.5)",
+            "--matter-plot": "var(--matter-tray)",
+            "--matter-link-line": "underline",
             "--matter-key-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 0.5px 3px rgba(0, 0, 0, 0.55), inset 0 -1px 0 rgba(0, 0, 0, 0.35)",
-            "--matter-slot": "#0a0c0f",
+            "--matter-slot": "#050911",
             "--matter-slot-shade": "inset 0 1px 2px rgba(0, 0, 0, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.05), inset 0 -1px 0 rgba(255, 255, 255, 0.07)",
-            "--matter-slot-fill": "#323842",
+            "--matter-slot-fill": "#495361",
             "--matter-slot-fill-shade": "inset 0 1px 1.5px rgba(0, 0, 0, 0.55)",
             "--matter-plate-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 0 0 1px rgba(0, 0, 0, 0.55), 0 1px 1px rgba(0, 0, 0, 0.6), 0 3px 6px -2px rgba(0, 0, 0, 0.7)",
-            "--matter-cap": "#3d434e",
-            "--matter-cap-held": "#333942",
+            "--matter-cap": "#515964",
+            "--matter-cap-held": "#434b56",
             "--matter-cap-lift": "inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.7), 0 1px 1px rgba(0, 0, 0, 0.7), 0 3px 5px -1px rgba(0, 0, 0, 0.7)",
             "--matter-cap-press": "inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(0, 0, 0, 0.75), 0 0.5px 1px rgba(0, 0, 0, 0.7), 0 1px 2px rgba(0, 0, 0, 0.5)",
             "--matter-cap-grip": "rgba(0, 0, 0, 0.5)",
@@ -2537,6 +2590,12 @@
         },
         ":root[data-material=\"matte\"][data-material=\"matte\"], [data-material=\"matte\"][data-material=\"matte\"]": {
           "--matter-canvas": "var(--background, var(--matter-matte-ground))",
+          "--matter-matte-card-fill-dur": "450ms",
+          "--matter-matte-card-fill-ease": "cubic-bezier(.2, .8, .3, 1)",
+          "--matter-matte-card-clear-dur": "500ms",
+          "--matter-matte-card-clear-ease": "ease",
+          "--matter-card-host-tint": "color-mix(in srgb, var(--matter-fg) 9%, var(--card))",
+          "--matter-card-host-grey": "color-mix(in srgb, var(--matter-fg) 20%, var(--muted-foreground))",
           "--matter-slot": "color-mix(in oklab, var(--matter-fg) 8%, transparent)",
           "--matter-well": "var(--background, var(--matter-matte-ground))",
           "--matter-surface-1": "var(--card, var(--matter-matte-paper))",
@@ -2611,9 +2670,6 @@
           "--matter-matte-r-popover": "18px",
           "--matter-matte-r-chip": "6px",
           "--matter-matte-r-check": "7px",
-          "--matter-control-sm": "32px",
-          "--matter-control-md": "40px",
-          "--matter-control-lg": "48px",
           "--matter-control-pad-lg": "22px",
           "--matter-button-pad-lg": "22px",
           "--matter-matte-h-row": "42px",
@@ -2680,6 +2736,104 @@
           ":root[data-material=\"matte\"][data-material=\"matte\"], [data-material=\"matte\"][data-material=\"matte\"]": {
             "--matter-matte-ring-w": "1px"
           }
+        },
+        "@media (forced-colors: none)": {
+          "[data-material=\"matte\"] .matter-field": {
+            "--matter-matte-field-rest": "inset 0 0 0 1px var(--matter-matte-field-edge)",
+            "--matter-matte-field-over": "inset 0 0 0 1px var(--matter-matte-field-edge-hover)",
+            "--matter-matte-field-ring": "0 0 0 0.5px var(--matter-matte-field-edge), 0 0 0 3px color-mix(in oklab, var(--matter-focus) 22%, transparent), inset 0 0 0 2px var(--matter-focus)",
+            "--matter-matte-field-wrong": "0 0 0 0 var(--matter-matte-field-edge), inset 0 0 0 1px var(--matter-danger)",
+            "--matter-matte-field-wrong-ring": "0 0 0 0 var(--matter-matte-field-edge), 0 0 0 3px color-mix(in oklab, var(--matter-danger) 22%, transparent), inset 0 0 0 2px var(--matter-danger)",
+            "--matter-matte-field-still": "inset 0 0 0 1px var(--matter-matte-field-off-edge)",
+            "background-color": "var(--matter-matte-field, revert-layer)",
+            "box-shadow": "var(--matter-matte-field-rest, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field:hover": {
+            "box-shadow": "var(--matter-matte-field-over, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field:is([aria-invalid=\"true\"], [data-invalid], [data-error-cell])": {
+            "box-shadow": "var(--matter-matte-field-wrong, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field:is(:focus-visible, :has(input:focus-visible), [data-state=\"open\"], [data-current])": {
+            "box-shadow": "var(--matter-matte-field-ring, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field:is([aria-invalid=\"true\"], [data-invalid], [data-error-cell]):is(:focus-visible, :has(input:focus-visible), [data-state=\"open\"], [data-current])": {
+            "box-shadow": "var(--matter-matte-field-wrong-ring, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field[data-drop]": {
+            "--matter-matte-field-dash": "color-mix(in srgb, var(--matter-matte-field-edge) 0%, transparent)",
+            "outline-color": "var(--matter-matte-field-dash, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field[readonly]:not(:focus-visible)": {
+            "background-color": "var(--matter-matte-field-off, revert-layer)",
+            "box-shadow": "var(--matter-matte-field-still, revert-layer)"
+          },
+          "[data-material=\"matte\"] .matter-field:is(:disabled, [data-disabled])": {
+            "background-color": "var(--matter-matte-field-off, revert-layer)",
+            "box-shadow": "var(--matter-matte-field-still, revert-layer)"
+          }
+        },
+        "[data-material=\"matte\"] .matter-tray": {
+          "background-color": "var(--matter-matte-tray)",
+          "box-shadow": "var(--matter-matte-tray-shade)"
+        },
+        "[data-material=\"matte\"] .matter-slab": {
+          "border-radius": "calc(var(--matter-radius-control) - 2px)",
+          "background-color": "var(--matter-matte-slab)",
+          "box-shadow": "var(--matter-matte-slab-lift)"
+        },
+        "[data-material=\"matte\"] .matter-slab::after, [data-material=\"matte\"] .matter-slab[data-two]::before": {
+          "content": "\"\"",
+          "position": "absolute",
+          "top": "29%",
+          "bottom": "29%",
+          "width": "2px",
+          "border-radius": "var(--matter-radius-pill)",
+          "background-color": "var(--matter-matte-slab-grip)"
+        },
+        "[data-material=\"matte\"] .matter-slab::after": {
+          "right": "11px"
+        },
+        "[data-material=\"matte\"] .matter-slab[data-two]::before": {
+          "left": "11px"
+        },
+        "[data-material=\"matte\"] :is([data-held] > .matter-slab, .matter-slab:active:not(:disabled, [aria-disabled=\"true\"]))": {
+          "box-shadow": "0 0 0 0.5px var(--matter-matte-slab-edge)"
+        },
+        "[data-material=\"matte\"] .matter-tray[data-disabled] .matter-slab": {
+          "background-color": "var(--matter-surface-2)",
+          "box-shadow": "inset 0 0 0 1px var(--matter-line)"
+        },
+        "[data-material=\"matte\"] .matter-tray[data-disabled] .matter-slab::after, [data-material=\"matte\"] .matter-tray[data-disabled] .matter-slab::before": {
+          "background-color": "var(--matter-line-strong)"
+        },
+        "@media (forced-colors: active)": {
+          "[data-material=\"matte\"] .matter-sheet:has([type=\"submit\"]):not(:where(.matter-raised, .matter-paper, .matter-glass, [data-card-surface], [role=\"dialog\"], [data-slot=\"card\"], [data-slot=\"dialog-content\"]) *), [data-material=\"matte\"] .matter-slab": {
+            "border": "1px solid CanvasText"
+          },
+          "[data-material=\"matte\"] .matter-slab::after, [data-material=\"matte\"] .matter-slab::before": {
+            "background-color": "CanvasText",
+            "forced-color-adjust": "none"
+          }
+        },
+        "[data-material=\"matte\"] .matter-sheet:has([type=\"submit\"]):not(:where(.matter-raised, .matter-paper, .matter-glass, [data-card-surface], [role=\"dialog\"], [data-slot=\"card\"], [data-slot=\"dialog-content\"]) *)": {
+          "padding": "1.5rem",
+          "border-radius": "var(--matter-radius-surface)",
+          "background-color": "var(--matter-surface-1)",
+          "box-shadow": "var(--matter-matte-shadow)"
+        },
+        "[data-material=\"matte\"] .matter-sheet:has([type=\"submit\"]):not(:where(.matter-raised, .matter-paper, .matter-glass, [data-card-surface], [role=\"dialog\"], [data-slot=\"card\"], [data-slot=\"dialog-content\"]) *) > section:first-of-type": {
+          "border-top-width": "0",
+          "padding-top": "0"
+        },
+        "[data-material=\"matte\"] .matter-sheet:has([type=\"submit\"]):not(:where(.matter-raised, .matter-paper, .matter-glass, [data-card-surface], [role=\"dialog\"], [data-slot=\"card\"], [data-slot=\"dialog-content\"]) *) > [data-form-actions]": {
+          "flex-flow": "row wrap",
+          "justify-content": "flex-end",
+          "margin": "0.5rem -1.5rem -1.5rem",
+          "padding": "0.75rem",
+          "border-top": "var(--matter-matte-ring-w) solid var(--matter-line)",
+          "border-radius": "0 0 var(--matter-radius-surface) var(--matter-radius-surface)",
+          "background-color": "color-mix(in oklab, var(--matter-canvas) 55%, var(--matter-surface-1))"
         },
         ":root[data-material=\"device\"], [data-material=\"device\"]": {
           "--matter-canvas": "var(--matter-device-canvas)",
@@ -3518,6 +3672,15 @@
             "--matter-line": "var(--matter-line-control)",
             "--matter-line-strong": "var(--matter-line-control)",
             "--matter-glass-bg": "var(--matter-glass-bg-solid)"
+          },
+          "[data-material=\"matte\"] .matter-field": {
+            "--matter-matte-field-edge": "var(--matter-matte-line-control)",
+            "--matter-matte-field-edge-hover": "var(--matter-matte-ink)"
+          },
+          "[data-material=\"matte\"] :is(.matter-tray, .matter-slab)": {
+            "--matter-matte-slab-edge": "var(--matter-matte-line-control)",
+            "--matter-matte-tray-shade": "inset 0 0 0 1px var(--matter-matte-line-control)",
+            "--matter-matte-slab-lift": "0 0 0 1px var(--matter-matte-line-control)"
           }
         },
         "@layer components": {
@@ -3562,6 +3725,38 @@
           "[data-material=\"matte\"] :is(.matter-raised, .matter-paper) :is(.matter-raised, .matter-paper)": {
             "background-color": "var(--matter-surface-2) !important",
             "box-shadow": "inset 0 0 0 var(--matter-matte-ring-w) var(--matter-matte-ring)"
+          },
+          "[data-material=\"matte\"] [data-card-fill]": {
+            "--matter-fg-muted": "var(--matter-card-host-grey, var(--matter-matte-muted))",
+            "--matter-fg-subtle": "var(--matter-card-host-grey, var(--matter-matte-muted))",
+            "--matter-card-ink": "color-mix(in srgb, var(--matter-card-host-tint, var(--matter-matte-card-tint)) var(--matter-card-fill-alpha), transparent)",
+            "background-image": "linear-gradient(to right, var(--matter-card-ink) max(0px, 100% - 56px), transparent)",
+            "background-repeat": "no-repeat",
+            "background-position": "left",
+            "background-size": "var(--matter-card-fill-lead) 100%"
+          },
+          "[data-material=\"matte\"] :is([data-card-fill=\"waiting\"], [data-card-fill=\"moving\"])": {
+            "--matter-card-fill-alpha-dur": "var(--matter-matte-card-clear-dur)",
+            "--matter-card-fill-alpha-ease": "var(--matter-matte-card-clear-ease)"
+          },
+          "[data-material=\"matte\"] [data-card-fill=\"moving\"]": {
+            "--matter-card-fill-size-dur": "var(--matter-matte-card-fill-dur)",
+            "--matter-card-fill-size-ease": "var(--matter-matte-card-fill-ease)"
+          },
+          "[data-material=\"matte\"] [data-card-fill]:dir(rtl)": {
+            "background-image": "linear-gradient(to left, var(--matter-card-ink) max(0px, 100% - 56px), transparent)",
+            "background-position": "right"
+          },
+          "@media (prefers-reduced-motion: reduce)": {
+            "[data-material=\"matte\"] :is([data-card-fill=\"waiting\"], [data-card-fill=\"moving\"])": {
+              "--matter-card-fill-size-dur": "0s",
+              "--matter-card-fill-alpha-dur": "0s"
+            }
+          },
+          "@media (forced-colors: active)": {
+            "[data-material=\"matte\"] [data-card-fill]": {
+              "background-image": "none"
+            }
           },
           "[data-material=\"matte\"] .matter-hairlines > * + *": {
             "border-top": "var(--matter-matte-ring-w) solid var(--matter-line)"
@@ -3630,6 +3825,10 @@
             "transition-duration": "var(--matter-dur-down)",
             "transition-timing-function": "var(--matter-ease-down)"
           },
+          ":where(.matter-press[data-body=\"press\"][data-loading])": {
+            "transition-duration": "var(--matter-dur-down)",
+            "transition-timing-function": "var(--matter-ease-down)"
+          },
           ":where(:is(.matter-press, .matter-target:is(button, [role=\"tab\"], [role=\"switch\"], [role=\"radio\"], [role=\"menuitemradio\"], [role=\"menuitemcheckbox\"])):not(:disabled, [aria-disabled=\"true\"], [data-loading], [data-press=\"off\"])):active": {
             "scale": "var(--matter-press-scale)",
             "translate": "0 var(--matter-press-depth)"
@@ -3678,6 +3877,28 @@
           },
           ":where([data-material=\"heat\"] :is(.bg-accent, [aria-selected=\"true\"], [aria-checked=\"true\"], [aria-pressed=\"true\"]))": {
             "--matter-heat-slab": "var(--matter-heat-slab-cream)"
+          },
+          ":where([data-material=\"heat\"] .matter-climb:not([data-material=\"heat\"] [data-material]:not([data-material=\"heat\"]) *))": {
+            "display": "inline-grid",
+            "--matter-climb": "0.5",
+            "--matter-climb-em": "1"
+          },
+          ":where([data-material=\"heat\"] .matter-climb:not([data-material=\"heat\"] [data-material]:not([data-material=\"heat\"]) *)) > *, :where([data-material=\"heat\"] .matter-climb:not([data-material=\"heat\"] [data-material]:not([data-material=\"heat\"]) *))::after": {
+            "grid-area": "1 / 1",
+            "font-size": "min(1em, calc(100cqi / var(--matter-climb-em)))",
+            "letter-spacing": "var(--matter-type-figure-tracking)"
+          },
+          ":where([data-material=\"heat\"] .matter-climb:not([data-material=\"heat\"] [data-material]:not([data-material=\"heat\"]) *)) > *": {
+            "font-stretch": "calc(75% + 50% * var(--matter-climb))",
+            "transition": "font-stretch var(--matter-dur-responsive) var(--matter-ease-responsive)"
+          },
+          ":where([data-material=\"heat\"] .matter-climb:not([data-material=\"heat\"] [data-material]:not([data-material=\"heat\"]) *))::after": {
+            "content": "attr(data-widest)",
+            "font-stretch": "125%",
+            "visibility": "hidden"
+          },
+          ":where(:root:is(:active, :has([role=\"slider\"]:focus-visible, input[type=\"range\"]:focus-visible)) [data-material=\"heat\"] .matter-climb, :root[data-material=\"heat\"]:is(:active, :has([role=\"slider\"]:focus-visible, input[type=\"range\"]:focus-visible)) .matter-climb) > *": {
+            "transition": "none"
           },
           "[data-material=\"matte\"] :is(.matter-lit, .matter-lit-soft):not(:disabled, [data-loading]):active": {
             "box-shadow": "var(--matter-matte-press-shadow)",
@@ -3775,7 +3996,58 @@
           "--matter-flat-study-muted": "light-dark(#595a61, #bcbcc4)",
           "--matter-flat-study-progress": "light-dark(#1364db, #72aeff)",
           "--matter-flat-study-track": "light-dark(#d5d7de, #505057)",
-          "--matter-flat-study-thumb": "linear-gradient(white, #f2f3f6)"
+          "--matter-flat-study-thumb": "linear-gradient(white, #f2f3f6)",
+          "--matter-flat-light-rim": "light-dark(rgb(40 108 240 / 62%), rgb(255 255 255 / 55%))",
+          "--matter-flat-light-sheen": "light-dark(rgb(40 108 240 / 7%), rgb(255 255 255 / 7%))",
+          "--matter-flat-light-rim-on-blue": "rgb(255 255 255 / 90%)",
+          "--matter-flat-light-sheen-card": "light-dark(transparent, rgb(255 255 255 / 7%))"
+        },
+        "[data-material=\"flat\"] [data-depth-light]": {
+          "position": "absolute",
+          "inset": "0",
+          "border-radius": "inherit",
+          "pointer-events": "none",
+          "opacity": "var(--matter-lit-on)"
+        },
+        "[data-material=\"flat\"] [data-depth-light]:not([data-depth-on])": {
+          "display": "none"
+        },
+        "[data-material=\"flat\"] [data-depth-light][data-depth-on=\"out\"]": {
+          "transition": "opacity var(--matter-dur-exit-responsive) var(--matter-ease-out)"
+        },
+        "[data-material=\"flat\"] [data-depth-light]::before, [data-material=\"flat\"] [data-depth-light]::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "0",
+          "border-radius": "inherit"
+        },
+        "[data-material=\"flat\"] [data-depth-light]::before": {
+          "background": "radial-gradient(120px 90px at var(--matter-lit-x) var(--matter-lit-y), var(--matter-flat-light-sheen), transparent 70%)"
+        },
+        "[data-material=\"flat\"] [data-depth-light]::after": {
+          "padding": "1.25px",
+          "background": "radial-gradient(90px 60px at var(--matter-lit-x) var(--matter-lit-y), var(--matter-flat-light-rim), transparent 72%)",
+          "mask": "linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)"
+        },
+        "[data-material=\"flat\"] [data-variant=\"primary\"] > [data-depth-light]": {
+          "--matter-flat-light-rim": "var(--matter-flat-light-rim-on-blue)"
+        },
+        "[data-material=\"flat\"] [data-variant=\"primary\"] > [data-depth-light]::before": {
+          "display": "none"
+        },
+        "[data-material=\"flat\"] :not([data-variant]) > [data-depth-light]": {
+          "--matter-flat-light-sheen": "var(--matter-flat-light-sheen-card)"
+        },
+        "[data-material=\"flat\"] button:active > [data-depth-light]::before": {
+          "background": "radial-gradient(120px 90px at var(--matter-lit-x) var(--matter-lit-y), var(--matter-flat-light-sheen), transparent 70%), radial-gradient(120px 90px at var(--matter-lit-x) var(--matter-lit-y), var(--matter-flat-light-sheen), transparent 70%)"
+        },
+        "@media (hover: none), (prefers-reduced-motion: reduce), (prefers-reduced-transparency: reduce), (forced-colors: active)": {
+          "[data-material=\"flat\"] [data-depth-light]": {
+            "display": "none"
+          }
+        },
+        "[data-material=\"flat\"] :is(:disabled, [aria-disabled=\"true\"], [data-loading]) > [data-depth-light]": {
+          "display": "none"
         },
         "[data-material=\"flat\"] [data-depth-part]:where(:not(.matter-ink, .matter-ink *))": {
           "--matter-surface-1": "var(--matter-flat-study-paper)",
@@ -3786,23 +4058,25 @@
           "--matter-study-blue": "var(--matter-flat-study-progress)",
           "letter-spacing": "-.012em"
         },
-        "@media (forced-colors: none)": {
-          "[data-material=\"flat\"] [data-depth-part]:where(:not(.matter-ink, .matter-ink *)):where(.matter-paper), [data-material=\"flat\"] [data-depth-part]:where(:not(.matter-ink, .matter-ink *)) :where(.matter-paper)": {
-            "background-color": "var(--matter-surface-1)",
-            "box-shadow": "var(--matter-flat-panel-lift)"
+        "@supports (--matter-section: 1)": {
+          "@media (forced-colors: none)": {
+            "[data-material=\"flat\"] [data-depth-part]:where(:not(.matter-ink, .matter-ink *)):where(.matter-paper), [data-material=\"flat\"] [data-depth-part]:where(:not(.matter-ink, .matter-ink *)) :where(.matter-paper)": {
+              "background-color": "var(--matter-surface-1)",
+              "box-shadow": "var(--matter-flat-panel-lift)"
+            }
+          },
+          "[data-material=\"flat\"] [data-depth-part=\"segmented\"]": {
+            "--matter-segment-inset": "4px",
+            "--matter-radius-control": "999px",
+            "--matter-block": "var(--matter-flat-study-selected)"
+          },
+          "[data-material=\"flat\"] [data-depth-part=\"segmented\"] > div": {
+            "padding": "var(--matter-segment-inset)",
+            "border-radius": "999px",
+            "background-color": "var(--matter-flat-study-filters)"
           }
         },
-        "[data-material=\"flat\"] [data-depth-part=\"segmented\"]": {
-          "--matter-segment-inset": "4px",
-          "--matter-radius-control": "999px",
-          "--matter-block": "var(--matter-flat-study-selected)"
-        },
-        "[data-material=\"flat\"] [data-depth-part=\"segmented\"] > div": {
-          "padding": "var(--matter-segment-inset)",
-          "border-radius": "999px",
-          "background-color": "var(--matter-flat-study-filters)"
-        },
-        "@supports (--matter-section: 1)": {
+        "@supports (--matter-section: 2)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"segmented\"] > div label[data-chosen] > span:first-child": {
               "background-color": "var(--matter-flat-study-paper)",
@@ -3819,7 +4093,7 @@
             "border-radius": "5px"
           }
         },
-        "@supports (--matter-section: 2)": {
+        "@supports (--matter-section: 3)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"kbd\"]": {
               "color": "var(--matter-flat-study-ink)",
@@ -3840,7 +4114,7 @@
             "stroke-width": "1.375"
           }
         },
-        "@supports (--matter-section: 3)": {
+        "@supports (--matter-section: 4)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] .matter-paper:not([data-depth-part]):not(:is(.matter-raised, .matter-glass, .matter-paper, .matter-ink, .flat-sheet, .flat-screen) *)": {
               "background-color": "var(--matter-flat-study-paper)",
@@ -3867,7 +4141,7 @@
             }
           }
         },
-        "@supports (--matter-section: 4)": {
+        "@supports (--matter-section: 5)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part^=\"agent-\"] button[data-agent-action]:not([aria-disabled=\"true\"])": {
               "background-color": "var(--matter-flat-study-paper)",
@@ -3892,7 +4166,7 @@
             }
           }
         },
-        "@supports (--matter-section: 5)": {
+        "@supports (--matter-section: 6)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part^=\"agent-\"] button[data-agent-action]:not([aria-disabled=\"true\"])[data-agent-action=\"primary\"]:hover": {
@@ -4084,7 +4358,7 @@
             "transform": "translateX(0.8px)"
           }
         },
-        "@supports (--matter-section: 6)": {
+        "@supports (--matter-section: 7)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"booking-calendar\"] button:not([data-iso], [role=\"radio\"], [data-depth-part=\"button\"]), [data-material=\"flat\"] [data-depth-part=\"checkpoints\"] button:not([data-depth-part=\"button\"])": {
               "background-color": "var(--matter-flat-study-paper)",
@@ -4101,7 +4375,7 @@
             }
           }
         },
-        "@supports (--matter-section: 7)": {
+        "@supports (--matter-section: 8)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"booking-calendar\"] [data-iso]:enabled:not([aria-pressed=\"true\"]):hover": {
@@ -4129,7 +4403,7 @@
             }
           }
         },
-        "@supports (--matter-section: 8)": {
+        "@supports (--matter-section: 9)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               ":is([data-material=\"flat\"] [data-depth-part=\"booking-calendar\"] button[data-book]:enabled, [data-material=\"flat\"] [data-depth-part=\"checkpoints\"] button[aria-disabled=\"false\"]):hover": {
@@ -4167,7 +4441,7 @@
             }
           }
         },
-        "@supports (--matter-section: 9)": {
+        "@supports (--matter-section: 10)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"button\"]:enabled:is([data-variant=\"primary\"], [data-variant=\"secondary\"]:not([data-icon-only]), [data-variant=\"danger\"]:not([data-icon-only])):not([data-dialog-footer] *):not([data-depth-float]):not([data-depth-float=\"action-bar\"] *)": {
               "background-color": "var(--matter-flat-study-paper)",
@@ -4218,9 +4492,12 @@
               "box-shadow": "var(--matter-flat-glass-press)"
             },
             "[data-material=\"flat\"] button[data-depth-part=\"button\"]:disabled": {
-              "background": "var(--matter-flat-frost)",
-              "color": "var(--matter-flat-study-muted)",
+              "background": "color-mix(in oklab, var(--matter-flat-study-ink) 5%, transparent)",
+              "color": "color-mix(in oklab, var(--matter-flat-study-muted) 74%, var(--matter-flat-study-paper))",
               "box-shadow": "none"
+            },
+            "[data-material=\"flat\"] button[data-depth-part=\"button\"]:disabled:is([data-icon-only], [data-variant=\"ghost\"])": {
+              "background": "transparent"
             },
             "[data-material=\"flat\"] button[data-agent-action], [data-material=\"flat\"] button[data-compose-action], [data-material=\"flat\"] button[data-help-trigger], [data-material=\"flat\"] [data-depth-part=\"step-sequencer\"] button[aria-pressed]:not([data-r]), [data-material=\"flat\"] :is( [data-depth-part=\"audio-player\"], [data-depth-part=\"legend\"], [data-depth-part=\"reaction-bar\"], [data-depth-part=\"copy\"] ) button:not([data-depth-part=\"button\"], [role=\"tab\"], [role=\"radio\"])": {
               "background-color": "var(--matter-flat-study-paper)",
@@ -4230,7 +4507,7 @@
             }
           }
         },
-        "@supports (--matter-section: 10)": {
+        "@supports (--matter-section: 11)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover) and (pointer: fine)": {
               ":is([data-material=\"flat\"] button[data-agent-action], [data-material=\"flat\"] button[data-compose-action], [data-material=\"flat\"] button[data-help-trigger], [data-material=\"flat\"] [data-depth-part=\"step-sequencer\"] button[aria-pressed]:not([data-r]), [data-material=\"flat\"] :is( [data-depth-part=\"audio-player\"], [data-depth-part=\"legend\"], [data-depth-part=\"reaction-bar\"], [data-depth-part=\"copy\"] ) button:not([data-depth-part=\"button\"], [role=\"tab\"], [role=\"radio\"])):enabled:hover": {
@@ -4247,7 +4524,7 @@
             }
           }
         },
-        "@supports (--matter-section: 11)": {
+        "@supports (--matter-section: 12)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover) and (pointer: fine)": {
               "[data-material=\"flat\"] button:is([data-agent-action=\"primary\"], [data-compose-action=\"send\"]):enabled:not([aria-disabled=\"true\"]):hover": {
@@ -4290,7 +4567,7 @@
             }
           }
         },
-        "@supports (--matter-section: 12)": {
+        "@supports (--matter-section: 13)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"copy\"] > button:hover": {
@@ -4304,13 +4581,6 @@
             "[data-material=\"flat\"] [data-depth-part=\"copy\"][data-copy-state=\"failed\"] > button": {
               "color": "var(--matter-status-danger-mark)"
             },
-            "[data-material=\"flat\"] [data-depth-part=\"confirm\"] button[data-part=\"hold\"]": {
-              "background-color": "var(--matter-status-danger-fill)"
-            },
-            "[data-material=\"flat\"] [data-depth-part=\"confirm\"] [data-part=\"hold\"] > [data-part=\"mark\"]": {
-              "background-color": "var(--matter-danger)",
-              "color": "var(--matter-danger-fg)"
-            },
             "[data-material=\"flat\"] [data-depth-part=\"reaction-bar\"] button": {
               "--matter-reaction-ink": "var(--matter-flat-study-progress)"
             },
@@ -4323,7 +4593,7 @@
             }
           }
         },
-        "@supports (--matter-section: 13)": {
+        "@supports (--matter-section: 14)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"reaction-bar\"] button[aria-pressed=\"false\"]:hover": {
@@ -4371,7 +4641,7 @@
             }
           }
         },
-        "@supports (--matter-section: 14)": {
+        "@supports (--matter-section: 15)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"toast\"] button:hover": {
@@ -4416,7 +4686,7 @@
             }
           }
         },
-        "@supports (--matter-section: 15)": {
+        "@supports (--matter-section: 16)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-float=\"action-bar\"] button[data-depth-part=\"button\"][data-variant]:enabled:hover": {
@@ -4436,7 +4706,7 @@
             }
           }
         },
-        "@supports (--matter-section: 16)": {
+        "@supports (--matter-section: 17)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-float=\"action-bar\"] button[data-depth-part=\"button\"][data-variant=\"ghost\"]:enabled:hover": {
@@ -4473,7 +4743,7 @@
             }
           }
         },
-        "@supports (--matter-section: 17)": {
+        "@supports (--matter-section: 18)": {
           "@media (forced-colors: none)": {
             "@media (prefers-reduced-transparency: reduce)": {
               "[data-material=\"flat\"] [data-depth-float=\"lightbox\"]": {
@@ -4500,7 +4770,7 @@
             "font-size": ".875rem"
           }
         },
-        "@supports (--matter-section: 18)": {
+        "@supports (--matter-section: 19)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"audio-player\"] [data-fill]": {
               "background": "color-mix(in oklab, var(--matter-flat-study-progress) 6%, var(--matter-flat-study-paper))"
@@ -4638,7 +4908,7 @@
             "border-block-start": "1px solid currentColor"
           }
         },
-        "@supports (--matter-section: 19)": {
+        "@supports (--matter-section: 20)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"fader\"] [role=\"slider\"] > span:first-child": {
               "background": "var(--matter-flat-study-well)",
@@ -4662,7 +4932,7 @@
             "letter-spacing": "-.025em"
           }
         },
-        "@supports (--matter-section: 20)": {
+        "@supports (--matter-section: 21)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"knob\"] [role=\"slider\"][data-knob-track]": {
               "background": "transparent"
@@ -4718,7 +4988,7 @@
             }
           }
         },
-        "@supports (--matter-section: 21)": {
+        "@supports (--matter-section: 22)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"step-sequencer\"]": {
               "--matter-beat": "var(--matter-flat-study-progress)"
@@ -4753,7 +5023,7 @@
             }
           }
         },
-        "@supports (--matter-section: 22)": {
+        "@supports (--matter-section: 23)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"step-sequencer\"] .matter-paper > div:first-child button[aria-pressed]:hover": {
@@ -4790,7 +5060,7 @@
             "border-radius": "5px"
           }
         },
-        "@supports (--matter-section: 23)": {
+        "@supports (--matter-section: 24)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [data-depth-part=\"vu-meter\"] [data-vu-track]": {
               "background": "var(--matter-flat-study-well)"
@@ -4920,7 +5190,7 @@
             "gap": "6px"
           }
         },
-        "@supports (--matter-section: 24)": {
+        "@supports (--matter-section: 25)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] [role=\"progressbar\"] [data-progress-fill]": {
               "background-color": "var(--matter-flat-study-progress)"
@@ -4977,7 +5247,7 @@
             }
           }
         },
-        "@supports (--matter-section: 25)": {
+        "@supports (--matter-section: 26)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"price-plan\"] > button[aria-pressed=false]:hover": {
@@ -5002,7 +5272,7 @@
             }
           }
         },
-        "@supports (--matter-section: 26)": {
+        "@supports (--matter-section: 27)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"list\"][data-list-card]:hover": {
@@ -5026,7 +5296,7 @@
             }
           }
         },
-        "@supports (--matter-section: 27)": {
+        "@supports (--matter-section: 28)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"list\"][data-list-filters] button:not([aria-pressed=\"true\"]):hover": {
@@ -5075,7 +5345,7 @@
             }
           }
         },
-        "@supports (--matter-section: 28)": {
+        "@supports (--matter-section: 29)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"table\"] tbody > tr:not([aria-hidden]):not(:has(> td[colspan])):hover > :is(td, th)": {
@@ -5092,7 +5362,7 @@
             }
           }
         },
-        "@supports (--matter-section: 29)": {
+        "@supports (--matter-section: 30)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"table\"] tbody > tr:not([aria-hidden]):not(:has(> td[colspan]))[data-selected]:hover > :is(td, th)": {
@@ -5115,7 +5385,7 @@
             }
           }
         },
-        "@supports (--matter-section: 30)": {
+        "@supports (--matter-section: 31)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"table\"] thead th[aria-sort] button.matter-legend:hover": {
@@ -5135,7 +5405,7 @@
             }
           }
         },
-        "@supports (--matter-section: 31)": {
+        "@supports (--matter-section: 32)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"table\"] thead th button:not(.matter-legend):hover": {
@@ -5194,7 +5464,7 @@
             }
           }
         },
-        "@supports (--matter-section: 32)": {
+        "@supports (--matter-section: 33)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] nav[data-body=\"flat\"] button:enabled:not([aria-current]):not([aria-label^=\"Page \"]):hover": {
@@ -5207,7 +5477,7 @@
           },
           "[data-material=\"flat\"] [data-depth-part=\"input\"] > label, [data-material=\"flat\"] [data-depth-part=\"input\"] > p": {
             "padding-inline": "2px",
-            "font-size": "14px",
+            "font-size": "0.875rem",
             "line-height": "1.4"
           },
           "[data-material=\"flat\"] [data-depth-part=\"input\"]:is(input, textarea), [data-material=\"flat\"] [data-depth-part=\"select\"]:not([data-depth-list])": {
@@ -5259,7 +5529,7 @@
           },
           "[data-material=\"flat\"] [data-depth-part=\"dialog\"] [data-decision-title] + p": {
             "margin-top": "4px",
-            "font-size": "15px",
+            "font-size": "0.9375rem",
             "line-height": "1.45"
           },
           "[data-material=\"flat\"] [data-depth-part=\"tooltip\"]": {
@@ -5305,7 +5575,7 @@
             "letter-spacing": "-.01em"
           }
         },
-        "@supports (--matter-section: 33)": {
+        "@supports (--matter-section: 34)": {
           "@media (forced-colors: none)": {
             "[data-material=\"flat\"] :is( input[data-depth-part=\"input\"], textarea:not([data-bare]), button[aria-haspopup=\"dialog\"][aria-labelledby]:not([data-depth-part]), [data-depth-part=\"select\"]:not([data-depth-list]), [data-depth-part=\"number-field\"], [data-depth-part=\"token-input\"], [data-combobox-field], [data-command-search], div:has(> input[data-sidebar-filter]), [data-depth-part=\"code-input\"] > span )": {
               "background": "var(--matter-flat-tube) var(--matter-flat-study-paper)",
@@ -5415,7 +5685,7 @@
             }
           }
         },
-        "@supports (--matter-section: 34)": {
+        "@supports (--matter-section: 35)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"tabs\"] [role=\"tab\"]:not([data-state=\"active\"]):not(:disabled):hover": {
@@ -5583,7 +5853,7 @@
             "color": "color-mix(in oklab, var(--matter-flat-study-ink) 80%, var(--matter-flat-study-paper))"
           }
         },
-        "@supports (--matter-section: 35)": {
+        "@supports (--matter-section: 36)": {
           "@media (forced-colors: active)": {
             "[data-material=\"flat\"] [data-depth-part=\"card-toss\"] [data-slot=\"card\"]": {
               "border": "1px solid CanvasText"
@@ -5648,7 +5918,7 @@
             }
           }
         },
-        "@supports (--matter-section: 36)": {
+        "@supports (--matter-section: 37)": {
           "@media (forced-colors: none)": {
             "@media (hover: hover)": {
               "[data-material=\"flat\"] [data-depth-part=\"card-toss\"] button[data-depth-shuffle]:hover": {
@@ -5663,8 +5933,8 @@
       },
       "docs": "Added to your global CSS: --matter-* variables, Tailwind names such as bg-matter-surface-1 and rounded-matter-control, and the matter-glass class and its siblings. Nothing of yours is changed. Dark follows .dark, [data-theme=\"dark\"] or the system setting. For Monochrome or Pink instead of Blue 4, set data-accent=\"mono\" or \"pink\" on <html>. For Flat instead of the press material, set data-material=\"flat\" on <html>.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md"
       }
     },
@@ -5826,6 +6096,31 @@
       ]
     },
     {
+      "name": "add-row",
+      "type": "registry:ui",
+      "title": "Add row",
+      "description": "The last row of a list, and the only one while it is empty, for things a name is enough to make. It becomes a field in the same place, Enter adds and keeps it open, and Escape closes it.",
+      "registryDependencies": [
+        "https://matterui.dev/r/matter.json",
+        "https://matterui.dev/r/button.json",
+        "https://matterui.dev/r/icons.json",
+        "https://matterui.dev/r/motion.json"
+      ],
+      "docs": "Import AddRow from components/matter/add-row. It is an <li>: put it in a <ul> or in List as its child. Pass label, first, empty, hint and onAdd(name); return a sentence from onAdd to refuse a name. Where a name is not enough, use Empty.",
+      "meta": {
+        "version": "2027.03.06",
+        "released": "2027-03-06",
+        "changelog": "https://matterui.dev/changelog.md"
+      },
+      "files": [
+        {
+          "path": "registry/matter/ui/add-row.tsx",
+          "type": "registry:ui",
+          "target": "components/matter/add-row.tsx"
+        }
+      ]
+    },
+    {
       "name": "agent",
       "type": "registry:block",
       "title": "Agent block",
@@ -5957,8 +6252,8 @@
       ],
       "docs": "Import AgentWorkspace from components/matter-blocks/agent-workspace and render it full-bleed; Press, Depth and Device each draw their own body; pass headingAs=\"h1\" and topActions when it owns the page. See it live at https://matterui.dev/#agent-workspace.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6023,8 +6318,8 @@
       ],
       "docs": "Import Approval from components/matter/approval. Pass request ({ command, where, risk, question }), the agent that asked and the answer, and handle onAnswer (null is Undo). Enter allows once and Escape denies while it waits.",
       "meta": {
-        "version": "2027.02.08",
-        "released": "2027-02-08",
+        "version": "2027.03.06",
+        "released": "2027-03-06",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6183,8 +6478,8 @@
       ],
       "docs": "Import Button from components/matter/button. Primary is the one accent fill in a view. An icon-only button needs an aria-label.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6255,12 +6550,14 @@
       "title": "Card",
       "description": "A raised surface for one object that links somewhere. A linked card is one real link stretched over the whole card, and hover moves the fill one step, with no lift, growth or scale.",
       "registryDependencies": [
-        "https://matterui.dev/r/matter.json"
+        "https://matterui.dev/r/matter.json",
+        "https://matterui.dev/r/motion.json",
+        "https://matterui.dev/r/progress.json"
       ],
       "docs": "Import Card, CardCover, CardBody, CardTitle, CardDescription and CardLink from components/matter/card. Put CardLink around the title to make the card a link. Anything else you can press inside it needs relative.",
       "meta": {
-        "version": "2027.01.07",
-        "released": "2027-01-07",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6268,6 +6565,16 @@
           "path": "registry/matter/ui/card.tsx",
           "type": "registry:ui",
           "target": "components/matter/card.tsx"
+        },
+        {
+          "path": "registry/matter/ui/bodies/card.device.tsx",
+          "type": "registry:ui",
+          "target": "components/matter/bodies/card.device.tsx"
+        },
+        {
+          "path": "registry/matter/ui/bodies/card.matte.tsx",
+          "type": "registry:ui",
+          "target": "components/matter/bodies/card.matte.tsx"
         }
       ]
     },
@@ -6373,8 +6680,8 @@
       ],
       "docs": "Import Cart, CartButton, AddToCart and useCartState from components/matter/cart. Mount the Toaster once near your root for Remove's Undo. useShopifyCart from the shopify item returns the same CartState, so the parts work with either.",
       "meta": {
-        "version": "2027.02.12",
-        "released": "2027-02-12",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6429,8 +6736,8 @@
       ],
       "docs": "Import Chart, BarChart, StackedBarChart and Meter from components/matter/chart. Pass a label, the category labels and series of { name, values }, and format((value) => string) to say a value in your unit. Chart takes baseline for a line that lives far from zero. The chart measures its container, so give it a width. Every chart ships a hidden table and a summary for screen readers.",
       "meta": {
-        "version": "2027.02.05",
-        "released": "2027-02-05",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6642,8 +6949,8 @@
       ],
       "docs": "Import CodeInput from components/matter/code-input. Give it a label that says where the code went, and check the code in onComplete: return or resolve to a string that says what is wrong, or true when it worked.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6739,8 +7046,8 @@
       ],
       "docs": "Import ColorPicker and ColorPanel from components/matter/color-picker, plus describeColor and getContrastInk. Both take label, value, onValueChange and swatches ({ label, value }); values are six-digit lowercase hex strings with the hash. ColorPicker's value may be null for none, and name sends it with a form. Write an error yourself and link it with aria-invalid and aria-describedby. Use getContrastInk for text drawn on the picked color.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6769,8 +7076,8 @@
       ],
       "docs": "Import Combobox from components/matter/combobox. Give it a label and options as { value, label, disabled?, group? } or groups of { label, options }, and hold the value in state with value and onValueChange: a string (\"\" for none), or an array with multiple. Pass name to post the value with a form. Without a visible label pass aria-label; for an error set aria-invalid and link your message with aria-describedby. It imports Tag.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6833,8 +7140,8 @@
       ],
       "docs": "Import Composer (and FileChip) from components/matter/composer. Pass onSend, streaming and onStop: the field clears after a send, and Send becomes Stop while streaming is true. The text area's own attributes (value, onChange, placeholder, disabled, aria-label) pass through. files draws the context chips (give a file onRemove to make its chip removable) and tools holds a model Select or ghost Button at sm. In Depth and Matte Cmd+Enter sends and Enter adds a line; on a touch screen Return adds a line and Send sends by itself. Keep the composer above the keyboard with useVisibleScreen.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.05",
+        "released": "2027-03-05",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6869,7 +7176,7 @@
       "name": "confirm",
       "type": "registry:ui",
       "title": "Confirm",
-      "description": "A deliberate yes to something that cannot be undone, by one of two gestures. Slide drags a thumb to the end of a track: it follows the finger one to one, springs back if let go early and confirms at the end, filling in red and saying Done; the thumb is also a button, so the right arrow, End, Enter, Space or a screen reader confirms. Hold fills a button while it is pressed and runs back if let go early.",
+      "description": "A deliberate yes to a weighty action, by one of two gestures. Slide drags a thumb to the end of a track: it follows the finger one to one, springs back if let go early and confirms at the end and says Done; the thumb is also a button, so the right arrow, End, Enter, Space or a screen reader confirms. Hold fills a button while it is pressed and runs back if let go early.",
       "dependencies": [
         "motion"
       ],
@@ -6878,10 +7185,10 @@
         "https://matterui.dev/r/icons.json",
         "https://matterui.dev/r/motion.json"
       ],
-      "docs": "Import Confirm from components/matter/confirm. Give it a label that says what happens (\"Slide to delete Atelier Nord\"), and onConfirm, which runs once, and method=\"hold\" for a button held until it fills instead of a track to slide. Remount it with a new key to ask again. Use it for what cannot be undone; anything that can be undone should just happen, with Undo in a toast.",
+      "docs": "Import Confirm from components/matter/confirm. Give it a label that says what happens (\"Slide to publish Atelier Nord\"), and onConfirm, which runs once, and method=\"hold\" for a button held until it fills instead of a track to slide. Remount it with a new key to ask again. Use it for a weighty action such as publish, send, accept, cancel a plan or update firmware, never to delete: a permanent delete asks for the thing's name in a Dialog, and anything that can be undone should just happen, with Undo in a toast.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -6904,6 +7211,11 @@
           "path": "registry/matter/ui/bodies/confirm.heat.tsx",
           "type": "registry:ui",
           "target": "components/matter/bodies/confirm.heat.tsx"
+        },
+        {
+          "path": "registry/matter/ui/bodies/confirm.matte.tsx",
+          "type": "registry:ui",
+          "target": "components/matter/bodies/confirm.matte.tsx"
         },
         {
           "path": "registry/matter/ui/bodies/confirm.rack.tsx",
@@ -7053,8 +7365,8 @@
       ],
       "docs": "Import DatePicker and Calendar from components/matter/date-picker, plus getToday, addDays, getWeekday and parseDay for dates as YYYY-MM-DD strings. Values are YYYY-MM-DD strings, or { start, end } with mode=\"range\". DatePicker takes label, value, onValueChange, mode and range; range is { min, max, isDisabled, presets }, and a preset is { label, value }. Pass name for a form (a range sends name-start and name-end), and your own error through aria-invalid and aria-describedby.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7152,8 +7464,8 @@
       ],
       "docs": "Import Dialog from components/matter/dialog. Keep open in state and set it from your button; put a Cancel and the confirm in actions, both at size md.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7222,14 +7534,14 @@
       "name": "env-switch",
       "type": "registry:ui",
       "title": "Environment switch",
-      "description": "A tactile environment selector lifting Production, Preview or Development out of a recessed stone tray beside its host readout and cut-in load slot. A Press part.",
+      "description": "A tactile environment selector lifting Production, Preview or Development out of a recessed tray beside its host readout and cut-in load slot. A Press part.",
       "registryDependencies": [
         "https://matterui.dev/r/matter.json"
       ],
-      "docs": "Uses Press's default warm-stone materials. Select an environment to update the host, region, latency and cut-in load slot.",
+      "docs": "Uses Press's default mist blue materials. Select an environment to update the host, region, latency and cut-in load slot.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7366,8 +7678,8 @@
       ],
       "docs": "Import FileDrop, FileList and FileRow from components/matter/file-drop. Give FileDrop a label, accept and maxSize; it writes its own words and hands the files that passed to onFiles. You upload them and render a FileRow for each, with file ({ name, size }), progress and error.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7436,8 +7748,8 @@
       ],
       "docs": "Import Form, FormSection, Fieldset and FormActions from components/matter/form. Form's onSubmit gets the FormData and returns the problems ({ id, message }), the words that say it worked, or nothing, now or as a promise. Keep the problems in state and pass each field its error. The fields come from input, select, checkbox, switch and slider.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7503,8 +7815,8 @@
       ],
       "docs": "Import Gauge from components/matter/gauge. Pass a label, a value, a max and a value text (what a screen reader hears); add a figure, a caption or a hue. It scales down to its container.",
       "meta": {
-        "version": "2026.12.18.2",
-        "released": "2026-12-18",
+        "version": "2027.03.05",
+        "released": "2027-03-05",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7512,6 +7824,11 @@
           "path": "registry/matter/ui/gauge.tsx",
           "type": "registry:ui",
           "target": "components/matter/gauge.tsx"
+        },
+        {
+          "path": "registry/matter/ui/bodies/gauge.heat.tsx",
+          "type": "registry:ui",
+          "target": "components/matter/bodies/gauge.heat.tsx"
         }
       ]
     },
@@ -7653,8 +7970,8 @@
       ],
       "docs": "Import TextField, Input and Textarea from components/matter/input. TextField wires the label, hint and error for you, and a bare Input needs an aria-label. Text is 16px on touch screens.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7709,12 +8026,13 @@
         "https://matterui.dev/r/icons.json",
         "https://matterui.dev/r/motion.json",
         "https://matterui.dev/r/select.json",
-        "https://matterui.dev/r/tag.json"
+        "https://matterui.dev/r/tag.json",
+        "https://matterui.dev/r/toast.json"
       ],
-      "docs": "Import Inspector and InspectorGroup from components/matter/inspector. Hold every value in one object and pass it as value with onValueChange, then put a Slider, a Switch, a Spring editor or a Curve editor in each InspectorGroup. Add defaultValue for Reset, presets and storageKey for versions, checks for the rules and tokens for Copy tokens.",
+      "docs": "Import Inspector and InspectorGroup from components/matter/inspector. Hold every value in one object and pass it as value with onValueChange, then put a Slider, a Switch, a Spring editor or a Curve editor in each InspectorGroup. Add defaultValue for Reset, presets and storageKey for versions, checks for the rules and tokens for Copy tokens. Mount the Toaster once near your root, so deleting a version offers Undo.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -7889,10 +8207,10 @@
         "https://matterui.dev/r/states.json",
         "https://matterui.dev/r/tag.json"
       ],
-      "docs": "Import List and projectItem, and ProjectGrid, ProjectFilters and ProjectsEmpty for cards, from components/matter/list. List takes items, onOpen, label and empty.",
+      "docs": "Import List and projectItem, and ProjectGrid, ProjectFilters and ProjectsEmpty for cards, from components/matter/list. List takes items, onOpen, label, empty and children, such as an AddRow.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.06",
+        "released": "2027-03-06",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8074,8 +8392,8 @@
       ],
       "docs": "Installed in lib/matter/motion. The components use it for you, and it needs no provider. Fun mode, a trial, is a <FunMode> around the app: springier motion, the same at rest. Under Device, useSound() answers a hand with synthesized Web Audio voices; wrap in <SoundProvider muted> to mute.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.07",
+        "released": "2027-03-07",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8133,6 +8451,11 @@
           "path": "registry/matter/lib/motion/words.ts",
           "type": "registry:lib",
           "target": "lib/matter/motion/words.ts"
+        },
+        {
+          "path": "registry/matter/lib/motion/light.tsx",
+          "type": "registry:lib",
+          "target": "lib/matter/motion/light.tsx"
         }
       ]
     },
@@ -8152,8 +8475,8 @@
       ],
       "docs": "Import NumberField from components/matter/number-field. Pass a label, a unit and range { min, max, step }; hold the value with value and onValueChange. The value is a number, or null when empty. A field with no visible label takes aria-label.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8488,8 +8811,8 @@
       ],
       "docs": "Import Progress from components/matter/progress. Pass a label, a value and a max, and format((value, max) => string) to say it as \"3.2 of 8 MB\". Leave value out while it is not known. A quantity that does not move while you watch is a Meter.",
       "meta": {
-        "version": "2027.02.05",
-        "released": "2027-02-05",
+        "version": "2027.03.10",
+        "released": "2027-03-10",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8509,10 +8832,11 @@
       "name": "projects",
       "type": "registry:block",
       "title": "Projects block",
-      "description": "A studio's projects as one screen: a title with the count, a toolbar with the status filters, a search, a list or grid switch and New project, then the rows or the cards. Every empty case says why and offers the way back.",
+      "description": "A studio's projects as one screen: a title with the count, a toolbar with the status filters, a search, a list or grid switch, then the rows or the cards with a row that makes a new project. Every empty case says why and offers the way back.",
       "registryDependencies": [
         "https://matterui.dev/r/matter.json",
         "https://matterui.dev/r/action-bar.json",
+        "https://matterui.dev/r/add-row.json",
         "https://matterui.dev/r/button.json",
         "https://matterui.dev/r/framed.json",
         "https://matterui.dev/r/icons.json",
@@ -8524,8 +8848,8 @@
       ],
       "docs": "Import Projects from components/matter-blocks/projects and render it inside your app's shell. The sample projects sit at the top of the file in the list's Project shape; give each one an href to make its row a link. See it live at https://matterui.dev/#projects.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.06",
+        "released": "2027-03-06",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8627,12 +8951,13 @@
       "title": "Resizable",
       "description": "Panels side by side or stacked, with a hairline between each two that follows the pointer one to one. Each panel keeps between its smallest and largest size, the arrow keys move the line, a double click puts it back, and autoSaveId keeps the layout.",
       "registryDependencies": [
-        "https://matterui.dev/r/matter.json"
+        "https://matterui.dev/r/matter.json",
+        "https://matterui.dev/r/motion.json"
       ],
       "docs": "Import ResizablePanelGroup, ResizablePanel and ResizableHandle from components/matter/resizable, as shadcn's resizable is written. Sizes are percents. On a phone, show one panel at a time instead.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.02.28",
+        "released": "2027-02-28",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8868,8 +9193,8 @@
       ],
       "docs": "Import Select from components/matter/select. Pass options as { value, label } and a label, because a placeholder is not a label.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -8914,11 +9239,10 @@
       "name": "settings",
       "type": "registry:block",
       "title": "Settings block",
-      "description": "An account's settings as one screen: the profile, the notifications and the appearance, Save and Cancel, and deleting the studio apart behind a slide to confirm. A failed save lists what to fix on top and takes focus, and a good one says so in the same place. Under Depth it is rows instead: grey section labels, the name of each setting in ink with its switch at the end, and Change and Delete that appear on hover or focus and open a dialog.",
+      "description": "An account's settings as one screen: the profile, the notifications and the appearance, Save and Cancel, and deleting the studio apart, behind a dialog that asks for its name. A failed save lists what to fix on top and takes focus, and a good one says so in the same place. Under Depth it is rows instead: grey section labels, the name of each setting in ink with its switch at the end, and Change and Delete that appear on hover or focus and open a dialog.",
       "registryDependencies": [
         "https://matterui.dev/r/matter.json",
         "https://matterui.dev/r/button.json",
-        "https://matterui.dev/r/confirm.json",
         "https://matterui.dev/r/dialog.json",
         "https://matterui.dev/r/form.json",
         "https://matterui.dev/r/framed.json",
@@ -8932,8 +9256,8 @@
       ],
       "docs": "Import Settings from components/matter-blocks/settings and render it inside your app's shell, with the Toaster mounted once near your root. The saved values sit at the top of the file, and useSave stands in for your request. See it live at https://matterui.dev/#settings.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9030,8 +9354,8 @@
       ],
       "docs": "Import SignIn from components/matter-blocks/sign-in and render it as a whole page. signIn at the top of the file stands in for your auth call; return your server's message the same way, and point the links at your routes. See it live at https://matterui.dev/#sign-in.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9048,7 +9372,8 @@
       "title": "Slider",
       "description": "A value on a range, such as an animation speed, or a span with two thumbs, such as builds that took 20s to 80s. A thin rail, a foreground range and round thumbs that follow the pointer one to one, with words for the two ends. The thumbs of a range never cross, and a form sends both values under one name.",
       "dependencies": [
-        "@radix-ui/react-slider"
+        "@radix-ui/react-slider",
+        "motion"
       ],
       "registryDependencies": [
         "https://matterui.dev/r/matter.json",
@@ -9056,8 +9381,8 @@
       ],
       "docs": "Import Slider, or RangeSlider for a span, from components/matter/slider. Give it a label, and minLabel and maxLabel to say which way is which. A range value is [from, to], and each thumb is named by the label and its end.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.10",
+        "released": "2027-03-10",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9080,6 +9405,11 @@
           "path": "registry/matter/ui/bodies/slider.heat.tsx",
           "type": "registry:ui",
           "target": "components/matter/bodies/slider.heat.tsx"
+        },
+        {
+          "path": "registry/matter/ui/bodies/slider.matte.tsx",
+          "type": "registry:ui",
+          "target": "components/matter/bodies/slider.matte.tsx"
         },
         {
           "path": "registry/matter/ui/bodies/slider.rack.tsx",
@@ -9129,8 +9459,8 @@
       ],
       "docs": "Import Sparkline from components/matter/sparkline. Pass a label and the values, oldest first. It fills its container's width, so give a table cell a wrapper with a width, and fix min and max so rows compare. Put the exact figure beside it. Stat takes one in its trend prop.",
       "meta": {
-        "version": "2027.02.05",
-        "released": "2027-02-05",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9228,8 +9558,8 @@
       ],
       "docs": "Import Stat and StatGroup from components/matter/stat. Write a unit into the figure with format (Intl.NumberFormat options), and say the direction in the change's words (\"Up 4 since 9:00\"). Put the tiles in a StatGroup: two across, four across from 40rem.",
       "meta": {
-        "version": "2027.01.29",
-        "released": "2027-01-29",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9271,8 +9601,8 @@
       ],
       "docs": "Import Empty, Skeleton, Loading and ErrorState from components/matter/states. Wrap Skeleton blocks in Loading, so a screen reader hears what is loading once.",
       "meta": {
-        "version": "2027.01.20",
-        "released": "2027-01-20",
+        "version": "2027.03.06",
+        "released": "2027-03-06",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9350,8 +9680,8 @@
       ],
       "docs": "Import Switch from components/matter/switch. Give it a label. Use align=\"end\" in a settings list so the switches line up at the row's end.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.10",
+        "released": "2027-03-10",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -9710,8 +10040,8 @@
       ],
       "docs": "Import TokenInput from components/matter/token-input. Give it a label and hold the values in state with value and onValueChange, or pass a defaultValue. Add validate to mark a value that is wrong and say why (check with the same function before you send), max to cap the list, and name to post every value with a form.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md"
       },
       "files": [
@@ -10207,8 +10537,8 @@
       ],
       "docs": "Import VariantsDemo from components/matter/examples/button-demo, or read it for how @matter/button is used. Import Button from components/matter/button. Primary is the one accent fill in a view. An icon-only button needs an aria-label.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/button"
       },
@@ -10217,6 +10547,31 @@
           "path": "registry/matter/examples/button-demo.tsx",
           "type": "registry:example",
           "target": "components/matter/examples/button-demo.tsx"
+        }
+      ]
+    },
+    {
+      "name": "add-row-demo",
+      "type": "registry:example",
+      "title": "Add row example",
+      "description": "A working add row: FirstRowDemo, the first demo on its page (https://matterui.dev/#add-row). It installs the components it uses.",
+      "registryDependencies": [
+        "https://matterui.dev/r/matter.json",
+        "https://matterui.dev/r/add-row.json",
+        "https://matterui.dev/r/list.json"
+      ],
+      "docs": "Import FirstRowDemo from components/matter/examples/add-row-demo, or read it for how @matter/add-row is used. Import AddRow from components/matter/add-row. It is an <li>: put it in a <ul> or in List as its child. Pass label, first, empty, hint and onAdd(name); return a sentence from onAdd to refuse a name. Where a name is not enough, use Empty.",
+      "meta": {
+        "version": "2027.03.06",
+        "released": "2027-03-06",
+        "changelog": "https://matterui.dev/changelog.md",
+        "example": "@matter/add-row"
+      },
+      "files": [
+        {
+          "path": "registry/matter/examples/add-row-demo.tsx",
+          "type": "registry:example",
+          "target": "components/matter/examples/add-row-demo.tsx"
         }
       ]
     },
@@ -10231,8 +10586,8 @@
       ],
       "docs": "Import SignInDemo from components/matter/examples/code-input-demo, or read it for how @matter/code-input is used. Import CodeInput from components/matter/code-input. Give it a label that says where the code went, and check the code in onComplete: return or resolve to a string that says what is wrong, or true when it worked.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/code-input"
       },
@@ -10257,8 +10612,8 @@
       ],
       "docs": "Import NewProjectDemo from components/matter/examples/combobox-demo, or read it for how @matter/combobox is used. Import Combobox from components/matter/combobox. Give it a label and options as { value, label, disabled?, group? } or groups of { label, options }, and hold the value in state with value and onValueChange: a string (\"\" for none), or an array with multiple. Pass name to post the value with a form. Without a visible label pass aria-label; for an error set aria-invalid and link your message with aria-describedby. It imports Tag.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/combobox"
       },
@@ -10283,8 +10638,8 @@
       ],
       "docs": "Import LaunchDateDemo from components/matter/examples/date-picker-demo, or read it for how @matter/date-picker is used. Import DatePicker and Calendar from components/matter/date-picker, plus getToday, addDays, getWeekday and parseDay for dates as YYYY-MM-DD strings. Values are YYYY-MM-DD strings, or { start, end } with mode=\"range\". DatePicker takes label, value, onValueChange, mode and range; range is { min, max, isDisabled, presets }, and a preset is { label, value }. Pass name for a form (a range sends name-start and name-end), and your own error through aria-invalid and aria-describedby.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/date-picker"
       },
@@ -10306,8 +10661,8 @@
       ],
       "docs": "Import InvoicesDemo from components/matter/examples/file-drop-demo, or read it for how @matter/file-drop is used. Import FileDrop, FileList and FileRow from components/matter/file-drop. Give FileDrop a label, accept and maxSize; it writes its own words and hands the files that passed to onFiles. You upload them and render a FileRow for each, with file ({ name, size }), progress and error.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/file-drop"
       },
@@ -10329,8 +10684,8 @@
       ],
       "docs": "Import StatesDemo from components/matter/examples/input-demo, or read it for how @matter/input is used. Import TextField, Input and Textarea from components/matter/input. TextField wires the label, hint and error for you, and a bare Input needs an aria-label. Text is 16px on touch screens.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/input"
       },
@@ -10353,8 +10708,8 @@
       ],
       "docs": "Import SeatsDemo from components/matter/examples/number-field-demo, or read it for how @matter/number-field is used. Import NumberField from components/matter/number-field. Pass a label, a unit and range { min, max, step }; hold the value with value and onValueChange. The value is a number, or null when empty. A field with no visible label takes aria-label.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/number-field"
       },
@@ -10379,8 +10734,8 @@
       ],
       "docs": "Import AccountFormDemo from components/matter/examples/select-demo, or read it for how @matter/select is used. Import Select from components/matter/select. Pass options as { value, label } and a label, because a placeholder is not a label.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/select"
       },
@@ -10402,8 +10757,8 @@
       ],
       "docs": "Import ReportDemo from components/matter/examples/token-input-demo, or read it for how @matter/token-input is used. Import TokenInput from components/matter/token-input. Give it a label and hold the values in state with value and onValueChange, or pass a defaultValue. Add validate to mark a value that is wrong and say why (check with the same function before you send), max to cap the list, and name to post every value with a form.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/token-input"
       },
@@ -10450,8 +10805,8 @@
       ],
       "docs": "Import BrandColorDemo from components/matter/examples/color-picker-demo, or read it for how @matter/color-picker is used. Import ColorPicker and ColorPanel from components/matter/color-picker, plus describeColor and getContrastInk. Both take label, value, onValueChange and swatches ({ label, value }); values are six-digit lowercase hex strings with the hash. ColorPicker's value may be null for none, and name sends it with a form. Write an error yourself and link it with aria-invalid and aria-describedby. Use getContrastInk for text drawn on the picked color.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/color-picker"
       },
@@ -10467,16 +10822,16 @@
       "name": "confirm-demo",
       "type": "registry:example",
       "title": "Confirm example",
-      "description": "A working confirm: DeleteProjectDemo, the first demo on its page (https://matterui.dev/#confirm). It installs the components it uses.",
+      "description": "A working confirm: PublishProjectDemo, the first demo on its page (https://matterui.dev/#confirm). It installs the components it uses.",
       "registryDependencies": [
         "https://matterui.dev/r/matter.json",
         "https://matterui.dev/r/button.json",
         "https://matterui.dev/r/confirm.json"
       ],
-      "docs": "Import DeleteProjectDemo from components/matter/examples/confirm-demo, or read it for how @matter/confirm is used. Import Confirm from components/matter/confirm. Give it a label that says what happens (\"Slide to delete Atelier Nord\"), and onConfirm, which runs once, and method=\"hold\" for a button held until it fills instead of a track to slide. Remount it with a new key to ask again. Use it for what cannot be undone; anything that can be undone should just happen, with Undo in a toast.",
+      "docs": "Import PublishProjectDemo from components/matter/examples/confirm-demo, or read it for how @matter/confirm is used. Import Confirm from components/matter/confirm. Give it a label that says what happens (\"Slide to publish Atelier Nord\"), and onConfirm, which runs once, and method=\"hold\" for a button held until it fills instead of a track to slide. Remount it with a new key to ask again. Use it for a weighty action such as publish, send, accept, cancel a plan or update firmware, never to delete: a permanent delete asks for the thing's name in a Dialog, and anything that can be undone should just happen, with Undo in a toast.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/confirm"
       },
@@ -10572,8 +10927,8 @@
       ],
       "docs": "Import SpeedDemo from components/matter/examples/slider-demo, or read it for how @matter/slider is used. Import Slider, or RangeSlider for a span, from components/matter/slider. Give it a label, and minLabel and maxLabel to say which way is which. A range value is [from, to], and each thumb is named by the label and its end.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.10",
+        "released": "2027-03-10",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/slider"
       },
@@ -10626,8 +10981,8 @@
       ],
       "docs": "Import SettingsListDemo from components/matter/examples/switch-demo, or read it for how @matter/switch is used. Import Switch from components/matter/switch. Give it a label. Use align=\"end\" in a settings list so the switches line up at the row's end.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.10",
+        "released": "2027-03-10",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/switch"
       },
@@ -10775,10 +11130,10 @@
         "https://matterui.dev/r/spring-editor.json",
         "https://matterui.dev/r/switch.json"
       ],
-      "docs": "Import ToastInspectorDemo from components/matter/examples/inspector-demo, or read it for how @matter/inspector is used. Import Inspector and InspectorGroup from components/matter/inspector. Hold every value in one object and pass it as value with onValueChange, then put a Slider, a Switch, a Spring editor or a Curve editor in each InspectorGroup. Add defaultValue for Reset, presets and storageKey for versions, checks for the rules and tokens for Copy tokens.",
+      "docs": "Import ToastInspectorDemo from components/matter/examples/inspector-demo, or read it for how @matter/inspector is used. Import Inspector and InspectorGroup from components/matter/inspector. Hold every value in one object and pass it as value with onValueChange, then put a Slider, a Switch, a Spring editor or a Curve editor in each InspectorGroup. Add defaultValue for Reset, presets and storageKey for versions, checks for the rules and tokens for Copy tokens. Mount the Toaster once near your root, so deleting a version offers Undo.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/inspector"
       },
@@ -11052,7 +11407,9 @@
       "registryDependencies": [
         "https://matterui.dev/r/matter.json",
         "https://matterui.dev/r/button.json",
+        "https://matterui.dev/r/dialog.json",
         "https://matterui.dev/r/icons.json",
+        "https://matterui.dev/r/input.json",
         "https://matterui.dev/r/menu.json"
       ],
       "docs": "Import ProjectMenu from components/matter/examples/menu-demo, or read it for how @matter/menu is used. Import Menu and MenuItem from components/matter/menu. Its submenus are solid, never glass on glass.",
@@ -11108,8 +11465,8 @@
       ],
       "docs": "Import PublishDemo from components/matter/examples/dialog-demo, or read it for how @matter/dialog is used. Import Dialog from components/matter/dialog. Keep open in state and set it from your button; put a Cancel and the confirm in actions, both at size md.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.09",
+        "released": "2027-03-09",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/dialog"
       },
@@ -11304,8 +11661,8 @@
       ],
       "docs": "Import ClientCardsDemo from components/matter/examples/card-demo, or read it for how @matter/card is used. Import Card, CardCover, CardBody, CardTitle, CardDescription and CardLink from components/matter/card. Put CardLink around the title to make the card a link. Anything else you can press inside it needs relative.",
       "meta": {
-        "version": "2027.01.07",
-        "released": "2027-01-07",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/card"
       },
@@ -11328,8 +11685,8 @@
       ],
       "docs": "Import UploadDemo from components/matter/examples/progress-demo, or read it for how @matter/progress is used. Import Progress from components/matter/progress. Pass a label, a value and a max, and format((value, max) => string) to say it as \"3.2 of 8 MB\". Leave value out while it is not known. A quantity that does not move while you watch is a Meter.",
       "meta": {
-        "version": "2027.02.05",
-        "released": "2027-02-05",
+        "version": "2027.03.10",
+        "released": "2027-03-10",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/progress"
       },
@@ -11353,8 +11710,8 @@
       ],
       "docs": "Import SplitDemo from components/matter/examples/resizable-demo, or read it for how @matter/resizable is used. Import ResizablePanelGroup, ResizablePanel and ResizableHandle from components/matter/resizable, as shadcn's resizable is written. Sizes are percents. On a phone, show one panel at a time instead.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.02.28",
+        "released": "2027-02-28",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/resizable"
       },
@@ -11591,8 +11948,8 @@
       ],
       "docs": "Import CreditsDemo from components/matter/examples/gauge-demo, or read it for how @matter/gauge is used. Import Gauge from components/matter/gauge. Pass a label, a value, a max and a value text (what a screen reader hears); add a figure, a caption or a hue. It scales down to its container.",
       "meta": {
-        "version": "2026.12.18.2",
-        "released": "2026-12-18",
+        "version": "2027.03.05",
+        "released": "2027-03-05",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/gauge"
       },
@@ -11708,8 +12065,8 @@
       ],
       "docs": "Import BesideAFigureDemo from components/matter/examples/sparkline-demo, or read it for how @matter/sparkline is used. Import Sparkline from components/matter/sparkline. Pass a label and the values, oldest first. It fills its container's width, so give a table cell a wrapper with a width, and fix min and max so rows compare. Put the exact figure beside it. Stat takes one in its trend prop.",
       "meta": {
-        "version": "2027.02.05",
-        "released": "2027-02-05",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/sparkline"
       },
@@ -11781,8 +12138,8 @@
       ],
       "docs": "Import BuildTimeDemo from components/matter/examples/chart-demo, or read it for how @matter/chart is used. Import Chart, BarChart, StackedBarChart and Meter from components/matter/chart. Pass a label, the category labels and series of { name, values }, and format((value) => string) to say a value in your unit. Chart takes baseline for a line that lives far from zero. The chart measures its container, so give it a width. Every chart ships a hidden table and a summary for screen readers.",
       "meta": {
-        "version": "2027.02.05",
-        "released": "2027-02-05",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/chart"
       },
@@ -11848,10 +12205,10 @@
       "registryDependencies": [
         "https://matterui.dev/r/env-switch.json"
       ],
-      "docs": "Import HarborEnvDemo from components/matter/examples/env-switch-demo, or read it for how @matter/env-switch is used. Uses Press's default warm-stone materials. Select an environment to update the host, region, latency and cut-in load slot.",
+      "docs": "Import HarborEnvDemo from components/matter/examples/env-switch-demo, or read it for how @matter/env-switch is used. Uses Press's default mist blue materials. Select an environment to update the host, region, latency and cut-in load slot.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/env-switch"
       },
@@ -11897,12 +12254,13 @@
       "registryDependencies": [
         "https://matterui.dev/r/button.json",
         "https://matterui.dev/r/form.json",
-        "https://matterui.dev/r/input.json"
+        "https://matterui.dev/r/input.json",
+        "https://matterui.dev/r/motion.json"
       ],
       "docs": "Import ShippingDemo from components/matter/examples/form-demo, or read it for how @matter/form is used. Import Form, FormSection, Fieldset and FormActions from components/matter/form. Form's onSubmit gets the FormData and returns the problems ({ id, message }), the words that say it worked, or nothing, now or as a promise. Keep the problems in state and pass each field its error. The fields come from input, select, checkbox, switch and slider.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.08",
+        "released": "2027-03-08",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/form"
       },
@@ -12068,8 +12426,8 @@
       ],
       "docs": "Import StudioStatsDemo from components/matter/examples/stat-demo, or read it for how @matter/stat is used. Import Stat and StatGroup from components/matter/stat. Write a unit into the figure with format (Intl.NumberFormat options), and say the direction in the change's words (\"Up 4 since 9:00\"). Put the tiles in a StatGroup: two across, four across from 40rem.",
       "meta": {
-        "version": "2027.01.29",
-        "released": "2027-01-29",
+        "version": "2027.03.04",
+        "released": "2027-03-04",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/stat"
       },
@@ -12095,8 +12453,8 @@
       ],
       "docs": "Import EmptyDemo from components/matter/examples/states-demo, or read it for how @matter/states is used. Import Empty, Skeleton, Loading and ErrorState from components/matter/states. Wrap Skeleton blocks in Loading, so a screen reader hears what is loading once.",
       "meta": {
-        "version": "2027.01.20",
-        "released": "2027-01-20",
+        "version": "2027.03.06",
+        "released": "2027-03-06",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/states"
       },
@@ -12264,8 +12622,8 @@
       ],
       "docs": "Import StudioDemo from components/matter/examples/composer-demo, or read it for how @matter/composer is used. Import Composer (and FileChip) from components/matter/composer. Pass onSend, streaming and onStop: the field clears after a send, and Send becomes Stop while streaming is true. The text area's own attributes (value, onChange, placeholder, disabled, aria-label) pass through. files draws the context chips (give a file onRemove to make its chip removable) and tools holds a model Select or ghost Button at sm. In Depth and Matte Cmd+Enter sends and Enter adds a line; on a touch screen Return adds a line and Send sends by itself. Keep the composer above the keyboard with useVisibleScreen.",
       "meta": {
-        "version": "2027.02.24",
-        "released": "2027-02-24",
+        "version": "2027.03.05",
+        "released": "2027-03-05",
         "changelog": "https://matterui.dev/changelog.md",
         "example": "@matter/composer"
       },

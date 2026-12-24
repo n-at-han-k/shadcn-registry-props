@@ -453,7 +453,7 @@
       "name": "focus-lost",
       "type": "registry:lib",
       "title": "Focus lost",
-      "description": "Whether focus fell from a control a change removed, hid or turned off, so a part hands it to what took its place.",
+      "description": "Whether focus fell from a control a change removed, hid or turned off, so a part hands it to what took its place, and a hook that does so for a button that goes once its action works.",
       "dependencies": [],
       "files": [
         {
@@ -1078,13 +1078,46 @@
       "registryDependencies": [
         "https://kinoui.com/r/combobox.json",
         "https://kinoui.com/r/input-group.json",
-        "https://kinoui.com/r/filter-list.json"
+        "https://kinoui.com/r/filter-list.json",
+        "https://kinoui.com/r/match-score.json"
       ],
       "files": [
         {
           "path": "registry/lib/addon-picker.tsx",
           "type": "registry:lib",
           "target": "@lib/addon-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "match-score",
+      "type": "registry:lib",
+      "title": "Match score",
+      "description": "How well a text matches what was typed: all of it, its start, the start of a word in it, or only letters inside one.",
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/match-score.ts",
+          "type": "registry:lib",
+          "target": "@lib/match-score.ts"
+        }
+      ]
+    },
+    {
+      "name": "segmented-typing",
+      "type": "registry:lib",
+      "title": "Segmented typing",
+      "description": "What Date input and Time input add to typing and pasting: a short year read in full, and a date or a time pasted in the ways people write them.",
+      "registryDependencies": [
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/segmented-typing.ts",
+          "type": "registry:lib",
+          "target": "@lib/segmented-typing.ts"
         }
       ]
     },
@@ -1186,7 +1219,7 @@
       "name": "chart-colour",
       "type": "registry:lib",
       "title": "Chart colour",
-      "description": "The chart colour for a series or a share by its place, which the charts and anything that colours shares the same way, such as the Allocation, share.",
+      "description": "The chart colour for a series or a share by its place, which the charts and anything that colours shares the same way, such as the Allocation, share, and the variable each series’ colour is kept in.",
       "dependencies": [],
       "registryDependencies": [],
       "files": [
@@ -1654,6 +1687,38 @@
       ]
     },
     {
+      "name": "hold-drag",
+      "type": "registry:lib",
+      "title": "Hold to drag",
+      "description": "A finger held still on something picks it up to drag, so it never blocks the page’s scroll: the Sortable list’s items, and the Kanban’s cards.",
+      "dependencies": [
+        "@ui-sdk/core"
+      ],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/hold-drag.ts",
+          "type": "registry:lib",
+          "target": "@lib/hold-drag.ts"
+        }
+      ]
+    },
+    {
+      "name": "touch-hold",
+      "type": "registry:lib",
+      "title": "Touch hold",
+      "description": "A finger’s press on a control that slides sideways waits until it moves sideways or lifts, so a swipe up or down that starts there scrolls the page: the Slider’s track, and the Image cropper’s zoom.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/touch-hold.ts",
+          "type": "registry:lib",
+          "target": "@lib/touch-hold.ts"
+        }
+      ]
+    },
+    {
       "name": "canvas",
       "type": "registry:lib",
       "title": "Canvas",
@@ -1848,7 +1913,7 @@
       "name": "chart-core",
       "type": "registry:lib",
       "title": "Chart core",
-      "description": "What every family of charts shares beside the chart root (how a chart loads, plays its entrance and keeps what leaves, picking, `activeIndex`, its parts, its axes and its words), the still chart with nothing to browse, such as a meter, and the families on it. The cartesian family: the stops along x and the ones leaving, the frame the cartesian model fits, what its parts declare, and the reader that tells the root how the pointer and the keys reach the stops, every series at once, one at a time, or points placed by both values. The family of charts whose stops are a list, such as a donut’s slices, with its reader. The readers of the tree, flow and grid families, for the Treemap, the Sankey and the Heatmap.",
+      "description": "What every family of charts shares beside the chart root (how a chart loads, plays its entrance and keeps what leaves, picking, `activeIndex`, its parts, its axes and its words), the still chart with nothing to browse, such as a meter, and the families on it. The cartesian family: the stops along x and the ones leaving, the frame the cartesian model fits, what its parts declare and say of its dates, and the reader that tells the root how the pointer and the keys reach the stops, every series at once, one at a time, or points placed by both values. The family of charts whose stops are a list, such as a donut’s slices, with its reader. The readers of the tree, flow and grid families, for the Treemap, the Sankey and the Heatmap.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/announce.json",
@@ -1878,6 +1943,11 @@
           "path": "registry/lib/chart-cartesian.tsx",
           "type": "registry:lib",
           "target": "@lib/chart-cartesian.tsx"
+        },
+        {
+          "path": "registry/lib/chart-notes.ts",
+          "type": "registry:lib",
+          "target": "@lib/chart-notes.ts"
         },
         {
           "path": "registry/lib/chart-range-layer.tsx",
@@ -2105,7 +2175,7 @@
       "name": "sort",
       "type": "registry:lib",
       "title": "Sort",
-      "description": "Lists put in a new order, and groups of lists whose items move between them, on ui-sdk’s reorder and transfer: a pointer drags a copy while the item shows as a slot, a finger holds an item to pick it up, the item glides from the copy into place, and each step is announced politely. The Sortable list is built on it.",
+      "description": "Lists put in a new order, and groups of lists whose items move between them, on ui-sdk’s reorder and transfer: a pointer drags a copy while the item shows as a slot, a finger holds an item to pick it up, the item glides from the copy into place, and each step is announced politely. The copy can lean into its move by its speed. The Sortable list is built on it.",
       "dependencies": [
         "@ui-sdk/core",
         "@ui-sdk/react"
@@ -2113,9 +2183,12 @@
       "registryDependencies": [
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/hold-drag.json",
+        "https://kinoui.com/r/motion-tokens.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/resize.json",
-        "https://kinoui.com/r/scroll.json"
+        "https://kinoui.com/r/scroll.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -2864,6 +2937,7 @@
         "https://kinoui.com/r/fold.json",
         "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/roomy.json",
         "https://kinoui.com/r/syntax.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -3323,6 +3397,7 @@
         "https://kinoui.com/r/consent.json",
         "https://kinoui.com/r/field.json",
         "https://kinoui.com/r/panel.json",
+        "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/switch.json",
         "https://kinoui.com/r/theme.json"
@@ -4519,6 +4594,7 @@
         "class-variance-authority"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/touch-hold.json",
         "https://kinoui.com/r/tooltip.json",
         "https://kinoui.com/r/track.json",
         "https://kinoui.com/r/number-format.json",
@@ -4574,12 +4650,14 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/field-control.json",
         "https://kinoui.com/r/client-value.json",
         "https://kinoui.com/r/collapsible.json",
         "https://kinoui.com/r/select.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/input-group.json",
         "https://kinoui.com/r/choice.json",
+        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/swatch.json",
         "https://kinoui.com/r/track.json",
         "https://kinoui.com/r/text-align.json",
@@ -4895,6 +4973,7 @@
       "registryDependencies": [
         "https://kinoui.com/r/filter-list.json",
         "https://kinoui.com/r/popup.json",
+        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/textarea.json"
       ],
       "files": [
@@ -4914,6 +4993,8 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/match-score.json",
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/filter-list.json",
         "https://kinoui.com/r/list-rows.json",
@@ -5015,6 +5096,7 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/touch-hold.json",
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/slider.json",
         "https://kinoui.com/r/spinner.json",
@@ -5174,6 +5256,8 @@
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/textarea.json",
         "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/cut.json",
+        "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -5194,6 +5278,8 @@
         "@ui-sdk/core"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/field-control.json",
+        "https://kinoui.com/r/number-format.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roll.json",
@@ -5244,6 +5330,8 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/segmented-typing.json",
         "https://kinoui.com/r/dates.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/segmented-input.json"
@@ -5265,6 +5353,8 @@
         "@ui-sdk/react"
       ],
       "registryDependencies": [
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/segmented-typing.json",
         "https://kinoui.com/r/dates.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/segmented-input.json"
@@ -5703,6 +5793,41 @@
       ]
     },
     {
+      "name": "chart-events",
+      "type": "registry:component",
+      "title": "Chart events",
+      "description": "A row of pins over a chart of dates, one for each launch, release or outage, each at its day. Pins that would touch join into one with a count, and each opens what happened, while the chart’s tooltip names it at its date.",
+      "dependencies": [
+        "@ui-sdk/react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-core.json",
+        "https://kinoui.com/r/chart-live.json",
+        "https://kinoui.com/r/chart-math.json",
+        "https://kinoui.com/r/chart-root.json",
+        "https://kinoui.com/r/dates.json",
+        "https://kinoui.com/r/element-size.json",
+        "https://kinoui.com/r/icon-tile.json",
+        "https://kinoui.com/r/item.json",
+        "https://kinoui.com/r/number-format.json",
+        "https://kinoui.com/r/popover.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/components/kino/chart-events.tsx",
+          "type": "registry:component",
+          "target": "@components/kino/chart-events.tsx"
+        },
+        {
+          "path": "registry/lib/chart-pins.ts",
+          "type": "registry:lib",
+          "target": "@lib/chart-pins.ts"
+        }
+      ]
+    },
+    {
       "name": "bump-chart",
       "type": "registry:component",
       "title": "Bump chart",
@@ -5945,6 +6070,7 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-colour.json",
         "https://kinoui.com/r/chart-core.json",
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/chart-flows.json",
@@ -9463,6 +9589,99 @@
       ]
     },
     {
+      "name": "chart-events-1",
+      "type": "registry:example",
+      "title": "Chart events: Launches, releases and an outage",
+      "description": "Each pin stands at its event’s date and opens what happened, with its line down the plot. An outage has an end, so it shades its days. The tooltip names the events of the day it is on.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-events.json",
+        "https://kinoui.com/r/line-chart.json",
+        "https://kinoui.com/r/segmented-control.json",
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/chart-events-1.tsx",
+          "type": "registry:component",
+          "target": "@components/chart-events-1.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-events-2",
+      "type": "registry:example",
+      "title": "Chart events: A busy calendar",
+      "description": "Pins that would touch join into one, with the kinds it holds and how many, and open as a list. A row with a link goes to it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/area-chart.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-events.json",
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/chart-events-2.tsx",
+          "type": "registry:component",
+          "target": "@components/chart-events-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-events-3",
+      "type": "registry:example",
+      "title": "Chart events: With a range",
+      "description": "The pins slide with the plot as the range moves, and group again for the dates in view once it is let go.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/bar-chart.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-events.json",
+        "https://kinoui.com/r/range-brush.json",
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/chart-events-3.tsx",
+          "type": "registry:component",
+          "target": "@components/chart-events-3.tsx"
+        }
+      ]
+    },
+    {
+      "name": "chart-events-4",
+      "type": "registry:example",
+      "title": "Chart events: On months",
+      "description": "On bars a pin stands over the bar its date falls in, and the tooltip gives the day: the offer of 31 August is August’s.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/bar-chart.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-events.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/chart-events-4.tsx",
+          "type": "registry:component",
+          "target": "@components/chart-events-4.tsx"
+        }
+      ]
+    },
+    {
       "name": "bar-list-1",
       "type": "registry:example",
       "title": "Bar list: New data",
@@ -10510,7 +10729,7 @@
       "name": "inline-edit-3",
       "type": "registry:example",
       "title": "Inline edit: Actions",
-      "description": "The actions variant shows a pencil at rest and Save and Cancel in the field, which stays open until the save is done.",
+      "description": "The actions variant shows a pencil under the pointer, or always on a touch screen, and Save and Cancel in the field, which stays open until the save is done.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/card.json",
@@ -11498,7 +11717,8 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/empty.json",
-        "https://kinoui.com/r/item.json"
+        "https://kinoui.com/r/item.json",
+        "https://kinoui.com/r/flow.json"
       ],
       "files": [
         {
@@ -11520,7 +11740,8 @@
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/empty.json",
-        "https://kinoui.com/r/item.json"
+        "https://kinoui.com/r/item.json",
+        "https://kinoui.com/r/flow.json"
       ],
       "files": [
         {
@@ -11543,7 +11764,8 @@
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/empty.json",
         "https://kinoui.com/r/item.json",
-        "https://kinoui.com/r/search-field.json"
+        "https://kinoui.com/r/search-field.json",
+        "https://kinoui.com/r/flow.json"
       ],
       "files": [
         {
@@ -11581,7 +11803,8 @@
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/field.json",
-        "https://kinoui.com/r/input.json"
+        "https://kinoui.com/r/input.json",
+        "https://kinoui.com/r/announce.json"
       ],
       "files": [
         {
@@ -11751,7 +11974,7 @@
       "name": "file-input-6",
       "type": "registry:example",
       "title": "File input: Rejected files",
-      "description": "onReject gets each file that wasn’t added with its reason, type, size, count or duplicate, so you write what the person reads.",
+      "description": "onReject gets each file that wasn’t added with its reasons, such as file-type, file-too-large, too-many-files or duplicate, so you write what the person reads.",
       "dependencies": [
         "lucide-react"
       ],
@@ -14273,7 +14496,7 @@
       "name": "money-input-3",
       "type": "registry:example",
       "title": "Money input: Min and max",
-      "description": "Steps stop at max, and an amount typed past it goes down to it when the field is left. Shift with an arrow key steps by largeStep, here $100.",
+      "description": "Steps stop at max, and an amount typed past it counts as max at once, which the field shows when it is left. Shift with an arrow key steps by largeStep, here $100.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
@@ -14561,7 +14784,7 @@
       "name": "password-strength-2",
       "type": "registry:example",
       "title": "Password strength: Levels",
-      "description": "Weak, Fair, Good and Strong, from estimatePasswordScore. Length counts most, and capitals or symbols earn nothing on their own. Weak warns in red below the notch, Fair is amber, and Good and Strong are green. It is a light estimate with no dictionary: a name and a year (“Michelle1990!”) can still read Strong.",
+      "description": "Weak, Fair, Good and Strong, from estimatePasswordScore. Length counts most, and capitals or symbols earn nothing on their own. Weak warns in red below the notch, Fair is amber, and Good and Strong are green. It is a light estimate that knows the most common words, names and months, not a whole dictionary.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/password-strength.json"
@@ -14578,7 +14801,7 @@
       "name": "password-strength-3",
       "type": "registry:example",
       "title": "Password strength: Without rules",
-      "description": "Leave out rules for the bar and the word alone. For a score that knows names, places and words, pass zxcvbn-ts’s through score.",
+      "description": "Leave out rules for the bar and the word alone. For a score from whole dictionaries of names, places and words, pass zxcvbn-ts’s through score.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/field.json",
@@ -14659,7 +14882,7 @@
       "name": "phone-input-4",
       "type": "registry:example",
       "title": "Phone input: Countries",
-      "description": "Offer only the countries you serve with countries.",
+      "description": "Offer only the countries you serve with countries. A number from any other is turned down.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/field.json",
@@ -15421,7 +15644,7 @@
       "name": "scroll-area-3",
       "type": "registry:example",
       "title": "Scroll area: Both ways",
-      "description": "Content larger both ways scrolls both ways, with a bar on each side and every edge fading.",
+      "description": "Content larger both ways scrolls both ways, with a bar on each side.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/card.json",
@@ -16609,9 +16832,13 @@
       "type": "registry:example",
       "title": "Table: Sub-rows",
       "description": "Each team holds its people as rows of its own, indented and sorted with it; a search opens the teams whose people match.",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
+        "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/empty.json",
         "https://kinoui.com/r/search-field.json",
         "https://kinoui.com/r/table.json",
         "https://kinoui.com/r/table-data.json"
@@ -19008,14 +19235,12 @@
       "title": "Settings page: Account",
       "description": "A person’s profile, preferences and notifications in one form. Change anything in any section and the Save bar rises; Save sends them all. An email at taken.com is turned down by the server, and brings Profile back from any section.",
       "dependencies": [
-        "@ui-sdk/react",
         "lucide-react"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/confirm-button.json",
         "https://kinoui.com/r/input.json",
         "https://kinoui.com/r/input-group.json",
-        "https://kinoui.com/r/preferences.json",
         "https://kinoui.com/r/segmented-control.json",
         "https://kinoui.com/r/select.json",
         "https://kinoui.com/r/settings-page.json",
