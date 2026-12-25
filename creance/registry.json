@@ -1289,7 +1289,7 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "One clear main action. Pressed, its disc opens, works, and shows how it went.",
+      "description": "One clear main action, which gives way where you press it. Its disc reaches for the label, fills the button, and shows how it went.",
       "categories": [
         "atom",
         "actions"
@@ -1314,7 +1314,7 @@
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
-      "description": "A real checkbox whose tick is drawn, not swapped.",
+      "description": "A real checkbox. The colour floods in from where you press, the tick is drawn, and what is done can be crossed out.",
       "categories": [
         "atom",
         "forms"
@@ -1441,7 +1441,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "A text field. A blue line runs along its edge when you step in.",
+      "description": "A text field that lights up from where you press it. Its caret glides instead of jumping.",
       "categories": [
         "atom",
         "forms"
@@ -1466,7 +1466,7 @@
       "name": "kbd",
       "type": "registry:ui",
       "title": "Kbd",
-      "description": "A key you could almost press.",
+      "description": "Press one on your keyboard, and it goes down here too.",
       "categories": [
         "atom",
         "data-display"
@@ -1484,6 +1484,11 @@
           "path": "kbd/Kbd.tsx",
           "type": "registry:ui",
           "target": "@components/creance/kbd/Kbd.tsx"
+        },
+        {
+          "path": "kbd/keys.ts",
+          "type": "registry:ui",
+          "target": "@components/creance/kbd/keys.ts"
         }
       ]
     },
@@ -1541,7 +1546,7 @@
       "name": "progress-bar",
       "type": "registry:ui",
       "title": "ProgressBar",
-      "description": "Progress toward a known total.",
+      "description": "Progress toward a total, or a sign of life while there is none.",
       "categories": [
         "atom",
         "data-display"
@@ -1612,7 +1617,7 @@
       "name": "select",
       "type": "registry:ui",
       "title": "Select",
-      "description": "The native menu, drawn like the rest. Phones show their own picker.",
+      "description": "A select whose answer rolls into place. The same menu on every phone and in every browser, and a long list can be searched.",
       "categories": [
         "atom",
         "forms"
@@ -1623,9 +1628,19 @@
       ],
       "files": [
         {
+          "path": "select/Select.css",
+          "type": "registry:file",
+          "target": "@components/creance/select/Select.css"
+        },
+        {
           "path": "select/Select.tsx",
           "type": "registry:ui",
           "target": "@components/creance/select/Select.tsx"
+        },
+        {
+          "path": "select/SelectMenu.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/select/SelectMenu.tsx"
         }
       ]
     },
@@ -1633,7 +1648,7 @@
       "name": "separator",
       "type": "registry:ui",
       "title": "Separator",
-      "description": "A hairline between groups.",
+      "description": "A hairline between groups. Run the pointer across this one: it is a string.",
       "categories": [
         "atom",
         "data-display"
@@ -1642,6 +1657,11 @@
         "https://creance.pages.dev/r/creance-base.json"
       ],
       "files": [
+        {
+          "path": "separator/PluckedLine.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/separator/PluckedLine.tsx"
+        },
         {
           "path": "separator/Separator.css",
           "type": "registry:file",
@@ -1783,7 +1803,7 @@
       "name": "switch",
       "type": "registry:ui",
       "title": "Switch",
-      "description": "A setting that applies the moment you flip it.",
+      "description": "A setting that applies the moment you flip it. Press the knob or drag it.",
       "categories": [
         "atom",
         "forms"
@@ -1793,6 +1813,11 @@
         "https://creance.pages.dev/r/creance-base.json"
       ],
       "files": [
+        {
+          "path": "switch/Switch.css",
+          "type": "registry:file",
+          "target": "@components/creance/switch/Switch.css"
+        },
         {
           "path": "switch/Switch.tsx",
           "type": "registry:ui",
@@ -1850,7 +1875,7 @@
       "name": "tooltip",
       "type": "registry:ui",
       "title": "Tooltip",
-      "description": "A few extra words on hover and keyboard focus.",
+      "description": "A few extra words on hover and keyboard focus. Move along the row, and it comes with you.",
       "categories": [
         "atom",
         "overlays"
@@ -1871,6 +1896,11 @@
           "path": "tooltip/Tooltip.tsx",
           "type": "registry:ui",
           "target": "@components/creance/tooltip/Tooltip.tsx"
+        },
+        {
+          "path": "tooltip/trail.ts",
+          "type": "registry:ui",
+          "target": "@components/creance/tooltip/trail.ts"
         }
       ]
     },
@@ -5942,6 +5972,404 @@
       ]
     },
     {
+      "name": "agent-flow",
+      "type": "registry:ui",
+      "title": "AgentFlow",
+      "description": "The graph an agent runs through. Light runs along each edge as it is taken.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "agent-flow/AgentFlow.css",
+          "type": "registry:file",
+          "target": "@components/creance/agent-flow/AgentFlow.css"
+        },
+        {
+          "path": "agent-flow/AgentFlow.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/agent-flow/AgentFlow.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-terminal",
+      "type": "registry:ui",
+      "title": "AgentTerminal",
+      "description": "The terminal an agent works in. Output streams in, and a finished command folds up into one line with its result.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json"
+      ],
+      "files": [
+        {
+          "path": "agent-terminal/AgentTerminal.css",
+          "type": "registry:file",
+          "target": "@components/creance/agent-terminal/AgentTerminal.css"
+        },
+        {
+          "path": "agent-terminal/AgentTerminal.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/agent-terminal/AgentTerminal.tsx"
+        }
+      ]
+    },
+    {
+      "name": "agent-tree",
+      "type": "registry:ui",
+      "title": "AgentTree",
+      "description": "An agent and the helpers it sent out, with what each of them brought back.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "agent-tree/AgentTree.css",
+          "type": "registry:file",
+          "target": "@components/creance/agent-tree/AgentTree.css"
+        },
+        {
+          "path": "agent-tree/AgentTree.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/agent-tree/AgentTree.tsx"
+        }
+      ]
+    },
+    {
+      "name": "eval-scores",
+      "type": "registry:ui",
+      "title": "EvalScores",
+      "description": "Every test score of an agent on one scale, a line for each kind of test, with the pass mark through them all.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/rolling-number.json"
+      ],
+      "files": [
+        {
+          "path": "eval-scores/EvalScores.css",
+          "type": "registry:file",
+          "target": "@components/creance/eval-scores/EvalScores.css"
+        },
+        {
+          "path": "eval-scores/EvalScores.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/eval-scores/EvalScores.tsx"
+        }
+      ]
+    },
+    {
+      "name": "hook-trace",
+      "type": "registry:ui",
+      "title": "HookTrace",
+      "description": "What your hooks did to a tool call before it ran. A change is written into the call itself; a stop ends the line.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "hook-trace/HookTrace.css",
+          "type": "registry:file",
+          "target": "@components/creance/hook-trace/HookTrace.css"
+        },
+        {
+          "path": "hook-trace/HookTrace.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/hook-trace/HookTrace.tsx"
+        }
+      ]
+    },
+    {
+      "name": "mcp-servers",
+      "type": "registry:ui",
+      "title": "McpServers",
+      "description": "The MCP servers an agent works with. Connect one and its tools unfold; the tool in use lights up.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/creance-object.json"
+      ],
+      "files": [
+        {
+          "path": "mcp-servers/McpServers.css",
+          "type": "registry:file",
+          "target": "@components/creance/mcp-servers/McpServers.css"
+        },
+        {
+          "path": "mcp-servers/McpServers.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/mcp-servers/McpServers.tsx"
+        }
+      ]
+    },
+    {
+      "name": "model-router",
+      "type": "registry:ui",
+      "title": "ModelRouter",
+      "description": "Which model answered what, and which one stepped in when another failed.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "model-router/ModelRouter.css",
+          "type": "registry:file",
+          "target": "@components/creance/model-router/ModelRouter.css"
+        },
+        {
+          "path": "model-router/ModelRouter.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/model-router/ModelRouter.tsx"
+        }
+      ]
+    },
+    {
+      "name": "prompt-cache",
+      "type": "registry:ui",
+      "title": "PromptCache",
+      "description": "How much of each prompt was reused, and which change broke the cache.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/rolling-number.json"
+      ],
+      "files": [
+        {
+          "path": "prompt-cache/PromptCache.css",
+          "type": "registry:file",
+          "target": "@components/creance/prompt-cache/PromptCache.css"
+        },
+        {
+          "path": "prompt-cache/PromptCache.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/prompt-cache/PromptCache.tsx"
+        }
+      ]
+    },
+    {
+      "name": "rerank-list",
+      "type": "registry:ui",
+      "title": "RerankList",
+      "description": "Search results travel to their new rank. Drag the line to send the model more.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/creance-object.json",
+        "https://creance.pages.dev/r/rolling-number.json"
+      ],
+      "files": [
+        {
+          "path": "rerank-list/RerankList.css",
+          "type": "registry:file",
+          "target": "@components/creance/rerank-list/RerankList.css"
+        },
+        {
+          "path": "rerank-list/RerankList.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/rerank-list/RerankList.tsx"
+        }
+      ]
+    },
+    {
+      "name": "run-waterfall",
+      "type": "registry:ui",
+      "title": "RunWaterfall",
+      "description": "Two runs of one job on one time scale, step by step, with the time won or lost at the end of each line.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "run-waterfall/RunWaterfall.css",
+          "type": "registry:file",
+          "target": "@components/creance/run-waterfall/RunWaterfall.css"
+        },
+        {
+          "path": "run-waterfall/RunWaterfall.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/run-waterfall/RunWaterfall.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sandbox",
+      "type": "registry:ui",
+      "title": "Sandbox",
+      "description": "What an agent can get to from its sandbox. A request travels along its line and arrives, or is stopped at the edge.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/creance-object.json"
+      ],
+      "files": [
+        {
+          "path": "sandbox/Sandbox.css",
+          "type": "registry:file",
+          "target": "@components/creance/sandbox/Sandbox.css"
+        },
+        {
+          "path": "sandbox/Sandbox.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/sandbox/Sandbox.tsx"
+        }
+      ]
+    },
+    {
+      "name": "structured-output",
+      "type": "registry:ui",
+      "title": "StructuredOutput",
+      "description": "A model’s JSON, checked against its schema while it is still being written.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "structured-output/StructuredOutput.css",
+          "type": "registry:file",
+          "target": "@components/creance/structured-output/StructuredOutput.css"
+        },
+        {
+          "path": "structured-output/StructuredOutput.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/structured-output/StructuredOutput.tsx"
+        }
+      ]
+    },
+    {
+      "name": "turn-track",
+      "type": "registry:ui",
+      "title": "TurnTrack",
+      "description": "The agent’s loop, one bar a turn, on a track as long as its limit. A bracket marks where it repeats itself.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/rolling-number.json"
+      ],
+      "files": [
+        {
+          "path": "turn-track/TurnTrack.css",
+          "type": "registry:file",
+          "target": "@components/creance/turn-track/TurnTrack.css"
+        },
+        {
+          "path": "turn-track/TurnTrack.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/turn-track/TurnTrack.tsx"
+        }
+      ]
+    },
+    {
+      "name": "work-queue",
+      "type": "registry:ui",
+      "title": "WorkQueue",
+      "description": "Jobs move into a free slot, leave with a tick, or go back in line to try again.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json",
+        "https://creance.pages.dev/r/creance-object.json",
+        "https://creance.pages.dev/r/rolling-number.json"
+      ],
+      "files": [
+        {
+          "path": "work-queue/WorkQueue.css",
+          "type": "registry:file",
+          "target": "@components/creance/work-queue/WorkQueue.css"
+        },
+        {
+          "path": "work-queue/WorkQueue.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/work-queue/WorkQueue.tsx"
+        }
+      ]
+    },
+    {
+      "name": "worktree-graph",
+      "type": "registry:ui",
+      "title": "WorktreeGraph",
+      "description": "Agents on branches of one repository, drawn commit by commit as they work.",
+      "categories": [
+        "organism",
+        "agent"
+      ],
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json",
+        "https://creance.pages.dev/r/creance-harness.json"
+      ],
+      "files": [
+        {
+          "path": "worktree-graph/WorktreeGraph.css",
+          "type": "registry:file",
+          "target": "@components/creance/worktree-graph/WorktreeGraph.css"
+        },
+        {
+          "path": "worktree-graph/WorktreeGraph.tsx",
+          "type": "registry:ui",
+          "target": "@components/creance/worktree-graph/WorktreeGraph.tsx"
+        }
+      ]
+    },
+    {
       "name": "alert",
       "type": "registry:ui",
       "title": "Alert",
@@ -6124,7 +6552,7 @@
       "name": "calendar",
       "type": "registry:ui",
       "title": "Calendar",
-      "description": "A day or a range. Arrow keys move by day, Page Up and Down by month.",
+      "description": "A day, or a range drawn with the mouse. Arrow keys move by day, Page Up and Down by month.",
       "categories": [
         "molecule",
         "forms"
@@ -6224,6 +6652,11 @@
           "path": "clearable-input/ClearableInput.tsx",
           "type": "registry:ui",
           "target": "@components/creance/clearable-input/ClearableInput.tsx"
+        },
+        {
+          "path": "clearable-input/sweep.ts",
+          "type": "registry:ui",
+          "target": "@components/creance/clearable-input/sweep.ts"
         }
       ]
     },
@@ -6741,7 +7174,7 @@
       "name": "file-tree",
       "type": "registry:ui",
       "title": "FileTree",
-      "description": "Files and folders with marks for what changed. Arrow keys walk it.",
+      "description": "Files and folders with marks for what changed. Arrow keys walk it, and lines light the way.",
       "categories": [
         "molecule",
         "data-display"
@@ -7031,7 +7464,7 @@
       "name": "multi-select",
       "type": "registry:ui",
       "title": "MultiSelect",
-      "description": "Pick several. Picks become chips, and Backspace takes the last one off.",
+      "description": "Pick several. Picks fly up and become chips, and Backspace takes the last one off.",
       "categories": [
         "molecule",
         "forms"
@@ -7103,7 +7536,7 @@
       "name": "pagination",
       "type": "registry:ui",
       "title": "Pagination",
-      "description": "Page numbers, or a compact previous and next.",
+      "description": "Page numbers that run past like a strip, or a compact previous and next.",
       "categories": [
         "molecule",
         "navigation"
@@ -7355,7 +7788,7 @@
       "name": "sheet",
       "type": "registry:ui",
       "title": "Sheet",
-      "description": "A panel that slides in from an edge, for detail beside your work.",
+      "description": "A panel that slides in from an edge, for detail beside your work. Pull it back by its head.",
       "categories": [
         "molecule",
         "overlays"
@@ -7437,7 +7870,7 @@
       "name": "slider",
       "type": "registry:ui",
       "title": "Slider",
-      "description": "One value or a range, read out in words.",
+      "description": "One value or a range, read out in words. It gives a little at the ends.",
       "categories": [
         "molecule",
         "forms"
@@ -7650,7 +8083,7 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "Sortable columns, row selection with Shift-click, and actions for what you picked.",
+      "description": "Rows are carried to their new place when you sort, and those you pick next to each other grow together.",
       "categories": [
         "molecule",
         "data-display"
@@ -7676,7 +8109,7 @@
       "name": "tabs",
       "type": "registry:ui",
       "title": "Tabs",
-      "description": "Views of the same thing. The thumb slides to the one you pick.",
+      "description": "Views of the same thing. Pick one, or drag the thumb to it.",
       "categories": [
         "molecule",
         "navigation"
@@ -7755,7 +8188,7 @@
       "name": "toast",
       "type": "registry:ui",
       "title": "Toast",
-      "description": "Good news that rises, waits a moment, and leaves by itself.",
+      "description": "Good news that rises, waits a moment, and leaves by itself or with a swipe.",
       "categories": [
         "molecule",
         "overlays"
@@ -7783,7 +8216,7 @@
       "name": "toggle-group",
       "type": "registry:ui",
       "title": "ToggleGroup",
-      "description": "A segmented control. The thumb travels to what you pick.",
+      "description": "A segmented control. Pick one, or drag the thumb to it.",
       "categories": [
         "molecule",
         "actions"
@@ -10046,6 +10479,11 @@
       ],
       "files": [
         {
+          "path": "creance-base/Anchor.tsx",
+          "type": "registry:lib",
+          "target": "@lib/creance/Anchor.tsx"
+        },
+        {
           "path": "creance-base/LiveRegion.tsx",
           "type": "registry:lib",
           "target": "@lib/creance/LiveRegion.tsx"
@@ -10069,6 +10507,11 @@
           "path": "creance-base/base.css",
           "type": "registry:file",
           "target": "@lib/creance/base.css"
+        },
+        {
+          "path": "creance-base/caret.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/caret.ts"
         },
         {
           "path": "creance-base/curve.ts",
@@ -10131,6 +10574,11 @@
           "target": "@lib/creance/setRef.ts"
         },
         {
+          "path": "creance-base/touch.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/touch.ts"
+        },
+        {
           "path": "creance-base/useGlide.ts",
           "type": "registry:lib",
           "target": "@lib/creance/useGlide.ts"
@@ -10146,9 +10594,29 @@
           "target": "@lib/creance/useListMotion.ts"
         },
         {
+          "path": "creance-base/useLocale.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/useLocale.ts"
+        },
+        {
           "path": "creance-base/useNow.ts",
           "type": "registry:lib",
           "target": "@lib/creance/useNow.ts"
+        },
+        {
+          "path": "creance-base/usePullAway.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/usePullAway.ts"
+        },
+        {
+          "path": "creance-base/useThrow.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/useThrow.ts"
+        },
+        {
+          "path": "creance-base/useWidth.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/useWidth.ts"
         },
         {
           "path": "creance-base/tokens.css",
@@ -10171,6 +10639,11 @@
           "path": "creance-chart/chart.css",
           "type": "registry:file",
           "target": "@lib/creance/chart.css"
+        },
+        {
+          "path": "creance-chart/chart.text.tsx",
+          "type": "registry:lib",
+          "target": "@lib/creance/chart.text.tsx"
         },
         {
           "path": "creance-chart/chart.tsx",
@@ -10310,6 +10783,37 @@
       ]
     },
     {
+      "name": "creance-harness",
+      "type": "registry:lib",
+      "title": "Creance harness helpers",
+      "description": "Shared layout and styles for the harness components.",
+      "registryDependencies": [
+        "https://creance.pages.dev/r/creance-base.json"
+      ],
+      "files": [
+        {
+          "path": "creance-harness/harness.panel.css",
+          "type": "registry:file",
+          "target": "@lib/creance/harness.panel.css"
+        },
+        {
+          "path": "creance-harness/harness.panel.tsx",
+          "type": "registry:lib",
+          "target": "@lib/creance/harness.panel.tsx"
+        },
+        {
+          "path": "creance-harness/harness.width.css",
+          "type": "registry:file",
+          "target": "@lib/creance/harness.width.css"
+        },
+        {
+          "path": "creance-harness/harness.width.ts",
+          "type": "registry:lib",
+          "target": "@lib/creance/harness.width.ts"
+        }
+      ]
+    },
+    {
       "name": "agent-run",
       "type": "registry:lib",
       "title": "Agent run",
@@ -10321,6 +10825,8 @@
         "https://creance.pages.dev/r/creance-base.json",
         "https://creance.pages.dev/r/diff-review.json",
         "https://creance.pages.dev/r/fleet-sky.json",
+        "https://creance.pages.dev/r/hook-trace.json",
+        "https://creance.pages.dev/r/mcp-servers.json",
         "https://creance.pages.dev/r/needs-you-inbox.json",
         "https://creance.pages.dev/r/permission-ledger.json",
         "https://creance.pages.dev/r/plan-editor.json",
@@ -10366,8 +10872,8 @@
         "decide"
       ],
       "dependencies": [
-        "@creance-ui/react@^0.6.0",
-        "@creance-ui/tokens@^0.6.0"
+        "@creance-ui/react@^0.7.0",
+        "@creance-ui/tokens@^0.7.0"
       ],
       "registryDependencies": [
         "https://creance.pages.dev/r/block-kit.json"
@@ -10405,8 +10911,8 @@
         "decide"
       ],
       "dependencies": [
-        "@creance-ui/react@^0.6.0",
-        "@creance-ui/tokens@^0.6.0"
+        "@creance-ui/react@^0.7.0",
+        "@creance-ui/tokens@^0.7.0"
       ],
       "registryDependencies": [
         "https://creance.pages.dev/r/block-kit.json"
@@ -10439,8 +10945,8 @@
         "kit"
       ],
       "dependencies": [
-        "@creance-ui/react@^0.6.0",
-        "@creance-ui/tokens@^0.6.0"
+        "@creance-ui/react@^0.7.0",
+        "@creance-ui/tokens@^0.7.0"
       ],
       "files": [
         {
@@ -10491,8 +10997,8 @@
         "catch-up"
       ],
       "dependencies": [
-        "@creance-ui/react@^0.6.0",
-        "@creance-ui/tokens@^0.6.0"
+        "@creance-ui/react@^0.7.0",
+        "@creance-ui/tokens@^0.7.0"
       ],
       "registryDependencies": [
         "https://creance.pages.dev/r/block-kit.json"

@@ -195,7 +195,10 @@
           "color-success": "var(--success)",
           "color-success-foreground": "var(--success-foreground)",
           "color-warning": "var(--warning)",
-          "color-warning-foreground": "var(--warning-foreground)"
+          "color-warning-foreground": "var(--warning-foreground)",
+          "color-line": "var(--line)",
+          "color-hover": "var(--hover)",
+          "color-hover-box": "var(--hover-box)"
         },
         "light": {
           "success": "oklch(0.58 0.14 152)",
@@ -210,7 +213,10 @@
           "presence-6": "oklch(0.52 0.17 258)",
           "presence-7": "oklch(0.54 0.2 25)",
           "presence-8": "oklch(0.55 0.11 85)",
-          "presence-foreground": "oklch(1 0 0)"
+          "presence-foreground": "oklch(1 0 0)",
+          "line": "color-mix(in oklab, var(--border) 60%, transparent)",
+          "hover": "color-mix(in oklab, var(--foreground) 3%, transparent)",
+          "hover-box": "color-mix(in oklab, var(--foreground) 3%, var(--background))"
         },
         "dark": {
           "success": "oklch(0.72 0.16 152)",
@@ -225,7 +231,10 @@
           "presence-6": "oklch(0.74 0.13 258)",
           "presence-7": "oklch(0.72 0.16 25)",
           "presence-8": "oklch(0.8 0.13 85)",
-          "presence-foreground": "oklch(0.16 0 0)"
+          "presence-foreground": "oklch(0.16 0 0)",
+          "line": "color-mix(in oklab, var(--border) 70%, transparent)",
+          "hover": "color-mix(in oklab, var(--foreground) 5%, transparent)",
+          "hover-box": "color-mix(in oklab, var(--foreground) 5%, var(--background))"
         }
       },
       "dependencies": [
@@ -453,7 +462,7 @@
       "name": "focus-lost",
       "type": "registry:lib",
       "title": "Focus lost",
-      "description": "Whether focus fell from a control a change removed, hid or turned off, so a part hands it to what took its place, and a hook that does so for a button that goes once its action works.",
+      "description": "Whether focus fell from a control a change removed, hid or turned off, so a part hands it to what took its place, a hook that does so for a button that goes once its action works, and a watch that keeps focus off the page while a page or a menu goes.",
       "dependencies": [],
       "files": [
         {
@@ -610,7 +619,8 @@
         "https://kinoui.com/r/csv.json",
         "https://kinoui.com/r/dates.json",
         "https://kinoui.com/r/filter.json",
-        "https://kinoui.com/r/pages.json"
+        "https://kinoui.com/r/pages.json",
+        "https://kinoui.com/r/sentence.json"
       ],
       "files": [
         {
@@ -1216,6 +1226,22 @@
       ]
     },
     {
+      "name": "pricing-model",
+      "type": "registry:lib",
+      "title": "Pricing model",
+      "description": "A product’s plans as every screen reads them, with no look: what each costs by the month and by the year, what a year comes to, how much paying yearly saves, and which way a change of plan goes.",
+      "registryDependencies": [
+        "https://kinoui.com/r/money.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/pricing-model.ts",
+          "type": "registry:lib",
+          "target": "@lib/pricing-model.ts"
+        }
+      ]
+    },
+    {
       "name": "chart-colour",
       "type": "registry:lib",
       "title": "Chart colour",
@@ -1323,13 +1349,10 @@
       "name": "chart-area-marks",
       "type": "registry:lib",
       "title": "Chart area marks",
-      "description": "Areas in the cartesian frame: their spans, stacked or as shares, with a hidden one folded where it would stack, and a stream’s layers around a centre line.",
-      "dependencies": [
-        "d3-shape"
-      ],
+      "description": "Areas in the cartesian frame: their spans, stacked or as shares, with a hidden one folded where it would stack.",
+      "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/chart-frame.json",
-        "https://kinoui.com/r/chart-line-marks.json",
         "https://kinoui.com/r/chart-math.json"
       ],
       "files": [
@@ -1337,6 +1360,72 @@
           "path": "registry/lib/chart-area-marks.ts",
           "type": "registry:lib",
           "target": "@lib/chart-area-marks.ts"
+        }
+      ]
+    },
+    {
+      "name": "layer-path",
+      "type": "registry:lib",
+      "title": "Layer path",
+      "description": "The geometry of layers that run level through each stop and join the next with an S: their points, their outline, the columns that stand on them and the seams between them. Funnel chart and Stream chart share it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/chart-math.json",
+        "https://kinoui.com/r/line-path.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/layer-path.ts",
+          "type": "registry:lib",
+          "target": "@lib/layer-path.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-layer-marks",
+      "type": "registry:lib",
+      "title": "Chart layer marks",
+      "description": "Layers in the cartesian frame, nested in one another or stacked around a centre line, with a hidden one folded where it would stand.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/chart-frame.json",
+        "https://kinoui.com/r/chart-line-marks.json",
+        "https://kinoui.com/r/chart-math.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-layer-marks.ts",
+          "type": "registry:lib",
+          "target": "@lib/chart-layer-marks.ts"
+        }
+      ]
+    },
+    {
+      "name": "chart-layers",
+      "type": "registry:lib",
+      "title": "Chart layers",
+      "description": "Layers drawn on the chart core, as one level band or as columns joined by pale curves, with the guides and values that stand at their stops, and the placeholder. Funnel chart and Stream chart share it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/area-fill.json",
+        "https://kinoui.com/r/chart-bars.json",
+        "https://kinoui.com/r/chart-core.json",
+        "https://kinoui.com/r/chart-frame.json",
+        "https://kinoui.com/r/chart-line.json",
+        "https://kinoui.com/r/chart-math.json",
+        "https://kinoui.com/r/chart-root.json",
+        "https://kinoui.com/r/element-size.json",
+        "https://kinoui.com/r/layer-path.json",
+        "https://kinoui.com/r/line-path.json",
+        "https://kinoui.com/r/placeholder.json",
+        "https://kinoui.com/r/refs.json",
+        "https://kinoui.com/r/theme.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/chart-layers.tsx",
+          "type": "registry:lib",
+          "target": "@lib/chart-layers.tsx"
         }
       ]
     },
@@ -1434,7 +1523,8 @@
         "https://kinoui.com/r/chart-math.json",
         "https://kinoui.com/r/chart-root.json",
         "https://kinoui.com/r/chart-tiles.json",
-        "https://kinoui.com/r/controllable.json"
+        "https://kinoui.com/r/controllable.json",
+        "https://kinoui.com/r/focus-lost.json"
       ],
       "files": [
         {
@@ -3268,6 +3358,7 @@
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/drawer.json",
+        "https://kinoui.com/r/highlight.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -3888,7 +3979,9 @@
         "@ui-sdk/core",
         "class-variance-authority"
       ],
-      "registryDependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/theme.json"
+      ],
       "files": [
         {
           "path": "registry/components/kino/separator.tsx",
@@ -4530,11 +4623,11 @@
           },
           "@media (prefers-reduced-motion: reduce)": {
             "::view-transition-group(.page-transition-page), ::view-transition-group(.page-transition-morph)": {
-              "animation": "none"
+              "animation-duration": "0s"
             }
           },
           ":root[data-motion='reduce']::view-transition-group(.page-transition-page), :root[data-motion='reduce']::view-transition-group(.page-transition-morph)": {
-            "animation": "none"
+            "animation-duration": "0s"
           }
         }
       }
@@ -5594,17 +5687,19 @@
       "name": "funnel-chart",
       "type": "registry:component",
       "title": "Funnel chart",
-      "description": "How many get through each step, such as sign-up to paid, as bars on one baseline, with the step before standing lighter behind each bar for who dropped off and each step’s rate over its column: its share of the first step or of the step before. Two periods compare side by side, upright or lying. The step under the pointer stays bright while the rest step back, and new data moves every bar and rolls every rate.",
+      "description": "How many get through each step, such as sign-up to paid, as one band around a centre line that narrows as people drop off, with a part of them nested inside. Terraces draws it level at each step, with a guide and a value above and below; bridges draws a solid column at each step, joined by pale curves that carry the rate from one to the next. It turns down the page where its steps no longer fit side by side, the step under the pointer comes forward, and new data moves the band while every value rolls.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/chart-bar-marks.json",
-        "https://kinoui.com/r/chart-frame.json",
         "https://kinoui.com/r/chart.json",
-        "https://kinoui.com/r/chart-bars.json",
         "https://kinoui.com/r/chart-core.json",
-        "https://kinoui.com/r/chart-root.json",
+        "https://kinoui.com/r/chart-layer-marks.json",
+        "https://kinoui.com/r/chart-layers.json",
+        "https://kinoui.com/r/chart-line.json",
         "https://kinoui.com/r/chart-math.json",
-        "https://kinoui.com/r/number-format.json"
+        "https://kinoui.com/r/chart-root.json",
+        "https://kinoui.com/r/layer-path.json",
+        "https://kinoui.com/r/number-format.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -5857,20 +5952,19 @@
       "name": "stream-chart",
       "type": "registry:component",
       "title": "Stream chart",
-      "description": "Stacked layers that swell and thin around a centre line, such as revenue by region over months, or up from zero on a value axis. The layer under the pointer, or the one the Up and Down arrows reach, stays bright while the rest step back; a guide follows the stop, with the total above the stream and the lit layer’s value below it. New data moves every layer from where it is, and a new offset morphs them.",
+      "description": "Stacked layers around a centre line, such as revenue by region over months, level at each stop or as solid columns joined by pale curves. The layer under the pointer, or the one the Up and Down arrows reach, stays bright while the rest step back, with each stop’s total above the stream and one layer’s value below it. New data moves every layer from where it is.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/area-fill.json",
-        "https://kinoui.com/r/chart-area-marks.json",
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/chart-core.json",
-        "https://kinoui.com/r/chart-frame.json",
+        "https://kinoui.com/r/chart-layer-marks.json",
+        "https://kinoui.com/r/chart-layers.json",
         "https://kinoui.com/r/chart-line.json",
         "https://kinoui.com/r/chart-math.json",
         "https://kinoui.com/r/chart-root.json",
+        "https://kinoui.com/r/layer-path.json",
         "https://kinoui.com/r/line-path.json",
         "https://kinoui.com/r/number-format.json",
-        "https://kinoui.com/r/placeholder.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -6545,6 +6639,7 @@
         "https://kinoui.com/r/announce.json",
         "https://kinoui.com/r/controllable.json",
         "https://kinoui.com/r/money.json",
+        "https://kinoui.com/r/pricing-model.json",
         "https://kinoui.com/r/section-heading.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
@@ -6564,11 +6659,6 @@
           "path": "registry/components/kino/pricing/pricing-comparison.tsx",
           "type": "registry:component",
           "target": "@components/kino/pricing/pricing-comparison.tsx"
-        },
-        {
-          "path": "registry/components/kino/pricing/pricing-model.ts",
-          "type": "registry:component",
-          "target": "@components/kino/pricing/pricing-model.ts"
         }
       ]
     },
@@ -6796,7 +6886,8 @@
         "https://kinoui.com/r/faq-parts.json",
         "https://kinoui.com/r/link-target.json",
         "https://kinoui.com/r/number-format.json",
-        "https://kinoui.com/r/section-heading.json"
+        "https://kinoui.com/r/section-heading.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7004,7 +7095,8 @@
       "registryDependencies": [
         "https://kinoui.com/r/hero-parts.json",
         "https://kinoui.com/r/section-heading.json",
-        "https://kinoui.com/r/stats-parts.json"
+        "https://kinoui.com/r/stats-parts.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7023,7 +7115,8 @@
       "registryDependencies": [
         "https://kinoui.com/r/hero-parts.json",
         "https://kinoui.com/r/section-heading.json",
-        "https://kinoui.com/r/stats-parts.json"
+        "https://kinoui.com/r/stats-parts.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7098,7 +7191,8 @@
       "description": "A marketing site’s footer as a directory: every group of links under its heading, beside the logo, a line about the product, its status and its social links, over the legal line with the theme switch.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/footer-parts.json"
+        "https://kinoui.com/r/footer-parts.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7116,7 +7210,8 @@
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/footer-parts.json",
-        "https://kinoui.com/r/newsletter.json"
+        "https://kinoui.com/r/newsletter.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7145,7 +7240,8 @@
         "https://kinoui.com/r/section-heading.json",
         "https://kinoui.com/r/sparkline.json",
         "https://kinoui.com/r/swap.json",
-        "https://kinoui.com/r/text-shimmer.json"
+        "https://kinoui.com/r/text-shimmer.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7207,7 +7303,8 @@
         "https://kinoui.com/r/section-heading.json",
         "https://kinoui.com/r/sparkline.json",
         "https://kinoui.com/r/swap.json",
-        "https://kinoui.com/r/text-shimmer.json"
+        "https://kinoui.com/r/text-shimmer.json",
+        "https://kinoui.com/r/theme.json"
       ],
       "files": [
         {
@@ -7639,8 +7736,10 @@
       "name": "button-2",
       "type": "registry:example",
       "title": "Button: Variants",
-      "description": "The shadcn Button’s six variants, and quiet for an action inside text or a form, such as Forgot password.",
-      "dependencies": [],
+      "description": "The shadcn Button’s six variants, faint for a small button repeated on every row or set in a field, and quiet for an action inside text or a form, such as Forgot password.",
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "https://kinoui.com/r/button.json"
       ],
@@ -7729,7 +7828,7 @@
       "name": "button-7",
       "type": "registry:example",
       "title": "Button: Disabled",
-      "description": "A disabled button fades and ignores presses.",
+      "description": "A disabled button goes pale and ignores presses.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/button.json"
@@ -8512,7 +8611,7 @@
       "name": "badge-1",
       "type": "registry:example",
       "title": "Badge: Variants",
-      "description": "Six variants: default for what should be seen first, secondary for a quiet label, outline for a lighter one, and success, warning and destructive for what went well, what needs a look and what went wrong. secondary and outline take their colour from the text around them, so they read the same in a muted list or a picked tab.",
+      "description": "Seven variants: default for what should be seen first, secondary for a quiet label, outline for a lighter one, plain for a count or a word with no box, and success, warning and destructive for what went well, what needs a look and what went wrong. secondary, outline and plain take their colour from the text around them, never stronger than a soft grey for secondary and plain, so they read the same in a muted list or a picked tab.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/badge.json",
@@ -8950,6 +9049,26 @@
           "path": ".registry-examples/bar-chart-13.tsx",
           "type": "registry:component",
           "target": "@components/bar-chart-13.tsx"
+        }
+      ]
+    },
+    {
+      "name": "bar-chart-17",
+      "type": "registry:example",
+      "title": "Bar chart: Funnel",
+      "description": "With stack=\"overlap\", each step stands in front of the step before, so the paler part is who dropped off. labelFormat writes each step as a share of the first.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/bar-chart.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/chart-math.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/bar-chart-17.tsx",
+          "type": "registry:component",
+          "target": "@components/bar-chart-17.tsx"
         }
       ]
     },
@@ -13325,34 +13444,54 @@
       ]
     },
     {
-      "name": "stream-chart-1",
+      "name": "stream-chart-4",
       "type": "registry:example",
-      "title": "Stream chart: Offsets",
-      "description": "The layers sit around a centre that moves as little as it can, centred on a line, or up from zero with offset, and morph from one to the next in the order they started in. The guide follows the pointer, with the total above the stream and the lit layer’s value below it.",
+      "title": "Stream chart: Terraces",
+      "description": "Level at each month, with the total above and one region’s value below. Hover or press a layer to follow it.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/animated-number.json",
-        "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/chart.json",
-        "https://kinoui.com/r/segmented-control.json",
         "https://kinoui.com/r/stream-chart.json",
         "https://kinoui.com/r/chart-math.json",
         "https://kinoui.com/r/dates.json"
       ],
       "files": [
         {
-          "path": ".registry-examples/stream-chart-1.tsx",
+          "path": ".registry-examples/stream-chart-4.tsx",
           "type": "registry:component",
-          "target": "@components/stream-chart-1.tsx"
+          "target": "@components/stream-chart-4.tsx"
         }
       ]
     },
     {
-      "name": "stream-chart-2",
+      "name": "stream-chart-5",
       "type": "registry:example",
-      "title": "Stream chart: Baseline",
-      "description": "offset='zero' stacks the layers up from zero, so the total reads off a value axis.",
+      "title": "Stream chart: Bridges",
+      "description": "variant='bridges' draws a solid column for each month, with its total over it and pale bridges between.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/animated-number.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/stream-chart.json",
+        "https://kinoui.com/r/chart-math.json",
+        "https://kinoui.com/r/dates.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/stream-chart-5.tsx",
+          "type": "registry:component",
+          "target": "@components/stream-chart-5.tsx"
+        }
+      ]
+    },
+    {
+      "name": "stream-chart-6",
+      "type": "registry:example",
+      "title": "Stream chart: Many days",
+      "description": "Over many stops the levels shorten, and the tooltip gives the numbers.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/card.json",
@@ -13363,29 +13502,30 @@
       ],
       "files": [
         {
-          "path": ".registry-examples/stream-chart-2.tsx",
+          "path": ".registry-examples/stream-chart-6.tsx",
           "type": "registry:component",
-          "target": "@components/stream-chart-2.tsx"
+          "target": "@components/stream-chart-6.tsx"
         }
       ]
     },
     {
-      "name": "stream-chart-3",
+      "name": "stream-chart-7",
       "type": "registry:example",
-      "title": "Stream chart: Over time",
-      "description": "Hours on a time axis with indexType='time', centred on a line, with straight runs between them.",
+      "title": "Stream chart: A layer that starts late",
+      "description": "A layer with nothing yet takes no room, and opens where its first value is.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/stream-chart.json",
-        "https://kinoui.com/r/chart-math.json"
+        "https://kinoui.com/r/chart-math.json",
+        "https://kinoui.com/r/dates.json"
       ],
       "files": [
         {
-          "path": ".registry-examples/stream-chart-3.tsx",
+          "path": ".registry-examples/stream-chart-7.tsx",
           "type": "registry:component",
-          "target": "@components/stream-chart-3.tsx"
+          "target": "@components/stream-chart-7.tsx"
         }
       ]
     },
@@ -13952,12 +14092,11 @@
     {
       "name": "funnel-chart-1",
       "type": "registry:example",
-      "title": "Funnel chart: Sign-ups",
-      "description": "Each step’s bar stands in front of the step before, so the lighter part is who dropped off. Another month moves every bar and rolls every rate; rate makes each a share of the step before.",
+      "title": "Funnel chart: Terraces",
+      "description": "Level at each step, with everyone’s count and share above and the inner part’s count below.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/animated-number.json",
-        "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/funnel-chart.json",
@@ -13973,30 +14112,32 @@
       ]
     },
     {
-      "name": "funnel-chart-2",
+      "name": "funnel-chart-4",
       "type": "registry:example",
-      "title": "Funnel chart: Two months",
-      "description": "A Funnel for each month, side by side in each step, with a legend to hide one. A rate that doesn’t fit over its bar is left to the tooltip.",
+      "title": "Funnel chart: Bridges",
+      "description": "variant='bridges' draws a solid column at each step, with the rate from one step to the next on the bridge between them.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/animated-number.json",
         "https://kinoui.com/r/card.json",
         "https://kinoui.com/r/chart.json",
         "https://kinoui.com/r/funnel-chart.json",
+        "https://kinoui.com/r/segmented-control.json",
         "https://kinoui.com/r/chart-math.json"
       ],
       "files": [
         {
-          "path": ".registry-examples/funnel-chart-2.tsx",
+          "path": ".registry-examples/funnel-chart-4.tsx",
           "type": "registry:component",
-          "target": "@components/funnel-chart-2.tsx"
+          "target": "@components/funnel-chart-4.tsx"
         }
       ]
     },
     {
-      "name": "funnel-chart-3",
+      "name": "funnel-chart-5",
       "type": "registry:example",
-      "title": "Funnel chart: Lying",
-      "description": "orientation='horizontal' lays the steps down the page, with room for long names, and rate='previous' writes each step against the one before.",
+      "title": "Funnel chart: Growing",
+      "description": "A whole that grows, with rate={false} where a share of the first step means nothing.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/card.json",
@@ -14006,9 +14147,29 @@
       ],
       "files": [
         {
-          "path": ".registry-examples/funnel-chart-3.tsx",
+          "path": ".registry-examples/funnel-chart-5.tsx",
           "type": "registry:component",
-          "target": "@components/funnel-chart-3.tsx"
+          "target": "@components/funnel-chart-5.tsx"
+        }
+      ]
+    },
+    {
+      "name": "funnel-chart-6",
+      "type": "registry:example",
+      "title": "Funnel chart: Long names",
+      "description": "A long step name wraps under its own step.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/chart.json",
+        "https://kinoui.com/r/funnel-chart.json",
+        "https://kinoui.com/r/chart-math.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/funnel-chart-6.tsx",
+          "type": "registry:component",
+          "target": "@components/funnel-chart-6.tsx"
         }
       ]
     },
@@ -19185,7 +19346,8 @@
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
         "https://kinoui.com/r/card.json",
-        "https://kinoui.com/r/pricing.json"
+        "https://kinoui.com/r/pricing.json",
+        "https://kinoui.com/r/pricing-model.json"
       ],
       "files": [
         {
@@ -19202,7 +19364,8 @@
       "description": "The cards without the comparison, for a short page or a section of a longer one.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/pricing.json"
+        "https://kinoui.com/r/pricing.json",
+        "https://kinoui.com/r/pricing-model.json"
       ],
       "files": [
         {
@@ -19219,7 +19382,8 @@
       "description": "The plan the person is on says so in place of its button, and the others offer a switch, for a billing page in your app.",
       "dependencies": [],
       "registryDependencies": [
-        "https://kinoui.com/r/pricing.json"
+        "https://kinoui.com/r/pricing.json",
+        "https://kinoui.com/r/pricing-model.json"
       ],
       "files": [
         {
