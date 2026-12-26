@@ -5439,6 +5439,75 @@
       ]
     },
     {
+      "name": "pricing-section-02",
+      "type": "registry:block",
+      "title": "Typewriter pricing section",
+      "description": "A three-column pricing section with full-bleed hairline grid dividers, subtle grain texture, and a character-wheel morph that cycles each price into its plan name.",
+      "dependencies": [
+        "motion"
+      ],
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "id": "SEC-X1D97K",
+        "library": "templates",
+        "types": [
+          "pricing"
+        ],
+        "styles": [
+          "minimal",
+          "dark-mode",
+          "motion"
+        ],
+        "publishedAt": "2026-12-25",
+        "useCases": [
+          "Developer tool and AI product pricing pages",
+          "Three-tier SaaS pricing with a featured middle plan",
+          "Editorial landing pages with monochrome grid layouts"
+        ],
+        "a11y": {
+          "reducedMotion": "Cards fade in without the horizontal clip-path reveal, prices snap straight to plan names without the character-wheel cycle, and CTA hover transitions are disabled.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves focus through each plan's price/name button and CTA control."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Toggles a focused price/name display between price and plan name, or activates a CTA control."
+            }
+          ],
+          "notes": [
+            "The section uses `aria-labelledby` pointing to a semantic `h2` heading.",
+            "Each price/name button keeps a stable `sr-only` label containing both the plan name, price, and billing cadence while hiding the animated characters with `aria-hidden`.",
+            "Toggled price/name buttons report state with `aria-pressed`, and all focusable controls show visible `focus-visible` outlines.",
+            "Decorative check icons, hairline dividers, and the grain overlay are marked `aria-hidden`.",
+            "On phones the featured plan is moved first in the page order, not with CSS `order`, so focus and reading order match what is shown."
+          ],
+          "gaps": []
+        },
+        "motion": [
+          "When the plans scroll into view, the three columns open together from their centre lines while they fade in, over 700ms.",
+          "From 768px up, hovering a plan, tapping its price or pressing Enter or Space turns the price into the plan's name, each character stepping in place through a–z, 0–9 and $ in under half a second.",
+          "Hovering a button flips it from filled to outlined in 160ms.",
+          "With reduced motion the columns fade in over 250ms as the page loads, the price swaps to the name at once, and the buttons change colour without a transition."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/sections/pricing-section-02/pricing-section-02.tsx",
+          "type": "registry:block",
+          "target": "components/sections/pricing-section-02/pricing-section-02.tsx"
+        },
+        {
+          "path": "registry/sections/pricing-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/pricing-section-02/DESIGN.md"
+        }
+      ]
+    },
+    {
       "name": "testimonials-section-03",
       "type": "registry:block",
       "title": "Editorial testimonial section",
@@ -17346,6 +17415,158 @@
           "path": "registry/sections/stats-section/DESIGN.md",
           "type": "registry:file",
           "target": "components/sections/stats-section/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "stats-section-02",
+      "type": "registry:block",
+      "title": "Scroll-snap donut stats",
+      "description": "A pinned stats section that steps through animated donut panels as the page scrolls, with multi-lap counters, a vertical pill selector, keyboard navigation, and dual-theme semantic tokens.",
+      "categories": [
+        "marketing"
+      ],
+      "meta": {
+        "id": "SEC-MS96AT",
+        "library": "templates",
+        "types": [
+          "stats"
+        ],
+        "styles": [
+          "motion",
+          "minimal",
+          "dark-mode"
+        ],
+        "publishedAt": "2026-12-24",
+        "useCases": [
+          "Results and impact sections on AI and SaaS landing pages",
+          "Product metrics for time saved and output multiplier",
+          "Scroll-driven stats with keyboard and reduced-motion support"
+        ],
+        "a11y": {
+          "reducedMotion": "Panels change without sliding, CSS transitions and cursor parallax are disabled, and donut counters render immediately at their target value.",
+          "keyboard": [
+            {
+              "keys": "ArrowDown / ArrowRight",
+              "action": "In the stat buttons, moves to the next stat panel."
+            },
+            {
+              "keys": "ArrowUp / ArrowLeft",
+              "action": "In the stat buttons, moves to the previous stat panel."
+            },
+            {
+              "keys": "Home / End",
+              "action": "In the stat buttons, jumps to the first or last stat panel."
+            }
+          ],
+          "notes": [
+            "Each stat panel is a labelled group with a role=\"img\" donut widget carrying a full text aria-label; the section title is an h2 and each panel headline an h3.",
+            "A polite aria-live region announces panel changes for screen readers.",
+            "Active pill indicators use aria-current=\"true\" and visible focus-visible outlines."
+          ]
+        },
+        "motion": [
+          "The section pins while the page scrolls; each stat owns an equal share of that scroll, and the active panel slides up into the pill (800ms ease-out).",
+          "As a panel arrives its copy fades and lifts into view, its ring fills and its number counts up (1450ms ease-out; lap counters 2700ms linear), and the side bar grows into the stat’s colour.",
+          "On desktop the panel content drifts a few pixels with the cursor behind the still pill.",
+          "With reduced motion the panels swap without sliding, numbers show their final value and the drift is off."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/sections/stats-section-02/stats-section-02.tsx",
+          "type": "registry:block",
+          "target": "components/sections/stats-section-02/stats-section-02.tsx"
+        },
+        {
+          "path": "registry/sections/stats-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/stats-section-02/DESIGN.md"
+        }
+      ]
+    },
+    {
+      "name": "ripple-gallery-section",
+      "type": "registry:block",
+      "title": "Ripple photo gallery",
+      "description": "A cabin-rental gallery section where clicking the photo drops a stone in real WebGL water and the next photo ripples out from that spot, with a thumbnail row, keyboard support and a reduced-motion cross-fade.",
+      "categories": [
+        "marketing",
+        "portfolio"
+      ],
+      "meta": {
+        "id": "SEC-HG3297",
+        "library": "templates",
+        "types": [
+          "gallery"
+        ],
+        "styles": [
+          "motion",
+          "minimal"
+        ],
+        "publishedAt": "2026-12-25",
+        "useCases": [
+          "Cabin, villa and holiday rental sites showing each property",
+          "Travel and hospitality landing pages",
+          "Destination and photography galleries"
+        ],
+        "a11y": {
+          "reducedMotion": "The water is turned off: photos cross-fade (500ms) instead of rippling in, and the cursor leaves no wake.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves to the photo, then to each thumbnail."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "On the photo, shows the next place, rippling in from the middle; on a thumbnail, shows that place."
+            },
+            {
+              "keys": "← / →",
+              "action": "On the photo or a thumbnail, shows the previous or next place; in the thumbnails, focus moves with it."
+            },
+            {
+              "keys": "Home / End",
+              "action": "In the thumbnails, jumps to the first or last place."
+            }
+          ],
+          "notes": [
+            "The section is a `section` labelled by its `h2` title.",
+            "The photo is a `role=\"img\"` carrying each place's own alt text; the water canvas is `aria-hidden`.",
+            "The photo is one button named \"Next place: …\" with the next place's name; thumbnails are buttons named by their place, the shown one marked `aria-current`.",
+            "A polite live region announces the new place's name, detail and position (\"2 of 4\") after each change.",
+            "On phones the thumbnail names are hidden visually but stay in the buttons' accessible names."
+          ],
+          "gaps": []
+        },
+        "motion": [
+          "Moving the cursor over the photo leaves a faint wake of ripples behind it; a still cursor leaves none.",
+          "Clicking the photo drops a stone where you clicked and the next photo spreads out from there in a ring, its edge wobbling with the water and catching a thin line of light.",
+          "Picking a thumbnail starts the ring at the photo's bottom edge, under that thumbnail.",
+          "The rings settle back to still water in about three seconds; nothing moves on its own.",
+          "With reduced motion the water is off and the photos cross-fade instead."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/sections/ripple-gallery-section/ripple-gallery-section.tsx",
+          "type": "registry:block",
+          "target": "components/sections/ripple-gallery-section/ripple-gallery-section.tsx"
+        },
+        {
+          "path": "registry/sections/ripple-gallery-section/ripple-gallery-section-water.ts",
+          "type": "registry:lib",
+          "target": "components/sections/ripple-gallery-section/ripple-gallery-section-water.ts"
+        },
+        {
+          "path": "registry/sections/ripple-gallery-section/ripple-gallery-section-shaders.ts",
+          "type": "registry:lib",
+          "target": "components/sections/ripple-gallery-section/ripple-gallery-section-shaders.ts"
+        },
+        {
+          "path": "registry/sections/ripple-gallery-section/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/ripple-gallery-section/DESIGN.md"
         }
       ]
     },

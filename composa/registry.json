@@ -1,0 +1,1182 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "composa",
+  "homepage": "https://www.composa.site",
+  "items": [
+    {
+      "name": "core",
+      "type": "registry:lib",
+      "title": "Composa core",
+      "description": "Shared helpers (cn, useModal, icons) and the token mapping from Composa --ui-* variables to your shadcn theme.",
+      "files": [
+        {
+          "path": "src/lib/utils/cn.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/utils/cn.ts"
+        },
+        {
+          "path": "src/lib/utils/useModal.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/utils/useModal.ts"
+        },
+        {
+          "path": "src/lib/dashboard/icons.tsx",
+          "type": "registry:component",
+          "target": "@components/composa/dashboard/icons.tsx"
+        },
+        {
+          "path": "src/lib/utils/i18n.tsx",
+          "type": "registry:lib",
+          "target": "@components/composa/utils/i18n.tsx"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-primary-hover": "var(--ui-primary-hover)",
+          "color-primary-soft": "var(--ui-primary-soft)",
+          "font-display": "var(--font-sans)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":root": {
+            "--ui-primary": "var(--primary)",
+            "--ui-primary-hover": "color-mix(in oklab, var(--primary) 85%, var(--foreground))",
+            "--ui-primary-soft": "color-mix(in oklab, var(--primary) 12%, var(--background))",
+            "--ui-primary-foreground": "var(--primary-foreground)",
+            "--ui-success": "#16a34a",
+            "--ui-warning": "#d97706",
+            "--ui-danger": "var(--destructive)",
+            "--ui-info": "#2563eb",
+            "--ui-bg-layout": "var(--background)",
+            "--ui-surface": "var(--card)",
+            "--ui-surface-soft": "var(--muted)",
+            "--ui-surface-raised": "var(--accent)",
+            "--ui-border": "var(--border)",
+            "--ui-border-soft": "var(--border)",
+            "--ui-text": "var(--foreground)",
+            "--ui-text-secondary": "var(--muted-foreground)",
+            "--ui-heading": "var(--foreground)",
+            "--ui-radius": "var(--radius)",
+            "--ui-radius-sm": "calc(var(--radius) - 2px)"
+          }
+        },
+        "@keyframes ui-fade-in": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes ui-fade-up": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(8px)"
+          },
+          "to": {
+            "opacity": "1",
+            "transform": "none"
+          }
+        },
+        "@keyframes ui-zoom-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "scale(0.96)"
+          }
+        },
+        "@keyframes ui-slide-right": {
+          "from": {
+            "transform": "translateX(100%)"
+          }
+        },
+        "@keyframes ui-slide-left": {
+          "from": {
+            "transform": "translateX(-100%)"
+          }
+        },
+        "@keyframes ui-slide-up": {
+          "from": {
+            "transform": "translateY(100%)"
+          }
+        },
+        "@keyframes ui-shimmer": {
+          "100%": {
+            "transform": "translateX(100%)"
+          }
+        },
+        "@keyframes ui-indeterminate": {
+          "0%": {
+            "transform": "translateX(-100%)"
+          },
+          "100%": {
+            "transform": "translateX(250%)"
+          }
+        },
+        "@keyframes ui-draw": {
+          "from": {
+            "stroke-dashoffset": "1"
+          },
+          "to": {
+            "stroke-dashoffset": "0"
+          }
+        },
+        "@keyframes ui-dash": {
+          "from": {
+            "stroke-dasharray": "0 100"
+          }
+        },
+        "@keyframes ui-grow-y": {
+          "from": {
+            "transform": "scaleY(0)"
+          }
+        },
+        "@keyframes ui-grow-x": {
+          "from": {
+            "transform": "scaleX(0)"
+          }
+        },
+        "@keyframes ui-shrink": {
+          "from": {
+            "transform": "scaleX(1)"
+          },
+          "to": {
+            "transform": "scaleX(0)"
+          }
+        },
+        "@keyframes ui-dot": {
+          "0%, 80%, 100%": {
+            "transform": "scale(0.5)",
+            "opacity": "0.35"
+          },
+          "40%": {
+            "transform": "scale(1)",
+            "opacity": "1"
+          }
+        },
+        "@keyframes ui-bars": {
+          "0%, 100%": {
+            "transform": "scaleY(0.35)"
+          },
+          "50%": {
+            "transform": "scaleY(1)"
+          }
+        },
+        "@keyframes ui-ping": {
+          "75%, 100%": {
+            "transform": "scale(2)",
+            "opacity": "0"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".ui-anim, .ui-anim *": {
+            "animation": "none !important",
+            "transition": "none !important"
+          }
+        }
+      },
+      "version": "1.5.0",
+      "changelog": {
+        "1.5.0": "Built-in text for the copy button; components can bring their own strings with useTr(messages); Urdu removed (10 languages).",
+        "1.2.0": "Adds utils/i18n (built-in text in 11 languages), used by the form and data components.",
+        "1.1.1": "Right-to-left: spacing, sides and corners follow the reading direction; arrow icons mirror.",
+        "1.1.0": "cn() is built in: clsx and tailwind-merge are no longer needed.",
+        "1.0.0": "First versioned release.",
+        "1.3.0": "Built-in text for media player, spreadsheet, onboarding, cohort chart, stories, kanban and calendar labels in all 11 languages.",
+        "1.4.0": "Built-in text for the pin map (zoom buttons, keyboard help, place list) in all 11 languages."
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Primary, secondary, outline, ghost and danger buttons with sizes and a loading state.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Button.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Button.tsx"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.0.0": "First versioned release.",
+        "1.1.0": "href renders a link styled as the button (target, rel; disabled links drop href)."
+      }
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input with label, hint, error and sizes.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Input.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Input.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Card with optional title, description and footer.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Card.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Card.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Small status label in five variants, with an optional dot.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Badge.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Badge.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Keyboard-accessible tabs in underline, pills and segmented styles.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Tabs.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Tabs.tsx"
+        }
+      ],
+      "version": "1.2.0",
+      "changelog": {
+        "1.2.0": "Controlled value and onValueChange props, plus disabled TabItem support.",
+        "1.1.0": "Keyboard support: arrow keys (mirrored in RTL), Home / End, roving tabindex, and aria-controls / aria-labelledby linking between tab and panel.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "overlays",
+      "type": "registry:ui",
+      "title": "Overlays",
+      "description": "Popover, DropdownMenu, Tooltip, Modal, Drawer and Toast in one file. Installed by modal, drawer, dropdown and toast.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/dashboard/Overlays.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/Overlays.tsx"
+        }
+      ],
+      "version": "1.0.3",
+      "changelog": {
+        "1.0.3": "Logical start/end alignment for Popover and DropdownMenu in RTL, plus Home/End keys in DropdownMenu.",
+        "1.0.2": "Right-to-left: spacing, sides and corners follow the reading direction; arrow icons mirror.",
+        "1.0.1": "Popover keeps the trigger's own aria-haspopup (Select announces a listbox).",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "modal",
+      "type": "registry:ui",
+      "title": "Modal",
+      "description": "Accessible dialog: focus trap, Escape, scroll lock, focus return; alertdialog for destructive confirms.",
+      "registryDependencies": [
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "drawer",
+      "type": "registry:ui",
+      "title": "Drawer",
+      "description": "Side or bottom sheet with the same keyboard and focus behaviour as Modal.",
+      "registryDependencies": [
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "dropdown",
+      "type": "registry:ui",
+      "title": "Dropdown menu",
+      "description": "Menu with icons, shortcuts, dividers and keyboard navigation.",
+      "registryDependencies": [
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "ToastProvider and useToast with variants, actions and auto-dismiss.",
+      "registryDependencies": [
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "data-table",
+      "type": "registry:ui",
+      "title": "Data table",
+      "description": "Search, sort, pagination, selection, column toggle and mobile cards.",
+      "registryDependencies": [
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/dashboard/DataTable.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/DataTable.tsx"
+        },
+        {
+          "path": "src/lib/dashboard/Filters.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/Filters.tsx"
+        },
+        {
+          "path": "src/lib/dashboard/Loaders.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/Loaders.tsx"
+        },
+        {
+          "path": "src/lib/dashboard/Widgets.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/Widgets.tsx"
+        },
+        {
+          "path": "src/lib/dashboard/Charts.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/Charts.tsx"
+        }
+      ],
+      "version": "1.5.1",
+      "changelog": {
+        "1.5.1": "SegmentedControl shows no selection when its value matches no option.",
+        "1.5.0": "SegmentedControl takes a label (its accessible name); arrow keys, Home and End move between options, and the group is one tab stop.",
+        "1.4.2": "Chart notes mention Arabic and Persian digits only.",
+        "1.4.1": "The hidden data table behind each chart no longer widens the page; fixed the line in the chart loading state. Long page titles wrap.",
+        "1.4.0": "Built-in text follows LocaleProvider in 11 languages (Search…, No data, Today…).",
+        "1.3.2": "Comment fix in Charts.",
+        "1.3.1": "Right-to-left: spacing, sides and corners follow the reading direction; arrow icons mirror.",
+        "1.3.0": "Charts: Gauge, SankeyChart and GanttChart.",
+        "1.2.0": "New charts: ScatterChart (bubbles, groups, trend line with correlation), RadarChart, Treemap (squarified) and CandlestickChart (volume, hollow up candles). All keyboard-walkable with a spoken summary and hidden data table.",
+        "1.1.2": "Select takes id, invalid, describedBy, disabled and aria-label, so a label or FormItem names it; it announces a listbox.",
+        "1.1.1": "chartKeyStep is exported, so key handling can be tested.",
+        "1.1.0": "Charts: keyboard navigation, screen-reader summary and data table, ComboChart with second axis, target lines, annotations, loading/empty/error states, CSV/PNG export, LTTB downsampling (maxPoints), formatNumber with lakh and Arabic digits, RTL axes.",
+        "1.0.1": "ProgressRing has an accessible name.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Searchable select (WAI-ARIA combobox): single or multi, async loading, empty and loading states.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Combobox.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Combobox.tsx"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "Built-in text follows LocaleProvider in 11 languages (Search…, No data, Today…).",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "otp-input",
+      "type": "registry:ui",
+      "title": "OTP / PIN input",
+      "description": "One-time code input with paste, auto-advance, numeric/alphanumeric, mask and error state. Ships with the other form controls.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/dashboard/FormControls.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/FormControls.tsx"
+        }
+      ],
+      "version": "1.1.1",
+      "changelog": {
+        "1.1.1": "PinInput with 8 digits fits a phone screen.",
+        "1.1.0": "Built-in text follows LocaleProvider in 11 languages (Search…, No data, Today…).",
+        "1.0.3": "Right-to-left: spacing, sides and corners follow the reading direction; arrow icons mirror.",
+        "1.0.2": "Textarea with autoResize measures again when its width changes or it becomes visible.",
+        "1.0.1": "FileDropzone file input has a label.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Bottom sheet on mobile, side sheet on desktop, swipe to close, focus trap and Esc.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Sheet.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Sheet.tsx"
+        }
+      ],
+      "version": "1.0.1",
+      "changelog": {
+        "1.0.1": "Right-to-left: spacing, sides and corners follow the reading direction; arrow icons mirror.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "basics",
+      "type": "registry:ui",
+      "title": "Basics",
+      "description": "ContextMenu, HoverCard, Collapsible, ScrollArea, ToggleGroup, RangeSlider, Kbd and Navbar.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Basics.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Basics.tsx"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "BackToTop: a button that appears after scrolling down and returns to the top (smooth unless reduced motion is on).",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "built-with",
+      "type": "registry:ui",
+      "title": "BuiltWith",
+      "description": "A small Built with Composa credit: pill, plain link or floating.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/BuiltWith.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/BuiltWith.tsx"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "The credit shows the new Composa mark (a C built like a page layout) instead of the old diamond.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "empty-states",
+      "type": "registry:ui",
+      "title": "Empty states",
+      "description": "Eight empty-state presets (no data, no results, no access, error, offline, first run, inbox zero, upload).",
+      "registryDependencies": [
+        "https://www.composa.site/r/data-table.json",
+        "https://www.composa.site/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/EmptyStates.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/EmptyStates.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.1.0": "The credit shows the new Composa mark (a C built like a page layout) instead of the old diamond.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "code-block",
+      "type": "registry:ui",
+      "title": "Code block",
+      "description": "Code with a tiny dependency-free highlighter, line numbers, filename tab and an accessible copy button.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/CodeBlock.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/CodeBlock.tsx"
+        },
+        {
+          "path": "src/lib/components/highlight.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/components/highlight.ts"
+        }
+      ],
+      "version": "1.3.0",
+      "changelog": {
+        "1.3.0": "The copy button follows LocaleProvider's language.",
+        "1.2.0": "Exports tokenLines and CODE_COLORS, shared with the code editor.",
+        "1.1.0": "Built-in text follows LocaleProvider in 11 languages (Search…, No data, Today…).",
+        "1.0.1": "Right-to-left: spacing, sides and corners follow the reading direction; arrow icons mirror.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "code-editor",
+      "type": "registry:ui",
+      "title": "Code editor",
+      "description": "A light code editor: highlighting, line numbers, auto-indent, bracket pairs, shortcuts and problem markers, on a real textarea.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/code-block.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/CodeEditor.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/CodeEditor.tsx"
+        },
+        {
+          "path": "src/lib/components/codeEdit.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/components/codeEdit.ts"
+        },
+        {
+          "path": "src/lib/utils/editorText.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/utils/editorText.ts"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "Labels, messages and keyboard help follow LocaleProvider's language.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "toaster",
+      "type": "registry:ui",
+      "title": "Toaster",
+      "description": "Sonner-style toasts: stacked, swipe to dismiss, promise toasts, actions, positions and live-region announcements.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Toaster.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Toaster.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "inline-edit",
+      "type": "registry:ui",
+      "title": "Inline edit",
+      "description": "Click or Enter to edit, Enter/blur saves, Esc cancels, with validation and async saving.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/InlineEdit.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/InlineEdit.tsx"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "Built-in text follows LocaleProvider in 11 languages (Search…, No data, Today…).",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "locale",
+      "type": "registry:ui",
+      "title": "South Asia & MENA kit",
+      "description": "LocaleProvider (Arabic Naskh, RTL, digits), Currency (PKR, INR, AED, SAR, QAR, BDT, lakh/crore), phone, CNIC and PK IBAN inputs, Hijri date picker.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/input.json",
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Locale.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Locale.tsx"
+        },
+        {
+          "path": "src/lib/utils/locale.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/utils/locale.ts"
+        }
+      ],
+      "version": "2.0.0",
+      "changelog": {
+        "2.0.0": "Urdu removed: lang=\"ur\" and font=\"nastaliq\" are gone; PKR is written Rs in every language.",
+        "1.1.0": "Built-in text follows LocaleProvider in 11 languages (Search…, No data, Today…).",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "agent-bits",
+      "type": "registry:ui",
+      "title": "Agent UI: token meter, attachment, citation, thinking and run tree",
+      "description": "TokenCostMeter, AttachmentChip, CitationChip, ThinkingBlock and AgentRunTree.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "Added ThinkingBlock (collapsible reasoning with streaming timer) and AgentRunTree (nested subagent execution tree).",
+        "1.0.0": "First release."
+      },
+      "files": [
+        {
+          "path": "src/lib/components/AgentBits.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/AgentBits.tsx"
+        },
+        {
+          "path": "src/lib/utils/agent.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/utils/agent.ts"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Contextual feedback banner in info, success, warning and danger tones.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Alert.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Alert.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "User avatar with image, initials fallback, sizes and status dot.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Avatar.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Avatar.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Accessible toggle switch with RTL-aware thumb animation.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Switch.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Switch.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "tag",
+      "type": "registry:ui",
+      "title": "Tag",
+      "description": "Categorization tag with preset colours, icons and optional close button.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Tag.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Tag.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "typography",
+      "type": "registry:ui",
+      "title": "Typography",
+      "description": "Title, Text, Paragraph and Link with copyable and expandable helpers.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Typography.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Typography.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "layout",
+      "type": "registry:ui",
+      "title": "Layout",
+      "description": "Flex, Space, 24-column Row/Col grid and Divider primitives.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Layout.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Layout.tsx"
+        }
+      ],
+      "version": "1.0.1",
+      "changelog": {
+        "1.0.1": "Row gaps shrink on phones instead of pushing the page wider.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "form",
+      "type": "registry:ui",
+      "title": "Form",
+      "description": "Form, FormItem and useForm with rules and Standard Schema (Zod, Valibot, ArkType) validation.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Form.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Form.tsx"
+        }
+      ],
+      "version": "1.1.0",
+      "changelog": {
+        "1.1.0": "Async rules (with a Checking… state), len and whitespace rules, validateOn (submit, blur or change), dependencies to re-check confirm fields, nested field paths, FormList for repeating rows, validateField / validateFields, touched and isDirty, onValuesChange.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date & time picker",
+      "description": "Calendar DatePicker and TimePicker with keyboard and locale support.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/overlays.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/DatePicker.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/DatePicker.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "popconfirm",
+      "type": "registry:ui",
+      "title": "Popconfirm",
+      "description": "Inline confirmation popover for destructive or guarded actions.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/overlays.json",
+        "https://www.composa.site/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Popconfirm.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Popconfirm.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "message",
+      "type": "registry:ui",
+      "title": "Message",
+      "description": "Imperative global feedback notifications (success, error, warning, info, loading) with no provider needed.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/message.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/message.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "virtual-list",
+      "type": "registry:ui",
+      "title": "Virtual list",
+      "description": "Variable-height virtualized list for 100k+ rows with infinite scroll support.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/VirtualList.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/VirtualList.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "signature-pad",
+      "type": "registry:ui",
+      "title": "Signature pad",
+      "description": "High-DPI canvas signature pad with pressure support, typed mode, undo and PNG export.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/SignaturePad.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/SignaturePad.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "image-cropper",
+      "type": "registry:ui",
+      "title": "Image cropper",
+      "description": "Interactive pan/zoom image cropper with square or round avatar frame and cropImage() helper.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/ImageCropper.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/ImageCropper.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "media-player",
+      "type": "registry:ui",
+      "title": "Media player",
+      "description": "Accessible video and audio player with playback speed, captions and keyboard shortcuts.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/MediaPlayer.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/MediaPlayer.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "spreadsheet",
+      "type": "registry:ui",
+      "title": "Spreadsheet",
+      "description": "Editable grid with formulas, fill-down, Excel paste and evalSheet() engine.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Spreadsheet.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Spreadsheet.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "cohort-chart",
+      "type": "registry:ui",
+      "title": "Cohort chart",
+      "description": "Retention matrix heatmap with period/percent display in 10 languages.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/dashboard/Cohort.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/Cohort.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "onboarding-checklist",
+      "type": "registry:ui",
+      "title": "Onboarding checklist",
+      "description": "Interactive setup checklist with progress ring and collapsible steps.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/data-table.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Onboarding.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Onboarding.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "org-chart",
+      "type": "registry:ui",
+      "title": "Org chart",
+      "description": "Collapsible organizational hierarchy tree with avatars and roles.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/OrgChart.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/OrgChart.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "comment-thread",
+      "type": "registry:ui",
+      "title": "Comment thread",
+      "description": "Nested comment discussion thread with replies, reactions and composer.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json",
+        "https://www.composa.site/r/avatar.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/CommentThread.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/CommentThread.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "tile-map",
+      "type": "registry:ui",
+      "title": "Tile map",
+      "description": "Accessible SVG tile grid map with World and Pakistan presets.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/dashboard/TileMap.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/TileMap.tsx"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "pin-map",
+      "type": "registry:ui",
+      "title": "Pin map",
+      "description": "Slippy map with pins, clustering, pan and zoom by mouse, touch and keyboard, and a card for the chosen place.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/dashboard/PinMap.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/dashboard/PinMap.tsx"
+        }
+      ],
+      "version": "1.0.1",
+      "changelog": {
+        "1.0.1": "The pin card stays inside the map next to the edges (it was shifted left by half its width when shown above the pin).",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "interactive",
+      "type": "registry:ui",
+      "title": "Interactive primitives",
+      "description": "BeforeAfter slider, macOS-style Dock and StoryViewer.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/components/Interactive.tsx",
+          "type": "registry:ui",
+          "target": "@components/composa/components/Interactive.tsx"
+        }
+      ],
+      "version": "1.0.1",
+      "changelog": {
+        "1.0.1": "Dock icons shrink to fit narrow screens.",
+        "1.0.0": "First versioned release."
+      }
+    },
+    {
+      "name": "vibes",
+      "type": "registry:lib",
+      "title": "Vibes",
+      "description": "Six design-personality presets (calm, playful, brutal, luxury, corporate, neon) driven by data-vibe.",
+      "registryDependencies": [
+        "https://www.composa.site/r/core.json"
+      ],
+      "files": [
+        {
+          "path": "src/lib/vibes.ts",
+          "type": "registry:lib",
+          "target": "@components/composa/vibes.ts"
+        },
+        {
+          "path": "src/lib/vibes.css",
+          "type": "registry:style",
+          "target": "@components/composa/vibes.css"
+        }
+      ],
+      "version": "1.0.0",
+      "changelog": {
+        "1.0.0": "First versioned release."
+      }
+    }
+  ]
+}

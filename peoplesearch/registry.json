@@ -1,0 +1,46 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "peoplesearch",
+  "homepage": "https://peoplesearch.im/developers/embed",
+  "items": [
+    {
+      "name": "people-search",
+      "type": "registry:block",
+      "title": "People search",
+      "author": "PeopleSearch.im <hello@peoplesearch.im>",
+      "description": "People search for the users of your own product: a plain-words search, a result list, and each person's profile and work email on demand, with a server route that keeps your key and checks your sign-in.",
+      "dependencies": [
+        "peoplesearch@^1.3.0"
+      ],
+      "registryDependencies": [
+        "button",
+        "input",
+        "skeleton"
+      ],
+      "envVars": {
+        "PEOPLESEARCH_API_KEY": ""
+      },
+      "categories": [
+        "search",
+        "crm",
+        "recruiting"
+      ],
+      "docs": "Without PEOPLESEARCH_API_KEY it shows invented sample people while you develop. Put your own sign-in in the route's authorize() before you go live: until then it refuses every call in production. Guide: https://peoplesearch.im/developers/embed",
+      "files": [
+        {
+          "path": "registry/people-search/people-search.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/people-search/route.ts",
+          "type": "registry:file",
+          "target": "app/api/people-search/route.ts"
+        },
+        {
+          "path": "registry/people-search/sync-removals.ts",
+          "type": "registry:lib"
+        }
+      ]
+    }
+  ]
+}
