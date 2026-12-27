@@ -135,7 +135,7 @@
         }
       ],
       "meta": {
-        "height": "995px",
+        "height": "1027px",
         "tier": "free"
       },
       "categories": [
@@ -381,7 +381,7 @@
         }
       ],
       "meta": {
-        "height": "479px",
+        "height": "476px",
         "tier": "free"
       },
       "categories": [
@@ -478,7 +478,7 @@
         }
       ],
       "meta": {
-        "height": "1164px",
+        "height": "1210px",
         "tier": "free"
       },
       "categories": [
@@ -2087,7 +2087,7 @@
         }
       ],
       "meta": {
-        "height": "1023px",
+        "height": "1061px",
         "tier": "free"
       },
       "categories": [
@@ -4178,7 +4178,8 @@
       "categories": [
         "gallery"
       ],
-      "type": "registry:block"
+      "type": "registry:block",
+      "docs": "Requires a `base-*` style in components.json (the `shadcn init` default). Legacy `new-york`/`radix-*` styles install Radix primitives, which reject the `render` prop this block uses."
     },
     {
       "name": "gallery-4",
@@ -4298,6 +4299,7 @@
         "avatar",
         "badge",
         "button",
+        "dialog",
         "field",
         "input",
         "select",
@@ -4330,7 +4332,8 @@
           "success": "oklch(0.765 0.177 163.223)",
           "warning": "oklch(0.828 0.189 84.429)"
         }
-      }
+      },
+      "docs": "Requires a `base-*` style in components.json (the `shadcn init` default). Legacy `new-york`/`radix-*` styles install Radix primitives, which reject the `render` prop this block uses."
     },
     {
       "name": "notifications-3",
@@ -6564,7 +6567,7 @@
         }
       ],
       "meta": {
-        "height": "1142px",
+        "height": "1158px",
         "tier": "free"
       },
       "categories": [
@@ -7153,7 +7156,7 @@
         }
       ],
       "meta": {
-        "height": "1295px",
+        "height": "1299px",
         "tier": "free"
       },
       "categories": [
@@ -7811,7 +7814,7 @@
         }
       ],
       "meta": {
-        "height": "999px",
+        "height": "1027px",
         "tier": "free"
       },
       "categories": [
@@ -8779,7 +8782,7 @@
         }
       ],
       "meta": {
-        "height": "637px",
+        "height": "643px",
         "tier": "free"
       },
       "categories": [
@@ -9074,7 +9077,7 @@
         }
       ],
       "meta": {
-        "height": "873px",
+        "height": "881px",
         "tier": "free"
       },
       "categories": [
@@ -9468,7 +9471,7 @@
         }
       ],
       "meta": {
-        "height": "935px",
+        "height": "932px",
         "tier": "free"
       },
       "categories": [
@@ -9698,15 +9701,14 @@
       "name": "saas-landing",
       "type": "registry:block",
       "title": "SaaS Landing",
-      "description": "Complete SaaS marketing homepage template assembled from free blocks: hero section, social proof, features, stats, testimonials, pricing, FAQ, and a closing CTA.",
+      "description": "Complete SaaS landing page template for a product with a dashboard: a hero with a live chart and metric tabs, customer logos, a three-step walkthrough, an access table, a privacy panel, a customer quote, pricing with monthly and yearly plans, an FAQ with a message form, and a footer with an import drawing.",
       "categories": [
-        "bento",
-        "cta",
         "faqs",
         "features",
         "footer",
         "header",
         "hero",
+        "how-it-works",
         "logo-cloud",
         "pricing",
         "stats",
@@ -9714,6 +9716,7 @@
       ],
       "dependencies": [
         "next-themes",
+        "recharts",
         "sonner",
         "@base-ui/react"
       ],
@@ -9722,15 +9725,17 @@
         "avatar",
         "badge",
         "button",
-        "card",
+        "chart",
         "dialog",
         "dropdown-menu",
         "field",
         "input",
-        "separator",
+        "navigation-menu",
         "sheet",
         "sonner",
+        "tabs",
         "textarea",
+        "toggle-group",
         "utils"
       ],
       "files": [
@@ -9745,19 +9750,9 @@
           "target": "app/saas-landing/page.tsx"
         },
         {
-          "path": "registry/templates/saas-landing/components/bento.tsx",
-          "type": "registry:component",
-          "target": "components/saas-landing/bento.tsx"
-        },
-        {
           "path": "registry/templates/saas-landing/components/brand-marks.tsx",
           "type": "registry:component",
           "target": "components/saas-landing/brand-marks.tsx"
-        },
-        {
-          "path": "registry/templates/saas-landing/components/cta.tsx",
-          "type": "registry:component",
-          "target": "components/saas-landing/cta.tsx"
         },
         {
           "path": "registry/templates/saas-landing/components/faqs.tsx",
@@ -9785,6 +9780,11 @@
           "target": "components/saas-landing/hero.tsx"
         },
         {
+          "path": "registry/templates/saas-landing/components/how-it-works.tsx",
+          "type": "registry:component",
+          "target": "components/saas-landing/how-it-works.tsx"
+        },
+        {
           "path": "registry/templates/saas-landing/components/logo-cloud.tsx",
           "type": "registry:component",
           "target": "components/saas-landing/logo-cloud.tsx"
@@ -9809,38 +9809,54 @@
         "kind": "template",
         "tier": "free"
       },
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.432 0.095 166.913)",
+          "warning": "oklch(0.473 0.137 46.201)",
+          "info": "oklch(0.443 0.110 240.790)"
+        },
+        "dark": {
+          "success": "oklch(0.765 0.177 163.223)",
+          "warning": "oklch(0.828 0.189 84.429)",
+          "info": "oklch(0.746 0.160 232.661)"
+        }
+      },
       "docs": "Requires a `base-*` style in components.json (the `shadcn init` default). Legacy `new-york`/`radix-*` styles install Radix primitives, which reject the `render` prop this block uses."
     },
     {
       "name": "startup",
       "type": "registry:block",
       "title": "Startup",
-      "description": "Lean startup landing page template for early-stage products and waitlists: centered hero section with inline email capture, stats, feature grid, how it works timeline, testimonial, and waitlist signup.",
+      "description": "Startup landing page template for early-stage products and waitlists: centered hero with a product drawing, bento features, launch week timeline, founder story, one-plan pricing with a monthly and yearly switch, FAQ with a question form, and waitlist signup.",
       "categories": [
-        "features",
+        "about",
+        "bento",
+        "coming-soon",
+        "faqs",
         "footer",
         "header",
         "hero",
-        "how-it-works",
-        "newsletter",
-        "stats",
-        "testimonials"
+        "pricing",
+        "timeline"
       ],
       "dependencies": [
         "sonner",
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "accordion",
         "avatar",
         "badge",
         "button",
         "card",
-        "checkbox",
+        "collapsible",
+        "dialog",
+        "field",
         "input",
-        "label",
         "separator",
-        "sheet",
         "sonner",
+        "tabs",
+        "textarea",
         "utils"
       ],
       "files": [
@@ -9858,6 +9874,11 @@
           "path": "registry/templates/startup/components/brand-marks.tsx",
           "type": "registry:component",
           "target": "components/startup/brand-marks.tsx"
+        },
+        {
+          "path": "registry/templates/startup/components/faqs.tsx",
+          "type": "registry:component",
+          "target": "components/startup/faqs.tsx"
         },
         {
           "path": "registry/templates/startup/components/features.tsx",
@@ -9880,29 +9901,39 @@
           "target": "components/startup/hero.tsx"
         },
         {
-          "path": "registry/templates/startup/components/how-it-works.tsx",
+          "path": "registry/templates/startup/components/launch-week.tsx",
           "type": "registry:component",
-          "target": "components/startup/how-it-works.tsx"
+          "target": "components/startup/launch-week.tsx"
         },
         {
-          "path": "registry/templates/startup/components/newsletter.tsx",
+          "path": "registry/templates/startup/components/pricing.tsx",
           "type": "registry:component",
-          "target": "components/startup/newsletter.tsx"
+          "target": "components/startup/pricing.tsx"
         },
         {
-          "path": "registry/templates/startup/components/stats.tsx",
+          "path": "registry/templates/startup/components/story.tsx",
           "type": "registry:component",
-          "target": "components/startup/stats.tsx"
+          "target": "components/startup/story.tsx"
         },
         {
-          "path": "registry/templates/startup/components/testimonials.tsx",
+          "path": "registry/templates/startup/components/waitlist.tsx",
           "type": "registry:component",
-          "target": "components/startup/testimonials.tsx"
+          "target": "components/startup/waitlist.tsx"
         }
       ],
       "meta": {
         "kind": "template",
         "tier": "free"
+      },
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.432 0.095 166.913)",
+          "info": "oklch(0.443 0.110 240.790)"
+        },
+        "dark": {
+          "success": "oklch(0.765 0.177 163.223)",
+          "info": "oklch(0.746 0.160 232.661)"
+        }
       },
       "docs": "Requires a `base-*` style in components.json (the `shadcn init` default). Legacy `new-york`/`radix-*` styles install Radix primitives, which reject the `render` prop this block uses."
     },
@@ -9910,24 +9941,21 @@
       "name": "saas-landing-2",
       "type": "registry:block",
       "title": "SaaS Landing 2",
-      "description": "Product-tour SaaS landing page template: hero section with announcement pill, browser-framed gallery, tabbed features, how it works stepper, integrations, comparison, stats, testimonial, pricing, and FAQ.",
+      "description": "Product-tour SaaS landing page template: hero section with a product window, logo cloud, bento grid of drawn product scenes, stats with a weekly chart, tabbed features, pricing, testimonials, FAQ, and a call to action.",
       "categories": [
-        "comparison",
+        "bento",
         "cta",
         "faqs",
         "features",
         "footer",
-        "gallery",
         "header",
         "hero",
-        "how-it-works",
-        "integrations",
+        "logo-cloud",
         "pricing",
         "stats",
         "testimonials"
       ],
       "dependencies": [
-        "sonner",
         "@base-ui/react"
       ],
       "registryDependencies": [
@@ -9935,16 +9963,11 @@
         "avatar",
         "badge",
         "button",
-        "card",
-        "dialog",
-        "field",
-        "input",
-        "label",
+        "navigation-menu",
         "separator",
         "sheet",
-        "sonner",
+        "table",
         "tabs",
-        "textarea",
         "utils"
       ],
       "files": [
@@ -9964,14 +9987,14 @@
           "target": "components/saas-landing-2/brand-marks.tsx"
         },
         {
-          "path": "registry/templates/saas-landing-2/components/comparison.tsx",
-          "type": "registry:component",
-          "target": "components/saas-landing-2/comparison.tsx"
-        },
-        {
           "path": "registry/templates/saas-landing-2/components/cta.tsx",
           "type": "registry:component",
           "target": "components/saas-landing-2/cta.tsx"
+        },
+        {
+          "path": "registry/templates/saas-landing-2/components/deployments.tsx",
+          "type": "registry:component",
+          "target": "components/saas-landing-2/deployments.tsx"
         },
         {
           "path": "registry/templates/saas-landing-2/components/faqs.tsx",
@@ -9989,11 +10012,6 @@
           "target": "components/saas-landing-2/footer.tsx"
         },
         {
-          "path": "registry/templates/saas-landing-2/components/gallery.tsx",
-          "type": "registry:component",
-          "target": "components/saas-landing-2/gallery.tsx"
-        },
-        {
           "path": "registry/templates/saas-landing-2/components/header.tsx",
           "type": "registry:component",
           "target": "components/saas-landing-2/header.tsx"
@@ -10004,14 +10022,9 @@
           "target": "components/saas-landing-2/hero.tsx"
         },
         {
-          "path": "registry/templates/saas-landing-2/components/how-it-works.tsx",
+          "path": "registry/templates/saas-landing-2/components/logo-cloud.tsx",
           "type": "registry:component",
-          "target": "components/saas-landing-2/how-it-works.tsx"
-        },
-        {
-          "path": "registry/templates/saas-landing-2/components/integrations.tsx",
-          "type": "registry:component",
-          "target": "components/saas-landing-2/integrations.tsx"
+          "target": "components/saas-landing-2/logo-cloud.tsx"
         },
         {
           "path": "registry/templates/saas-landing-2/components/pricing.tsx",
@@ -10033,17 +10046,30 @@
         "kind": "template",
         "tier": "free"
       },
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.432 0.095 166.913)",
+          "warning": "oklch(0.473 0.137 46.201)"
+        },
+        "dark": {
+          "success": "oklch(0.765 0.177 163.223)",
+          "warning": "oklch(0.828 0.189 84.429)"
+        }
+      },
       "docs": "Requires a `base-*` style in components.json (the `shadcn init` default). Legacy `new-york`/`radix-*` styles install Radix primitives, which reject the `render` prop this block uses."
     },
     {
       "name": "dashboard",
       "type": "registry:block",
       "title": "Dashboard",
-      "description": "Logged-in dashboard app template with a collapsible sidebar and command palette top bar wrapping stat cards, an interactive area chart, and a sortable, paginated data table.",
+      "description": "Shop admin dashboard template built from free blocks: an overview with today's packing list and sales by month, sortable and filterable order and customer tables, product cards with stock levels, sales reports with best sellers and order sources, settings with a live preview, search and notifications.",
       "categories": [
         "app-shell",
         "charts",
         "dashboard",
+        "empty-states",
+        "notifications",
+        "settings",
         "table"
       ],
       "dependencies": [
@@ -10053,21 +10079,31 @@
         "@base-ui/react"
       ],
       "registryDependencies": [
+        "alert-dialog",
         "avatar",
         "badge",
         "button",
         "card",
         "chart",
         "checkbox",
-        "command",
+        "dialog",
         "dropdown-menu",
+        "empty",
+        "field",
         "input",
+        "input-group",
         "kbd",
+        "label",
+        "popover",
+        "radio-group",
+        "scroll-area",
         "select",
         "sheet",
         "sidebar",
         "sonner",
+        "switch",
         "table",
+        "textarea",
         "utils"
       ],
       "files": [
@@ -10092,24 +10128,151 @@
           "target": "components/dashboard/brand-marks.tsx"
         },
         {
-          "path": "registry/templates/dashboard/components/charts.tsx",
+          "path": "registry/templates/dashboard/components/customer-sheet.tsx",
           "type": "registry:component",
-          "target": "components/dashboard/charts.tsx"
+          "target": "components/dashboard/customer-sheet.tsx"
         },
         {
-          "path": "registry/templates/dashboard/components/dashboard.tsx",
+          "path": "registry/templates/dashboard/components/customers.tsx",
           "type": "registry:component",
-          "target": "components/dashboard/dashboard.tsx"
+          "target": "components/dashboard/customers.tsx"
         },
         {
-          "path": "registry/templates/dashboard/components/table.tsx",
+          "path": "registry/templates/dashboard/components/data-table-tools.tsx",
           "type": "registry:component",
-          "target": "components/dashboard/table.tsx"
+          "target": "components/dashboard/data-table-tools.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/data-table.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/data-table.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/icons.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/icons.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/navigation.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/navigation.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/new-order.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/new-order.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/notifications.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/notifications.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/order-menu.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/order-menu.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/order-sheet.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/order-sheet.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/order-sources.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/order-sources.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/orders.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/orders.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/overview.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/overview.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/parts.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/parts.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/product-dialog.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/product-dialog.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/products.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/products.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/recent-orders.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/recent-orders.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/reports.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/reports.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/sales-year.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/sales-year.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/search-results.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/search-results.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/settings-preview.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/settings-preview.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/settings.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/settings.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/shop-data.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/shop-data.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/shop-sales.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/shop-sales.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/shop-store.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/shop-store.tsx"
+        },
+        {
+          "path": "registry/templates/dashboard/components/todays-work.tsx",
+          "type": "registry:component",
+          "target": "components/dashboard/todays-work.tsx"
         }
       ],
       "meta": {
         "kind": "template",
         "tier": "free"
+      },
+      "cssVars": {
+        "light": {
+          "success": "oklch(0.432 0.095 166.913)",
+          "warning": "oklch(0.473 0.137 46.201)",
+          "info": "oklch(0.443 0.110 240.790)"
+        },
+        "dark": {
+          "success": "oklch(0.765 0.177 163.223)",
+          "warning": "oklch(0.828 0.189 84.429)",
+          "info": "oklch(0.746 0.160 232.661)"
+        }
       },
       "docs": "Requires a `base-*` style in components.json (the `shadcn init` default). Legacy `new-york`/`radix-*` styles install Radix primitives, which reject the `render` prop this block uses."
     },

@@ -1828,6 +1828,79 @@
       ]
     },
     {
+      "name": "footer-section-02",
+      "type": "registry:block",
+      "title": "Editorial wordmark footer",
+      "description": "A framed editorial footer with an indigo border and paper grain overlay, a full-width auto-fitting wordmark, tagline, live IST clock, copy-to-clipboard email, social row, and three link columns.",
+      "categories": [
+        "marketing"
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "meta": {
+        "id": "SEC-YTA3WC",
+        "library": "templates",
+        "types": [
+          "footer"
+        ],
+        "styles": [
+          "minimal",
+          "motion"
+        ],
+        "publishedAt": "2026-12-26",
+        "useCases": [
+          "Design studios and software agency websites",
+          "Editorial landing pages with bold wordmark footers",
+          "Product sites with a live clock and copyable email"
+        ],
+        "a11y": {
+          "reducedMotion": "The wordmark's letters appear at once, the link arrows show and hide in place, and hover colours and the copy icon change without transitions.",
+          "keyboard": [
+            {
+              "keys": "Tab",
+              "action": "Moves through the links, social links and the copy-email button in the order they are shown. A focused link shows its arrow; the focused email shows its copy icon."
+            },
+            {
+              "keys": "Enter / Space",
+              "action": "Copies the email address when the email button is focused. Enter also opens the focused link."
+            }
+          ],
+          "notes": [
+            "The email button is named \"Copy\" followed by the visible address, and a polite status message says \"Email copied\" once the copy has worked. If the clipboard refuses, nothing claims it worked.",
+            "Below 1024px the cells are rearranged in the page itself, not only with CSS order, so focus and reading order match what is shown.",
+            "The wordmark is a paragraph, not a heading, so the footer adds no second h1. Its split letters are hidden, and a visually hidden copy reads it as one word.",
+            "Decorative grain overlay and hover arrows are marked aria-hidden.",
+            "The footer element is the page's contentinfo landmark when it sits outside main."
+          ],
+          "gaps": [
+            "The column titles are plain text and the link lists aren't in a nav, so a screen reader can't jump to them by name.",
+            "The wordmark's letters start hidden in the server HTML, so without JavaScript the wordmark doesn't show."
+          ]
+        },
+        "motion": [
+          "When the footer scrolls into view, the wordmark's letters swing in 30ms apart: each slides in from the left, tilts upright from -15° and turns from indigo to ink over 720ms, settling with a slight overshoot.",
+          "Hovering the wordmark turns it indigo over 300ms.",
+          "Hovering a link with a mouse, or reaching it with the keyboard, flies a small up-right arrow in beside its label from the lower left in 240ms; leaving sends it out to the upper right in 200ms.",
+          "Hovering a cell lifts it above the paper grain, which fades out of that cell over 200ms and comes back at once when the pointer leaves.",
+          "Copying the email swaps its copy icon for a check in 200ms for two seconds; from 640px up the copy icon only shows while the email is hovered or focused.",
+          "With reduced motion nothing moves: the letters appear at once, the arrows show and hide in place, and colours and icons change without transitions."
+        ]
+      },
+      "files": [
+        {
+          "path": "registry/sections/footer-section-02/footer-section-02.tsx",
+          "type": "registry:block",
+          "target": "components/sections/footer-section-02/footer-section-02.tsx"
+        },
+        {
+          "path": "registry/sections/footer-section-02/DESIGN.md",
+          "type": "registry:file",
+          "target": "components/sections/footer-section-02/DESIGN.md"
+        }
+      ]
+    },
+    {
       "name": "statement-section",
       "type": "registry:block",
       "title": "Parted statement",

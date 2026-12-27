@@ -1355,14 +1355,15 @@
       "name": "permission-request",
       "type": "registry:ui",
       "title": "Permission request",
-      "description": "An agent asks a question mid run before it runs something: the exact command, its risk, and a once/session/always scope with Allow and Deny from the keyboard.",
+      "description": "An agent asks a question mid run before it runs something: the exact command first, its risk, what it changes, and a once/session/always scope with Allow and Deny from the keyboard. Decided, it folds into a one-line record.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/knowns-icons.json",
         "https://ui.knowns.dev/r/badge.json",
         "https://ui.knowns.dev/r/button.json",
-        "https://ui.knowns.dev/r/code-block.json",
-        "https://ui.knowns.dev/r/kbd.json"
+        "https://ui.knowns.dev/r/kbd.json",
+        "https://ui.knowns.dev/r/motion.json",
+        "https://ui.knowns.dev/r/segmented-control.json"
       ],
       "files": [
         {
@@ -3404,13 +3405,12 @@
       "name": "booking-card",
       "type": "registry:block",
       "title": "Booking card",
-      "description": "Book a meeting in one card: a month calendar, the day's free times, a duration, a repeat rule and the time zone, then a confirm step with a summary and a note, and a booked state. Built on calendar and time-slots.",
+      "description": "Book a meeting one choice at a time: pick a day and the month folds to its week, pick a time and it moves up to become the booking, then confirm with a repeat rule and a note. The choice stays in view until it is booked. Built on calendar and time-slots.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/button.json",
         "https://ui.knowns.dev/r/calendar.json",
         "https://ui.knowns.dev/r/motion.json",
-        "https://ui.knowns.dev/r/segmented-control.json",
         "https://ui.knowns.dev/r/select.json",
         "https://ui.knowns.dev/r/textarea.json",
         "https://ui.knowns.dev/r/time-slots.json"
@@ -3564,8 +3564,7 @@
         "https://ui.knowns.dev/r/dialog.json",
         "https://ui.knowns.dev/r/progress.json",
         "https://ui.knowns.dev/r/secret-field.json",
-        "https://ui.knowns.dev/r/settings-layout.json",
-        "https://ui.knowns.dev/r/tooltip.json"
+        "https://ui.knowns.dev/r/settings-layout.json"
       ],
       "files": [
         {
@@ -3661,11 +3660,11 @@
       "name": "setup-wizard",
       "type": "registry:block",
       "title": "Setup wizard",
-      "description": "A multi-step setup on the Stepper: per-step validation, Back, Next and Skip, a review step, a final success state, focus to the step heading and optional URL sync. Works in a page or a dialog.",
+      "description": "A multi-step setup that becomes its own receipt: the open step folds into one line that keeps the answer, and any finished line opens again to change it. Per-step validation, Back, Next and Skip, an optional review, a final success state, focus to the step heading and optional URL sync. Works in a page or a dialog.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/button.json",
-        "https://ui.knowns.dev/r/stepper.json"
+        "https://ui.knowns.dev/r/motion.json"
       ],
       "files": [
         {
@@ -4213,7 +4212,7 @@
       "name": "call-overlay",
       "type": "registry:ui",
       "title": "Call overlay",
-      "description": "A call and recording overlay for AI voice apps, built on live-activity: connecting, live, on hold, muted, recording and ended in a collapsed pill with a timer, mute and end, opening into a card with who is speaking, hold, record and a confirmed end. A recording variant has pause, stop and discard. Controlled; bring your own timer and audio.",
+      "description": "A call and recording overlay for AI voice apps, built on live-activity: the call's voice is one line of ink that is solid when the agent speaks, hollow when you do, gathers while it thinks, breaks on hold and closes at your end when muted. It travels from the pill (timer, mute, end) into the card (who is speaking, hold, record, a confirmed end) and keeps the turns of the call as a line when it is over. A recording variant has pause, stop and discard. Controlled; bring your own timer and audio.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/button.json",
@@ -4232,6 +4231,16 @@
           "path": "registry/knowns/ui/knowns/call-overlay/call-state.ts",
           "type": "registry:ui",
           "target": "components/ui/knowns/call-overlay/call-state.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/call-overlay/call-voice-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/call-overlay/call-voice-utils.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/call-overlay/call-voice.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/call-overlay/call-voice.tsx"
         }
       ]
     },
@@ -5626,6 +5635,45 @@
       ]
     },
     {
+      "name": "math",
+      "type": "registry:ui",
+      "title": "Math",
+      "description": "LaTeX formulas rendered with lazily loaded KaTeX (HTML and accessible MathML): inline and display view, formula syntax rules that ignore money and shell variables, and a remark helper for Markdown.",
+      "dependencies": [
+        "katex@^0.16.22"
+      ],
+      "registryDependencies": [
+        "https://ui.knowns.dev/r/knowns-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/knowns/ui/knowns/math/math.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/math/math.tsx"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/math/katex-css.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/math/katex-css.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/math/katex.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/math/katex.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/math/remark.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/math/remark.ts"
+        },
+        {
+          "path": "registry/knowns/ui/knowns/math/syntax.ts",
+          "type": "registry:ui",
+          "target": "components/ui/knowns/math/syntax.ts"
+        }
+      ]
+    },
+    {
       "name": "menu",
       "type": "registry:ui",
       "title": "Menu",
@@ -6472,8 +6520,9 @@
       "name": "token-stream",
       "type": "registry:ui",
       "title": "Token stream",
-      "description": "Text arriving token by token with a caret, like a model's reply; or follow a real stream.",
+      "description": "Text arriving token by token, like a model's reply; or follow a real stream. The newest words are warm and cool as the next ones land, and the caret glides along.",
       "registryDependencies": [
+        "https://ui.knowns.dev/r/motion.json",
         "https://ui.knowns.dev/r/text-animation-core.json"
       ],
       "files": [
@@ -6781,7 +6830,7 @@
       "name": "uploader",
       "type": "registry:ui",
       "title": "Uploader",
-      "description": "A managed multi-file drop: a drop area that counts the files held over it, then a row per file with a type badge, progress and time left, done, failed with Retry, or rejected with the reason, and a footer with the count and Clear.",
+      "description": "A managed multi-file drop that makes room: files held over the card open a seat each, land in it and become rows, with progress and time left, done, failed with Retry, or rejected with the reason, and a footer with the count and Clear.",
       "registryDependencies": [
         "https://ui.knowns.dev/r/knowns-core.json",
         "https://ui.knowns.dev/r/button.json",

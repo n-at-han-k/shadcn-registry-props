@@ -779,7 +779,7 @@
           ".ic-lump::before": {
             "content": "\"\"",
             "position": "absolute",
-            "inset": "46% 5% calc(var(--ic-reach) * -0.26) calc(var(--ic-reach) * -1)",
+            "inset": "min(46%, 34px) 5% calc(var(--ic-reach) * -0.26) calc(var(--ic-reach) * -1)",
             "border-radius": "24px 0 24px 30px",
             "background": "linear-gradient(90deg, color-mix(in srgb, var(--ic-cast, var(--color-ic-cast)) 46%, transparent), color-mix(in srgb, var(--ic-cast, var(--color-ic-cast)) 72%, transparent) calc(var(--ic-reach) * 1.3))",
             "filter": "blur(1.3px)"
@@ -967,9 +967,17 @@
               "color": "var(--color-ic-ink)"
             },
             ".ic-field .ic-typed[data-lettered]::selection": {
-              "background": "#9cffb4",
+              "background": "transparent",
               "color": "transparent",
               "-webkit-text-fill-color": "transparent"
+            },
+            ".ic-field .ic-typed[data-lettered][type=\"email\"]::selection": {
+              "background": "#9cffb4"
+            },
+            ".ic-field:focus-within .ic-stained": {
+              "--color-ic-wood": "#91a651",
+              "--color-ic-wood-low": "#868c3f",
+              "--color-ic-wood-top": "#96c76f"
             }
           },
           ".ic-letters": {
@@ -1354,7 +1362,7 @@
           ".ic-tooltip": {
             "--ic-tail": "0px"
           },
-          ".ic-dab, .ic-stick": {
+          ".ic-hole, .ic-stick": {
             "display": "none"
           },
           ".ic-mast": {
@@ -1392,50 +1400,44 @@
           },
           ".ic-tooltip[data-side=\"top\"]": {
             "padding-bottom": "30px",
-            "translate": "14px 17px",
-            "--ic-lean": "-6deg"
+            "translate": "24px 17px",
+            "clip-path": "inset(-24px -40px 11.6px -40px)"
           },
-          ".ic-tooltip[data-side=\"bottom\"]": {
-            "padding-top": "30px",
-            "translate": "14px -17px",
-            "--ic-lean": "6deg"
-          },
-          ".ic-tooltip:is([data-side=\"top\"], [data-side=\"bottom\"]) .ic-mast": {
-            "transform": "rotate(var(--ic-lean))",
+          ".ic-tooltip[data-side=\"top\"] .ic-mast": {
+            "transform": "rotate(-6deg)",
             "animation": "ic-rise 380ms cubic-bezier(0.3, 1.7, 0.5, 1)"
           },
-          ".ic-tooltip[data-side=\"bottom\"] .ic-mast": {
-            "transform-origin": "6px 0"
+          ".ic-tooltip[data-side=\"top\"] .ic-pennant": {
+            "rotate": "5deg"
           },
-          ".ic-tooltip:is([data-side=\"top\"], [data-side=\"bottom\"]) .ic-pennant": {
-            "rotate": "calc(var(--ic-lean) * -0.83)"
-          },
-          ".ic-tooltip:is([data-side=\"top\"], [data-side=\"bottom\"]) .ic-stick": {
+          ".ic-tooltip[data-side=\"top\"] .ic-stick": {
             "display": "block",
             "position": "absolute",
             "left": "-3px",
             "top": "-7px",
             "width": "7px",
-            "height": "calc(100% + 29px)",
+            "height": "calc(100% + 42px)",
             "border-radius": "4px",
             "background": "linear-gradient(90deg, #a4602f, #e0a066 35%, #f3c592 70%, #d08a50)",
             "box-shadow": "0 0 1px #3a1c08"
           },
-          ".ic-tooltip[data-side=\"bottom\"] .ic-stick": {
-            "top": "-22px"
-          },
-          ".ic-tooltip:is([data-side=\"top\"], [data-side=\"bottom\"]) .ic-dab": {
+          ".ic-tooltip[data-side=\"top\"] .ic-hole": {
             "display": "block",
             "position": "absolute",
-            "z-index": "1",
-            "left": "-9px",
-            "bottom": "1px",
-            "width": "26px",
-            "height": "15px"
+            "left": "-4px",
+            "bottom": "11px",
+            "width": "13px",
+            "height": "5px",
+            "border-radius": "50%",
+            "background": "#1a0a04"
           },
-          ".ic-tooltip[data-side=\"bottom\"] .ic-dab": {
-            "bottom": "auto",
-            "top": "1px"
+          ".ic-hole::after": {
+            "content": "\"\"",
+            "position": "absolute",
+            "z-index": "1",
+            "inset": "0",
+            "border-radius": "inherit",
+            "background": "linear-gradient(#0000 35%, #1a0a04 85%)"
           },
           ".ic-ball, .ic-dish": {
             "background": "var(--ic-drawing) 0 0 / 100% 100% no-repeat var(--ic-clay)",

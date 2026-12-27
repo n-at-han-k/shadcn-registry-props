@@ -111,6 +111,36 @@
       }
     },
     {
+      "name": "hold-button",
+      "type": "registry:ui",
+      "title": "Hold to confirm",
+      "description": "A button for what can't be undone: it fills while you hold it, and acts once it's full. Let go early and it empties. A screen reader presses it twice instead.",
+      "docs": "Import it from `@/components/ily2a/hold-button`. Props and examples: https://ui.ily2a.net/docs/components/hold-button",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/spinner"
+      ],
+      "files": [
+        {
+          "path": "src/registry/hold-button/hold-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/hold-button.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "on-destructive": "oklch(from var(--destructive) clamp(0, (0.6 - l) * 1000, 1) 0 h)",
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "dark": {
+          "on-destructive": "oklch(from var(--destructive) clamp(0, (0.6 - l) * 1000, 1) 0 h)",
+          "color-clear": "rgba(0, 0, 0, 0)"
+        }
+      }
+    },
+    {
       "name": "back-to-top",
       "type": "registry:ui",
       "title": "Back to top",
@@ -256,10 +286,10 @@
       "cssVars": {
         "light": {
           "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
-          "contribution-1": "color-mix(in oklab, var(--primary) 50%, black)",
-          "contribution-2": "var(--primary)",
-          "contribution-3": "color-mix(in oklab, var(--primary) 50%, white)",
-          "contribution-4": "color-mix(in oklab, var(--primary) 15%, white)"
+          "contribution-1": "color-mix(in oklab, var(--primary) 30%, transparent)",
+          "contribution-2": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "contribution-3": "color-mix(in oklab, var(--primary) 75%, transparent)",
+          "contribution-4": "var(--primary)"
         },
         "dark": {
           "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
@@ -1155,6 +1185,44 @@
       }
     },
     {
+      "name": "voice-input",
+      "type": "registry:ui",
+      "title": "Voice input",
+      "description": "Speak, and it's written down: bars that follow your voice, the words coming in over them, and Done to keep them. It uses the browser's own speech recognition, or a service of yours.",
+      "docs": "Import it from `@/components/ily2a/voice-input`. Props and examples: https://ui.ily2a.net/docs/components/voice-input",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/voice-input/voice-input.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/voice-input.tsx"
+        },
+        {
+          "path": "src/registry/voice-input/voice-source.ts",
+          "type": "registry:ui",
+          "target": "components/ily2a/voice-source.ts"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        },
+        "dark": {
+          "glass-border": "var(--border)",
+          "surface-blur": "color-mix(in oklab, var(--card) 50%, transparent)",
+          "brand-glow-strong": "color-mix(in oklab, var(--primary) 50%, transparent)"
+        }
+      }
+    },
+    {
       "name": "checkbox",
       "type": "registry:ui",
       "title": "Checkbox",
@@ -1665,6 +1733,27 @@
           }
         }
       }
+    },
+    {
+      "name": "card-stack",
+      "type": "registry:ui",
+      "title": "Card stack",
+      "description": "Cards in a pile. Swipe the top one away, or press a button, and the next comes up. Round and round, or until there are none.",
+      "docs": "Import it from `@/components/ily2a/card-stack`. Props and examples: https://ui.ily2a.net/docs/components/card-stack",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "registryDependencies": [
+        "@ily2a/button"
+      ],
+      "files": [
+        {
+          "path": "src/registry/card-stack/card-stack.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/card-stack.tsx"
+        }
+      ]
     },
     {
       "name": "dropdown-menu",
@@ -2548,6 +2637,37 @@
       }
     },
     {
+      "name": "compare",
+      "type": "registry:ui",
+      "title": "Compare",
+      "description": "Two pictures of the same thing, one over the other, and a line you drag between them. A swipe up or down still scrolls the page. Built on UI SDK's Slider.",
+      "docs": "Import it from `@/components/ily2a/compare`. Props and examples: https://ui.ily2a.net/docs/components/compare",
+      "dependencies": [
+        "motion@^15.0.2",
+        "@ui-sdk/react@0.1.0-beta.26",
+        "@ui-sdk/core@0.1.0-beta.26"
+      ],
+      "files": [
+        {
+          "path": "src/registry/compare/compare.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/compare.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "on-scrim": "white",
+          "image-outline": "color-mix(in oklab, black 10%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 10%, transparent)"
+        },
+        "dark": {
+          "on-scrim": "white",
+          "image-outline": "color-mix(in oklab, white 10%, transparent)",
+          "shadow-deep": "color-mix(in oklab, black 30%, transparent)"
+        }
+      }
+    },
+    {
       "name": "middle-truncate",
       "type": "registry:ui",
       "title": "Middle truncate",
@@ -2876,6 +2996,40 @@
           "glass-border": "var(--border)",
           "item-highlight": "color-mix(in oklab, var(--foreground) 8%, transparent)",
           "switch-thumb": "color-mix(in oklab, var(--foreground) 35%, transparent)"
+        }
+      }
+    },
+    {
+      "name": "activity-grid",
+      "type": "registry:ui",
+      "title": "Activity grid",
+      "description": "Days as squares, a column a week, brighter the more was done. Point at one, tap it, or use the arrow keys to read it. No package.",
+      "docs": "Import it from `@/components/ily2a/activity-grid`. Props and examples: https://ui.ily2a.net/docs/components/activity-grid",
+      "files": [
+        {
+          "path": "src/registry/activity-grid/activity-grid.tsx",
+          "type": "registry:ui",
+          "target": "components/ily2a/activity-grid.tsx"
+        }
+      ],
+      "cssVars": {
+        "light": {
+          "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "contribution-1": "color-mix(in oklab, var(--primary) 30%, transparent)",
+          "contribution-2": "color-mix(in oklab, var(--primary) 50%, transparent)",
+          "contribution-3": "color-mix(in oklab, var(--primary) 75%, transparent)",
+          "contribution-4": "var(--primary)",
+          "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "color-clear": "rgba(0, 0, 0, 0)"
+        },
+        "dark": {
+          "contribution-0": "color-mix(in oklab, var(--foreground) 8%, transparent)",
+          "contribution-1": "color-mix(in oklab, var(--primary) 50%, black)",
+          "contribution-2": "var(--primary)",
+          "contribution-3": "color-mix(in oklab, var(--primary) 50%, white)",
+          "contribution-4": "color-mix(in oklab, var(--primary) 15%, white)",
+          "scrollbar": "color-mix(in oklab, var(--foreground) 10%, transparent)",
+          "color-clear": "rgba(0, 0, 0, 0)"
         }
       }
     },
