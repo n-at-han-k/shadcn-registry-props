@@ -310,6 +310,16 @@
           "path": "../../packages/ui/src/components/ui/list-card.tsx",
           "type": "registry:component",
           "target": "components/list-card/components/list-card.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/framed-card.tsx",
+          "type": "registry:component",
+          "target": "components/list-card/components/framed-card.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/registry/table/constants/table.ts",
+          "type": "registry:lib",
+          "target": "components/list-card/constants/table.ts"
         }
       ]
     },
@@ -465,6 +475,9 @@
           "type": "registry:lib",
           "target": "components/context-menu/constants/dropdown.ts"
         }
+      ],
+      "registryDependencies": [
+        "https://ui.usenotra.com/r/notra-kbd.json"
       ]
     },
     {
@@ -1634,7 +1647,8 @@
         }
       ],
       "registryDependencies": [
-        "dropdown-menu"
+        "dropdown-menu",
+        "https://ui.usenotra.com/r/notra-kbd.json"
       ]
     },
     {
@@ -2296,7 +2310,7 @@
         "checkbox",
         "context-menu",
         "https://ui.usenotra.com/r/notra-select.json",
-        "skeleton"
+        "https://ui.usenotra.com/r/notra-skeleton.json"
       ],
       "files": [
         {
@@ -6505,14 +6519,15 @@
       "title": "ChatGPT Source Chip",
       "description": "An inline citation pill with a hover card.",
       "dependencies": [
-        "cn"
+        "@base-ui/react",
+        "cn",
+        "cnfast"
       ],
       "registryDependencies": [
         "avatar",
         "badge",
         "button",
         "collapsible",
-        "hover-card",
         "separator",
         "sheet"
       ],
@@ -6542,7 +6557,9 @@
           "color-chatgpt-slider-thumb": "var(--chatgpt-slider-thumb)",
           "color-chatgpt-slider-dot": "var(--chatgpt-slider-dot)",
           "color-chatgpt-slider-dot-fill": "var(--chatgpt-slider-dot-fill)",
-          "color-chatgpt-pro": "var(--chatgpt-pro)"
+          "color-chatgpt-pro": "var(--chatgpt-pro)",
+          "transition-duration-fast": "150ms",
+          "transition-duration-instant": "100ms"
         },
         "light": {
           "chatgpt-bg": "#ffffff",
@@ -6619,6 +6636,21 @@
           "path": "../../packages/ui/src/components/registry/chatgpt/components/chatgpt-source-chip.tsx",
           "type": "registry:component",
           "target": "components/chatgpt/components/chatgpt-source-chip.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/hover-card.tsx",
+          "type": "registry:component",
+          "target": "components/chatgpt/components/hover-card.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/constants/hover-card.ts",
+          "type": "registry:lib",
+          "target": "components/chatgpt/constants/hover-card.ts"
+        },
+        {
+          "path": "../../packages/ui/src/constants/dropdown.ts",
+          "type": "registry:lib",
+          "target": "components/chatgpt/constants/dropdown.ts"
         }
       ]
     },
@@ -7128,7 +7160,7 @@
         "avatar",
         "button",
         "collapsible",
-        "popover",
+        "https://ui.usenotra.com/r/notra-popover.json",
         "sheet",
         "slider",
         "toggle-group"
@@ -7290,7 +7322,7 @@
         "button",
         "collapsible",
         "input-group",
-        "popover",
+        "https://ui.usenotra.com/r/notra-popover.json",
         "sheet",
         "slider",
         "toggle-group"
@@ -7449,7 +7481,9 @@
       "title": "ChatGPT",
       "description": "A full recreation of a ChatGPT conversation with thinking, web search, reasoning and the model picker, built on shadcn Base UI.",
       "dependencies": [
+        "@base-ui/react",
         "cn",
+        "cnfast",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -7458,10 +7492,9 @@
         "button",
         "card",
         "collapsible",
-        "hover-card",
         "input-group",
         "item",
-        "popover",
+        "https://ui.usenotra.com/r/notra-popover.json",
         "scroll-area",
         "separator",
         "sheet",
@@ -7499,7 +7532,9 @@
           "color-chatgpt-pro": "var(--chatgpt-pro)",
           "animate-chatgpt-burst": "chatgpt-burst 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards",
           "animate-chatgpt-flow": "chatgpt-flow 7s linear infinite",
-          "animate-chatgpt-twinkle": "chatgpt-twinkle 3.2s ease-in-out infinite"
+          "animate-chatgpt-twinkle": "chatgpt-twinkle 3.2s ease-in-out infinite",
+          "transition-duration-fast": "150ms",
+          "transition-duration-instant": "100ms"
         },
         "light": {
           "chatgpt-bg": "#ffffff",
@@ -7656,6 +7691,21 @@
           "path": "../../packages/ui/src/components/registry/chatgpt/components/chatgpt-source-chip.tsx",
           "type": "registry:component",
           "target": "components/chatgpt/components/chatgpt-source-chip.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/hover-card.tsx",
+          "type": "registry:component",
+          "target": "components/chatgpt/components/hover-card.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/constants/hover-card.ts",
+          "type": "registry:lib",
+          "target": "components/chatgpt/constants/hover-card.ts"
+        },
+        {
+          "path": "../../packages/ui/src/constants/dropdown.ts",
+          "type": "registry:lib",
+          "target": "components/chatgpt/constants/dropdown.ts"
         }
       ],
       "css": {
@@ -9836,12 +9886,13 @@
       "title": "Claude Sources",
       "description": "Source pills under an assistant reply, built on shadcn Badge.",
       "dependencies": [
-        "cn"
+        "@base-ui/react",
+        "cn",
+        "cnfast"
       ],
       "registryDependencies": [
         "avatar",
-        "collapsible",
-        "hover-card"
+        "collapsible"
       ],
       "cssVars": {
         "theme": {
@@ -9879,7 +9930,9 @@
           "color-claude-tooltip-fg": "var(--claude-tooltip-fg)",
           "font-claude": "\"Anthropic Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
           "font-claude-serif": "\"Anthropic Serif\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
-          "color-claude-usage": "var(--claude-usage)"
+          "color-claude-usage": "var(--claude-usage)",
+          "transition-duration-fast": "150ms",
+          "transition-duration-instant": "100ms"
         },
         "light": {
           "claude-bg": "#fcfcfb",
@@ -9977,6 +10030,21 @@
           "path": "../../packages/ui/src/components/registry/claude/lib/claude-search.ts",
           "type": "registry:lib",
           "target": "components/claude/lib/claude-search.ts"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/hover-card.tsx",
+          "type": "registry:component",
+          "target": "components/claude/components/hover-card.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/constants/hover-card.ts",
+          "type": "registry:lib",
+          "target": "components/claude/constants/hover-card.ts"
+        },
+        {
+          "path": "../../packages/ui/src/constants/dropdown.ts",
+          "type": "registry:lib",
+          "target": "components/claude/constants/dropdown.ts"
         }
       ]
     },
@@ -10278,7 +10346,9 @@
       "title": "Claude",
       "description": "A full recreation of the claude.ai chat with web search, serif replies, message actions and the model picker, built on shadcn Base UI.",
       "dependencies": [
+        "@base-ui/react",
         "cn",
+        "cnfast",
         "lucide-react"
       ],
       "registryDependencies": [
@@ -10287,7 +10357,6 @@
         "card",
         "collapsible",
         "https://ui.usenotra.com/r/notra-dropdown-menu.json",
-        "hover-card",
         "input-group",
         "item",
         "kbd",
@@ -10333,7 +10402,9 @@
           "color-claude-tooltip-fg": "var(--claude-tooltip-fg)",
           "font-claude": "\"Anthropic Sans\", ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", sans-serif",
           "font-claude-serif": "\"Anthropic Serif\", ui-serif, Georgia, Cambria, \"Times New Roman\", Times, serif",
-          "color-claude-usage": "var(--claude-usage)"
+          "color-claude-usage": "var(--claude-usage)",
+          "transition-duration-fast": "150ms",
+          "transition-duration-instant": "100ms"
         },
         "light": {
           "claude-bg": "#fcfcfb",
@@ -10536,6 +10607,21 @@
           "path": "../../packages/ui/src/components/registry/claude/hooks/use-claude-search-sequence.ts",
           "type": "registry:hook",
           "target": "components/claude/hooks/use-claude-search-sequence.ts"
+        },
+        {
+          "path": "../../packages/ui/src/components/ui/hover-card.tsx",
+          "type": "registry:component",
+          "target": "components/claude/components/hover-card.tsx"
+        },
+        {
+          "path": "../../packages/ui/src/constants/hover-card.ts",
+          "type": "registry:lib",
+          "target": "components/claude/constants/hover-card.ts"
+        },
+        {
+          "path": "../../packages/ui/src/constants/dropdown.ts",
+          "type": "registry:lib",
+          "target": "components/claude/constants/dropdown.ts"
         }
       ]
     },
@@ -12711,6 +12797,7 @@
       "title": "OpenCode Window",
       "description": "The OpenCode terminal surface that sets the background, monospace font and line grid.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -12781,6 +12868,7 @@
       "title": "OpenCode Logo",
       "description": "The block-letter OpenCode wordmark drawn on a cell grid and themed with tokens.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -12855,6 +12943,7 @@
       "title": "OpenCode Message",
       "description": "User prompts on a blue-ruled panel and indented assistant replies with OpenCode's markdown colors.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -12924,6 +13013,7 @@
       "title": "OpenCode Turn Footer",
       "description": "The blue square, agent, model and duration line that closes an assistant turn.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -12998,6 +13088,7 @@
       "title": "OpenCode Activity",
       "description": "Orange thoughts with a live Thinking spinner, plus muted read, web search and tool lines.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -13083,6 +13174,7 @@
       "title": "OpenCode Sources",
       "description": "Web search lines and a collapsible cited-sources list with an optional sequenced reveal.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -13178,6 +13270,7 @@
       "title": "OpenCode Composer",
       "description": "The prompt panel with agent, model, provider and effort, over a status row with the busy scanner, context and shortcuts.",
       "dependencies": [
+        "@base-ui/react",
         "cn"
       ],
       "registryDependencies": [
@@ -15469,7 +15562,8 @@
         "https://ui.usenotra.com/r/notra-table.json",
         "https://ui.usenotra.com/r/icon-tabs.json",
         "https://ui.usenotra.com/r/status-badge.json",
-        "textarea"
+        "textarea",
+        "tabs"
       ],
       "files": [
         {
