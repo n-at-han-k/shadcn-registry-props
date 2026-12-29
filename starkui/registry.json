@@ -1,0 +1,1865 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "starkui",
+  "homepage": "https://starkui.com",
+  "items": [
+    {
+      "name": "tokens",
+      "type": "registry:style",
+      "title": "Tokens",
+      "description": "The extra colors, shadows and motion every component needs. Leaves your existing theme alone.",
+      "extends": "none",
+      "files": [],
+      "cssVars": {
+        "theme": {
+          "color-attention": "var(--attention)",
+          "color-attention-foreground": "var(--attention-foreground)",
+          "color-attention-soft": "var(--attention-soft)",
+          "color-success": "var(--success)",
+          "shadow-lift": "0 1px 2px var(--lift-near), 0 12px 32px -12px var(--lift-far)",
+          "ease-spring": "cubic-bezier(0.2, 0.9, 0.25, 1.08)",
+          "animate-agent-in": "agent-in 0.4s cubic-bezier(0.2, 0.9, 0.25, 1.08) backwards",
+          "animate-agent-rise": "agent-rise 0.55s cubic-bezier(0.2, 0.9, 0.25, 1.08) backwards",
+          "animate-agent-word": "agent-word 0.45s ease-out backwards",
+          "animate-agent-shine": "agent-shine 1.5s linear infinite",
+          "animate-agent-countdown": "agent-countdown linear forwards",
+          "animate-agent-check": "agent-check 0.45s 0.1s ease-out backwards",
+          "animate-agent-fork": "agent-fork 1.2s linear infinite"
+        },
+        "light": {
+          "attention": "#c93a08",
+          "attention-foreground": "#ffffff",
+          "attention-soft": "#fff1ea",
+          "success": "#0f7a4a",
+          "lift-near": "rgb(0 0 0 / 0.06)",
+          "lift-far": "rgb(0 0 0 / 0.16)"
+        },
+        "dark": {
+          "attention": "#ff8354",
+          "attention-foreground": "#1a0d07",
+          "attention-soft": "#2e1a12",
+          "success": "#54cf94",
+          "lift-near": "rgb(0 0 0 / 0.4)",
+          "lift-far": "rgb(0 0 0 / 0.8)"
+        }
+      },
+      "css": {
+        "@keyframes agent-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(6px)"
+          }
+        },
+        "@keyframes agent-rise": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(24px) scale(0.98)"
+          }
+        },
+        "@keyframes agent-word": {
+          "from": {
+            "opacity": "0",
+            "filter": "blur(5px)"
+          }
+        },
+        "@keyframes agent-shine": {
+          "from": {
+            "background-position": "120% 0"
+          },
+          "to": {
+            "background-position": "-40% 0"
+          }
+        },
+        "@keyframes agent-countdown": {
+          "from": {
+            "stroke-dashoffset": "100"
+          },
+          "to": {
+            "stroke-dashoffset": "0"
+          }
+        },
+        "@keyframes agent-check": {
+          "from": {
+            "stroke-dashoffset": "24"
+          }
+        },
+        "@keyframes agent-fork": {
+          "to": {
+            "stroke-dashoffset": "-40"
+          }
+        }
+      }
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "The full look: neutral grays for light and dark. Optional, and it replaces your current shadcn colors.",
+      "files": [],
+      "cssVars": {
+        "theme": {
+          "color-background": "var(--background)",
+          "color-foreground": "var(--foreground)",
+          "color-card": "var(--card)",
+          "color-card-foreground": "var(--card-foreground)",
+          "color-muted": "var(--muted)",
+          "color-muted-foreground": "var(--muted-foreground)",
+          "color-primary": "var(--primary)",
+          "color-primary-foreground": "var(--primary-foreground)",
+          "color-border": "var(--border)",
+          "color-ring": "var(--ring)",
+          "color-sidebar": "var(--sidebar)",
+          "radius-md": "calc(var(--radius) - 2px)",
+          "radius-lg": "var(--radius)",
+          "radius-xl": "calc(var(--radius) + 4px)"
+        },
+        "light": {
+          "background": "#ffffff",
+          "foreground": "#151517",
+          "card": "#ffffff",
+          "card-foreground": "#151517",
+          "popover": "#ffffff",
+          "popover-foreground": "#151517",
+          "muted": "#f5f5f6",
+          "muted-foreground": "#68686f",
+          "secondary": "#f5f5f6",
+          "secondary-foreground": "#151517",
+          "accent": "#f5f5f6",
+          "accent-foreground": "#151517",
+          "primary": "#18181b",
+          "primary-foreground": "#ffffff",
+          "border": "rgb(0 0 0 / 0.1)",
+          "input": "rgb(0 0 0 / 0.14)",
+          "ring": "#c93a08",
+          "sidebar": "#f1f1f2",
+          "sidebar-foreground": "#151517",
+          "radius": "0.625rem"
+        },
+        "dark": {
+          "background": "#141416",
+          "foreground": "#f2f2f3",
+          "card": "#1c1c1f",
+          "card-foreground": "#f2f2f3",
+          "popover": "#1c1c1f",
+          "popover-foreground": "#f2f2f3",
+          "muted": "#1e1e21",
+          "muted-foreground": "#9b9ba3",
+          "secondary": "#1e1e21",
+          "secondary-foreground": "#f2f2f3",
+          "accent": "#1e1e21",
+          "accent-foreground": "#f2f2f3",
+          "primary": "#f4f4f5",
+          "primary-foreground": "#131315",
+          "border": "rgb(255 255 255 / 0.1)",
+          "input": "rgb(255 255 255 / 0.14)",
+          "ring": "#ff8354",
+          "sidebar": "#0b0b0c",
+          "sidebar-foreground": "#f2f2f3"
+        }
+      }
+    },
+    {
+      "name": "conversation",
+      "type": "registry:component",
+      "title": "Conversation",
+      "description": "A person's messages and the AI's answers in one thread, with versions of edited messages, answers that can be stopped and continued, and a place for your prompt box.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/conversation.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/conversation.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "prompt-box",
+      "type": "registry:component",
+      "title": "Prompt Box",
+      "description": "The field where a person writes to the AI. It grows, has menus for @ and /, folds long pasted text, and lets the next message wait during an answer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/prompt-box.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/prompt-draft.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "voice-input",
+      "type": "registry:component",
+      "title": "Voice Input",
+      "description": "Talking to the AI: see that you are heard, watch the words appear, and fix the ones it probably misheard before sending. As a small button in a prompt box or large on its own.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/voice-input.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/voice-input.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/scripted-voice.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "suggested-prompts",
+      "type": "registry:component",
+      "title": "Suggested Prompts",
+      "description": "Ideas for what to ask an AI. Each one says what it will look at and what is missing, and can have blanks to fill in. With small follow-up questions for after an answer.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/suggested-prompts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/suggested-prompts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "file-attachments",
+      "type": "registry:component",
+      "title": "File Attachments",
+      "description": "Files for the AI: choose, drop or paste them, see each one upload and get read, and which part the AI did not read. As a row in a prompt box or a large drop area.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/file-attachments.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/file-attachments.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "model-picker",
+      "type": "registry:component",
+      "title": "Model Picker",
+      "description": "A small button for a prompt box. Opens a list to choose a model by what it is good for, how long it takes and what it costs.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/model-picker.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/model-picker.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "image-results",
+      "type": "registry:component",
+      "title": "Image Results",
+      "description": "Pictures an AI makes, shown in their real shape while they are made. A person compares them, asks for variations, marks a part to change and sees which picture each one came from.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/image-results.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/image-results.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-steps",
+      "type": "registry:component",
+      "title": "Agent Steps",
+      "description": "Live list of what an agent is doing. Folds into one line when the work is finished.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-steps.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "tool-call",
+      "type": "registry:component",
+      "title": "Tool Call",
+      "description": "One tool an agent used: what it sent, what came back, whether it changed anything and what nobody checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/tool-call.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/tool-call.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-team",
+      "type": "registry:component",
+      "title": "Agent Team",
+      "description": "A lead agent and its helpers: what each one does now, what it handed over and what nobody checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/agent-steps.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-team.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-team.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "context-trail",
+      "type": "registry:component",
+      "title": "Context Trail",
+      "description": "Follows each fact from agent to agent, and shows where one was lost, changed or passed on without its doubt.",
+      "dependencies": [
+        "diff",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/context-trail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/context-trail.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sources",
+      "type": "registry:component",
+      "title": "Sources",
+      "description": "Source tags inside an answer, linked to a list that shows the exact passage or says it was not checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/sources.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "streaming-answer",
+      "type": "registry:component",
+      "title": "Streaming Answer",
+      "description": "Markdown answer that fades in as it arrives, with source tags in the right place.",
+      "dependencies": [
+        "lucide-react",
+        "marked",
+        "react-markdown",
+        "remark-gfm",
+        "remend"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/streaming-answer.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "dont-know",
+      "type": "registry:component",
+      "title": "I Don’t Know",
+      "description": "An answer for when the AI has none: what it searched, what is missing and who might know.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/streaming-answer.json",
+        "https://starkui.com/r/human-handoff.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/dont-know.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/dont-know.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "assumptions",
+      "type": "registry:component",
+      "title": "Assumptions",
+      "description": "What an agent took for granted in an answer. A person changes one, and sees what that does to the answer.",
+      "dependencies": [
+        "lucide-react",
+        "react-markdown"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json",
+        "https://starkui.com/r/streaming-answer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/assumptions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/assumptions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "claim-check",
+      "type": "registry:component",
+      "title": "Claim Check",
+      "description": "Marks every claim in an AI-written text as backed up, contradicted or not checked, with the passage behind it.",
+      "dependencies": [
+        "lucide-react",
+        "react-markdown"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json",
+        "https://starkui.com/r/streaming-answer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/claim-check.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/claims.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "evidence-map",
+      "type": "registry:component",
+      "title": "Evidence Map",
+      "description": "A whole answer at once: which source holds up which claim, what rests on a single source, and where nothing does.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/claim-check.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/evidence-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/evidence-map.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "search-trail",
+      "type": "registry:component",
+      "title": "Search Trail",
+      "description": "How an agent looked for an answer, live: what it searched, what it read or only skimmed, where paths ended, and the places it never looked, with a button to send it there.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/search-trail.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/search-trail.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/search-trail-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "change-of-mind",
+      "type": "registry:component",
+      "title": "Change of Mind",
+      "description": "One agent’s view of one question over time: when it changed its mind, what it had read right before, and which shifts nothing explains.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/change-of-mind.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/change-of-mind.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "stale-sources",
+      "type": "registry:component",
+      "title": "Stale Sources",
+      "description": "Warns when an answer relies on something old, or on something that changed after the agent read it.",
+      "dependencies": [
+        "diff",
+        "lucide-react",
+        "react-markdown"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json",
+        "https://starkui.com/r/streaming-answer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/stale-sources.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/source-freshness.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "number-trace",
+      "type": "registry:component",
+      "title": "Number Trace",
+      "description": "Recalculates every number in an AI answer, and opens the calculation and the rows behind the one you click.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/streaming-answer.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/number-trace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/number-trace.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "approval-bar",
+      "type": "registry:component",
+      "title": "Approval Bar",
+      "description": "Asks a person before an agent acts, with a countdown to stop it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/approval-bar.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "approval-inbox",
+      "type": "registry:component",
+      "title": "Approval Inbox",
+      "description": "Everything that waits for a person, by deadline and risk. Only safe requests can be approved together.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/approval-bar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/approval-inbox.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/approval-inbox.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "two-person-approval",
+      "type": "registry:component",
+      "title": "Two-Person Approval",
+      "description": "A risky action needs two different people. The second one sees what the first one checked, and what nobody did.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/approval-bar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/two-person-approval.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/two-person-approval.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "plan-review",
+      "type": "registry:component",
+      "title": "Plan Review",
+      "description": "Shows what an agent intends to do before it starts. A person changes or removes steps, and decides about later steps that relied on them.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/plan-review.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/plan-review.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "plan-and-reality",
+      "type": "registry:component",
+      "title": "Plan and Reality",
+      "description": "Draws the way an agent really took over the plan it started with: what it skipped, added, changed or did in another order, and what it never explained.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/plan-and-reality.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/plan-and-reality.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "dry-run",
+      "type": "registry:component",
+      "title": "Dry Run",
+      "description": "Tries an agent's action on test data: what each step would do, what would be left behind if it stops, and where the real thing could differ.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/dry-run.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/dry-run.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "affected-list",
+      "type": "registry:component",
+      "title": "Affected List",
+      "description": "Who and what an action touches, before a person approves it. The unusual ones come first and need a decision.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/affected-list.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/affected.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-question",
+      "type": "registry:component",
+      "title": "Agent Question",
+      "description": "The agent stops to ask a person, and shows what each answer leads to before they pick one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-question.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-vote",
+      "type": "registry:component",
+      "title": "Agent Vote",
+      "description": "Several agents look for one answer and change their minds. Shows live who moved and why, and counts agents that share a source as one voice.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json",
+        "https://starkui.com/r/agents-disagree.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-vote.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-vote.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agents-disagree",
+      "type": "registry:component",
+      "title": "Agents Disagree",
+      "description": "Several agents answer the same question. Shows where they differ, what each answer rests on, and lets a person settle it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agents-disagree.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-answers.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "compare-attempts",
+      "type": "registry:component",
+      "title": "Compare Attempts",
+      "description": "One task tried several ways at once. Shows the results side by side while they take shape, what each one gains and gives up, and what nobody checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/compare-attempts.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/attempts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "conflicting-sources",
+      "type": "registry:component",
+      "title": "Conflicting Sources",
+      "description": "Two documents say different things. Shows both passages side by side, what each one leads to, and lets a person decide which one counts.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/conflicting-sources.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/document-conflicts.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "collision-warning",
+      "type": "registry:component",
+      "title": "Collision Warning",
+      "description": "Two agents are about to change the same thing. Shows where each order ends, and a person picks who goes first.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/collision-warning.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-collision.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "human-handoff",
+      "type": "registry:component",
+      "title": "Human Handoff",
+      "description": "The agent gives up and hands the work to a person: what is open, what it changed, what it knows and what it tried.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/human-handoff.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/human-handoff.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "shared-document",
+      "type": "registry:component",
+      "title": "Shared Document",
+      "description": "Agents and people write in one document at the same time. Every sentence shows who wrote it and if anyone checked it, edits wait for a person, and two edits of the same sentence are shown as a clash.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/shared-document.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/shared-document.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "live-table",
+      "type": "registry:component",
+      "title": "Live Table",
+      "description": "An agent researches a table and fills it cell by cell. Each cell shows its source, or that it is unsure or not found, and a person can correct it or send the agent back.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/live-table.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/live-table.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "draft-review",
+      "type": "registry:component",
+      "title": "Draft Review",
+      "description": "Shows exactly what an agent wants to send. A person can change it in place, see every change and undo it.",
+      "dependencies": [
+        "diff",
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/draft-review.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/draft-changes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "document-check",
+      "type": "registry:component",
+      "title": "Document Check",
+      "description": "Shows each value an agent read in a document next to where it read it. A person checks the ones it wasn't sure of.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/document-check.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/document-check.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "photo-check",
+      "type": "registry:component",
+      "title": "Photo Check",
+      "description": "Shows what an agent found in a photo on the photo itself, and the parts it did not look at or could not make out. A person confirms, corrects, removes or adds marks.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/photo-check.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/photo-check.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "record-changes",
+      "type": "registry:component",
+      "title": "Record Changes",
+      "description": "Shows what an agent wants to change in your data, old values next to new. A person accepts or rejects each one.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/record-changes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/record-changes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-permissions",
+      "type": "registry:component",
+      "title": "Agent Permissions",
+      "description": "Sets what an agent may do alone, what it has to ask for and what it never does. Shows every change before saving.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-permissions.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-permissions.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "autonomy-setting",
+      "type": "registry:component",
+      "title": "Autonomy Setting",
+      "description": "One slider for how much an agent does alone. Last week’s actions move with it, so the effect shows before saving.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/agent-permissions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/autonomy-setting.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/autonomy.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "sure-or-right",
+      "type": "registry:component",
+      "title": "Sure or Right",
+      "description": "How sure the agent said it was, against how often people found it right. Drag a line to choose what skips review.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/sure-or-right.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/sure-or-right.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "access-request",
+      "type": "registry:component",
+      "title": "Access Request",
+      "description": "The agent asks for access to one thing, for a limited time. A person can allow less, see what it does with it and take it back.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/access-request.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/access-request.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-profile",
+      "type": "registry:component",
+      "title": "Agent Profile",
+      "description": "Who an agent is: what it may do, what it can reach, how often people had to correct it, and what nobody checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/agent-permissions.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-profile.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-profile.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-list",
+      "type": "registry:component",
+      "title": "Run List",
+      "description": "Sidebar list of agent runs, grouped by what needs a person.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/run-list.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "agent-board",
+      "type": "registry:component",
+      "title": "Agent Board",
+      "description": "All running agents at once, with the ones that need a person or are stuck at the top. Notices when an agent goes quiet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-board.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-board.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-map",
+      "type": "registry:component",
+      "title": "Agent Map",
+      "description": "A live map of agents and the work that moves between them: who passes what to whom, where it is stuck, and what nobody checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-map.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-map.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/agent-map-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "fleet-overview",
+      "type": "registry:component",
+      "title": "Fleet Overview",
+      "description": "Dozens of agents and the helpers they started, in one live picture. A problem deep down shows at the top, and so does an agent that says it is done too early or went quiet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/fleet-overview.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/fleet-overview.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/fleet-overview-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "live-lanes",
+      "type": "registry:component",
+      "title": "Live Lanes",
+      "description": "One moving lane for each agent: what it does now, what it just finished, who waits for whom, and what nobody checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/live-lanes.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/live-lanes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "request-sorting",
+      "type": "registry:component",
+      "title": "Request Sorting",
+      "description": "Mail, chats and tickets come in live, and an agent sends each one to the right team: why it went there, what it was not sure about, and what may be in the wrong place.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/request-sorting.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/request-sorting.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/request-sorting-rails.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "agent-org-chart",
+      "type": "registry:component",
+      "title": "Agent Org Chart",
+      "description": "People and the agents they answer for, live: who has too much to check, where nobody can answer, and what handing an agent over would change.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/agent-org-chart.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-org.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/agent-org-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "task-queue",
+      "type": "registry:component",
+      "title": "Task Queue",
+      "description": "What agents are doing, what comes next and what is blocked. A person can change the order by dragging, with the keyboard or with buttons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/task-queue.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/task-queue.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "away-recap",
+      "type": "registry:component",
+      "title": "Away Recap",
+      "description": "What happened while a person was away: what needs them, what failed, what got done and what nobody checked or recorded.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/away-recap.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/away-recap.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-history",
+      "type": "registry:component",
+      "title": "Run History",
+      "description": "Every past agent run: how it ended, what the AI cost, who approved it and what nobody has checked yet.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/run-history.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/run-history.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "decision-receipt",
+      "type": "registry:component",
+      "title": "Decision Receipt",
+      "description": "A record to share: what was approved, by whom, on what evidence, and what nobody had checked. Shows if it was changed later.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/run-history.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/decision-receipt.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/decision-receipt.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "incident-view",
+      "type": "registry:component",
+      "title": "Incident View",
+      "description": "One serious problem, possibly across several runs: what still goes on, what it affected, what happened and why.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/incident-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/incident.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "mistake-trace",
+      "type": "registry:component",
+      "title": "Mistake Trace",
+      "description": "Follows a wrong answer back through the steps to where it started, shows what else that mistake reached, and says when the cause is only suspected.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/mistake-trace.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/mistake-trace.ts",
+          "type": "registry:lib"
+        },
+        {
+          "path": "registry/default/lib/mistake-trace-layout.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-controls",
+      "type": "registry:component",
+      "title": "Run Controls",
+      "description": "Pauses, resumes, stops or retries an agent run from a step, and shows what is already done and can't be undone.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/run-controls.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/run-controls.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "run-timeline",
+      "type": "registry:component",
+      "title": "Run Timeline",
+      "description": "One agent run on a time axis: what ran at the same time, what was slow, what failed, what it cost and what was never reported.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/run-timeline.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/run-timeline.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "screen-replay",
+      "type": "registry:component",
+      "title": "Screen Replay",
+      "description": "Plays back what an agent clicked and typed, on the screen where it happened. Hides private fields and shows where the recording is missing.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/screen-replay.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/screen-replay.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "in-view",
+      "type": "registry:component",
+      "title": "In View",
+      "description": "Everything an agent had in view at each step, drawn to scale. Shows what came in, was shortened or dropped out, and what was gone when it answered.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/in-view.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/in-view.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "call-review",
+      "type": "registry:component",
+      "title": "Call Review",
+      "description": "Plays back a phone call of a voice agent, with the transcript following along and the moments worth checking. Marks unclear words and missing audio.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/call-review.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/call-review.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "spending-limit",
+      "type": "registry:component",
+      "title": "Spending Limit",
+      "description": "What a run has cost so far, what nobody reported, and a pause before the step that could take it over the limit.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/spending-limit.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/spending-limit.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "steer-run",
+      "type": "registry:component",
+      "title": "Steer Run",
+      "description": "Lets a person add a note or correct the agent while it works, and shows whether the agent followed it and what proves that.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/steer-run.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/steer-notes.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "checkpoints",
+      "type": "registry:component",
+      "title": "Checkpoints",
+      "description": "Takes an agent run back to an earlier point, after showing what rewinding can't undo.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/agent-steps.json",
+        "https://starkui.com/r/approval-bar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/checkpoints.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/checkpoints.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "undo-log",
+      "type": "registry:component",
+      "title": "Undo Log",
+      "description": "What an agent did, which single actions a person can still undo, and how long that is possible.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/undo-log.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/undo-log.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "test-results",
+      "type": "registry:component",
+      "title": "Test Results",
+      "description": "Compares two versions of a prompt or model case by case: what got better, what got worse and what could not be checked.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/test-results.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/test-results.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "spot-check",
+      "type": "registry:component",
+      "title": "Spot Check",
+      "description": "A person checks a random sample of an AI's work and gets an error rate for all of it, with how sure that rate is.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/spot-check.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/spot-check.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "corrections-log",
+      "type": "registry:component",
+      "title": "Corrections Log",
+      "description": "What people fixed in an agent's work, which mistakes keep coming back, and whether a fix helped.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/corrections-log.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/corrections.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "memory-review",
+      "type": "registry:component",
+      "title": "Memory Review",
+      "description": "What an agent remembers, where it learned it and what nobody checked. A person confirms, fixes or deletes each memory.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://starkui.com/r/tokens.json",
+        "https://starkui.com/r/sources.json"
+      ],
+      "files": [
+        {
+          "path": "registry/default/components/memory-review.tsx",
+          "type": "registry:component"
+        },
+        {
+          "path": "registry/default/lib/agent-memory.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "all",
+      "type": "registry:block",
+      "title": "All components",
+      "description": "Every component at once. It has no code of its own and leaves your shadcn colors alone.",
+      "registryDependencies": [
+        "https://starkui.com/r/conversation.json",
+        "https://starkui.com/r/prompt-box.json",
+        "https://starkui.com/r/voice-input.json",
+        "https://starkui.com/r/suggested-prompts.json",
+        "https://starkui.com/r/file-attachments.json",
+        "https://starkui.com/r/model-picker.json",
+        "https://starkui.com/r/image-results.json",
+        "https://starkui.com/r/agent-steps.json",
+        "https://starkui.com/r/tool-call.json",
+        "https://starkui.com/r/agent-team.json",
+        "https://starkui.com/r/context-trail.json",
+        "https://starkui.com/r/sources.json",
+        "https://starkui.com/r/streaming-answer.json",
+        "https://starkui.com/r/dont-know.json",
+        "https://starkui.com/r/assumptions.json",
+        "https://starkui.com/r/claim-check.json",
+        "https://starkui.com/r/evidence-map.json",
+        "https://starkui.com/r/search-trail.json",
+        "https://starkui.com/r/change-of-mind.json",
+        "https://starkui.com/r/stale-sources.json",
+        "https://starkui.com/r/number-trace.json",
+        "https://starkui.com/r/approval-bar.json",
+        "https://starkui.com/r/approval-inbox.json",
+        "https://starkui.com/r/two-person-approval.json",
+        "https://starkui.com/r/plan-review.json",
+        "https://starkui.com/r/plan-and-reality.json",
+        "https://starkui.com/r/dry-run.json",
+        "https://starkui.com/r/affected-list.json",
+        "https://starkui.com/r/agent-question.json",
+        "https://starkui.com/r/agent-vote.json",
+        "https://starkui.com/r/agents-disagree.json",
+        "https://starkui.com/r/compare-attempts.json",
+        "https://starkui.com/r/conflicting-sources.json",
+        "https://starkui.com/r/collision-warning.json",
+        "https://starkui.com/r/human-handoff.json",
+        "https://starkui.com/r/shared-document.json",
+        "https://starkui.com/r/live-table.json",
+        "https://starkui.com/r/draft-review.json",
+        "https://starkui.com/r/document-check.json",
+        "https://starkui.com/r/photo-check.json",
+        "https://starkui.com/r/record-changes.json",
+        "https://starkui.com/r/agent-permissions.json",
+        "https://starkui.com/r/autonomy-setting.json",
+        "https://starkui.com/r/sure-or-right.json",
+        "https://starkui.com/r/access-request.json",
+        "https://starkui.com/r/agent-profile.json",
+        "https://starkui.com/r/run-list.json",
+        "https://starkui.com/r/agent-board.json",
+        "https://starkui.com/r/agent-map.json",
+        "https://starkui.com/r/fleet-overview.json",
+        "https://starkui.com/r/live-lanes.json",
+        "https://starkui.com/r/request-sorting.json",
+        "https://starkui.com/r/agent-org-chart.json",
+        "https://starkui.com/r/task-queue.json",
+        "https://starkui.com/r/away-recap.json",
+        "https://starkui.com/r/run-history.json",
+        "https://starkui.com/r/decision-receipt.json",
+        "https://starkui.com/r/incident-view.json",
+        "https://starkui.com/r/mistake-trace.json",
+        "https://starkui.com/r/run-controls.json",
+        "https://starkui.com/r/run-timeline.json",
+        "https://starkui.com/r/screen-replay.json",
+        "https://starkui.com/r/in-view.json",
+        "https://starkui.com/r/call-review.json",
+        "https://starkui.com/r/spending-limit.json",
+        "https://starkui.com/r/steer-run.json",
+        "https://starkui.com/r/checkpoints.json",
+        "https://starkui.com/r/undo-log.json",
+        "https://starkui.com/r/test-results.json",
+        "https://starkui.com/r/spot-check.json",
+        "https://starkui.com/r/corrections-log.json",
+        "https://starkui.com/r/memory-review.json"
+      ],
+      "files": []
+    }
+  ]
+}

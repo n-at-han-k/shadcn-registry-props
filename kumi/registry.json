@@ -1,0 +1,1548 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "kumi",
+  "homepage": "https://kumi-ui.pages.dev/",
+  "items": [
+    {
+      "name": "utils",
+      "type": "registry:lib",
+      "title": "Utils",
+      "description": "cn() helper (clsx + tailwind-merge). Required by every kumi component via @/lib/utils.",
+      "dependencies": [
+        "clsx",
+        "tailwind-merge"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/lib/utils.ts",
+          "type": "registry:lib"
+        }
+      ]
+    },
+    {
+      "name": "theme",
+      "type": "registry:theme",
+      "title": "Theme",
+      "description": "Kumi semantic tokens (@theme inline + :root/.dark). Dark mode via .dark class.",
+      "cssVars": {
+        "theme": {
+          "--font-sans": "ui-sans-serif, system-ui, -apple-system, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+          "--radius-sm": "calc(var(--radius) - 4px)",
+          "--radius-md": "calc(var(--radius) - 2px)",
+          "--radius-lg": "var(--radius)",
+          "--radius-xl": "calc(var(--radius) + 4px)",
+          "--color-background": "var(--background)",
+          "--color-foreground": "var(--foreground)",
+          "--color-card": "var(--card)",
+          "--color-card-foreground": "var(--card-foreground)",
+          "--color-popover": "var(--popover)",
+          "--color-popover-foreground": "var(--popover-foreground)",
+          "--color-primary": "var(--primary)",
+          "--color-primary-foreground": "var(--primary-foreground)",
+          "--color-secondary": "var(--secondary)",
+          "--color-secondary-foreground": "var(--secondary-foreground)",
+          "--color-muted": "var(--muted)",
+          "--color-muted-foreground": "var(--muted-foreground)",
+          "--color-accent": "var(--accent)",
+          "--color-accent-foreground": "var(--accent-foreground)",
+          "--color-destructive": "var(--destructive)",
+          "--color-destructive-foreground": "var(--destructive-foreground)",
+          "--color-destructive-tint": "var(--destructive-tint)",
+          "--color-destructive-tint-foreground": "var(--destructive-tint-foreground)",
+          "--color-border": "var(--border)",
+          "--color-input": "var(--input)",
+          "--color-ring": "var(--ring)",
+          "--color-success": "var(--success)",
+          "--color-success-foreground": "var(--success-foreground)",
+          "--color-success-tint": "var(--success-tint)",
+          "--color-success-tint-foreground": "var(--success-tint-foreground)",
+          "--color-warning": "var(--warning)",
+          "--color-warning-foreground": "var(--warning-foreground)",
+          "--color-warning-tint": "var(--warning-tint)",
+          "--color-warning-tint-foreground": "var(--warning-tint-foreground)",
+          "--color-info": "var(--info)",
+          "--color-info-foreground": "var(--info-foreground)",
+          "--color-info-tint": "var(--info-tint)",
+          "--color-info-tint-foreground": "var(--info-tint-foreground)",
+          "--color-canvas": "var(--canvas)",
+          "--color-elevated": "var(--elevated)",
+          "--color-recessed": "var(--recessed)",
+          "--color-tint": "var(--tint)",
+          "--color-contrast": "var(--contrast)",
+          "--color-hairline": "var(--hairline)",
+          "--color-line": "var(--line)",
+          "--color-brand": "var(--brand)",
+          "--color-brand-hover": "var(--brand-hover)",
+          "--color-chart-1": "var(--chart-1)",
+          "--color-chart-2": "var(--chart-2)",
+          "--color-chart-3": "var(--chart-3)",
+          "--color-chart-4": "var(--chart-4)",
+          "--color-chart-5": "var(--chart-5)"
+        },
+        "light": {
+          "--radius": "0.5rem",
+          "--background": "oklch(98.75% 0 0)",
+          "--foreground": "oklch(21% 0.006 285.885)",
+          "--card": "#fff",
+          "--card-foreground": "oklch(21% 0.006 285.885)",
+          "--popover": "oklch(98% 0 0)",
+          "--popover-foreground": "oklch(21% 0.006 285.885)",
+          "--primary": "oklch(0.5772 0.2324 260)",
+          "--primary-foreground": "#fff",
+          "--secondary": "#fff",
+          "--secondary-foreground": "oklch(21% 0.006 285.885)",
+          "--muted": "oklch(97% 0 0)",
+          "--muted-foreground": "oklch(55.6% 0 0)",
+          "--accent": "oklch(96% 0 0)",
+          "--accent-foreground": "oklch(21% 0.006 285.885)",
+          "--destructive": "oklch(63.7% 0.237 25.331)",
+          "--destructive-foreground": "#fff",
+          "--destructive-tint": "oklch(93.6% 0.032 17.7 / 0.42)",
+          "--destructive-tint-foreground": "oklch(50.5% 0.213 27.518)",
+          "--border": "oklch(93.5% 0 0)",
+          "--input": "oklch(14.5% 0 0 / 0.1)",
+          "--ring": "oklch(15% 0 0)",
+          "--success": "oklch(59.6% 0.145 163.225)",
+          "--success-foreground": "#fff",
+          "--success-tint": "oklch(96.2% 0.043 156.7 / 0.57)",
+          "--success-tint-foreground": "oklch(43.2% 0.095 166.913)",
+          "--warning": "oklch(73.9% 0.177 58.2)",
+          "--warning-foreground": "oklch(20.5% 0 0)",
+          "--warning-tint": "oklch(93.1% 0.107 94.6 / 0.2)",
+          "--warning-tint-foreground": "oklch(59.7% 0.144 57.5)",
+          "--info": "oklch(68.5% 0.169 237.323)",
+          "--info-foreground": "#fff",
+          "--info-tint": "oklch(93.2% 0.032 255.6 / 0.45)",
+          "--info-tint-foreground": "oklch(42.4% 0.199 265.638)",
+          "--canvas": "oklch(98.75% 0 0)",
+          "--elevated": "oklch(98% 0 0)",
+          "--recessed": "oklch(96% 0 0)",
+          "--tint": "oklch(97% 0 0)",
+          "--contrast": "oklch(8.5% 0 0)",
+          "--hairline": "oklch(93.5% 0 0)",
+          "--line": "oklch(14.5% 0 0 / 0.1)",
+          "--brand": "oklch(0.5772 0.2324 260)",
+          "--brand-hover": "oklch(48.8% 0.243 264.376)",
+          "--chart-1": "var(--primary)",
+          "--chart-2": "var(--info)",
+          "--chart-3": "var(--success)",
+          "--chart-4": "var(--warning)",
+          "--chart-5": "var(--destructive)"
+        },
+        "dark": {
+          "--background": "oklch(10% 0 0)",
+          "--foreground": "oklch(97% 0 0)",
+          "--card": "oklch(17% 0 0)",
+          "--card-foreground": "oklch(97% 0 0)",
+          "--popover": "oklch(12% 0 0)",
+          "--popover-foreground": "oklch(97% 0 0)",
+          "--primary": "color-mix(in oklch, oklch(0.5772 0.2324 260), black 10%)",
+          "--primary-foreground": "#fff",
+          "--secondary": "oklch(21% 0.006 285.885)",
+          "--secondary-foreground": "oklch(97% 0 0)",
+          "--muted": "oklch(26.9% 0 0)",
+          "--muted-foreground": "oklch(70.8% 0 0)",
+          "--accent": "oklch(15% 0 0)",
+          "--accent-foreground": "oklch(97% 0 0)",
+          "--destructive": "oklch(57.7% 0.245 27.325)",
+          "--destructive-foreground": "#fff",
+          "--destructive-tint": "oklch(42.9% 0.176 28.7 / 0.17)",
+          "--destructive-tint-foreground": "oklch(70.4% 0.191 22.216)",
+          "--border": "oklch(26.9% 0 0)",
+          "--input": "oklch(32% 0 0)",
+          "--ring": "oklch(93.5% 0 0)",
+          "--success": "oklch(76.5% 0.177 163.223)",
+          "--success-foreground": "oklch(20.5% 0 0)",
+          "--success-tint": "oklch(39.3% 0.096 152.3 / 0.2)",
+          "--success-tint-foreground": "oklch(90.5% 0.093 164.15)",
+          "--warning": "oklch(64.5% 0.168 50)",
+          "--warning-foreground": "oklch(20.5% 0 0)",
+          "--warning-tint": "oklch(35.3% 0.079 65 / 0.37)",
+          "--warning-tint-foreground": "oklch(75% 0.183 55.934)",
+          "--info": "oklch(68.5% 0.169 237.323)",
+          "--info-foreground": "#fff",
+          "--info-tint": "oklch(38% 0.145 265.5 / 0.22)",
+          "--info-tint-foreground": "oklch(70.7% 0.165 254.624)",
+          "--canvas": "oklch(10% 0 0)",
+          "--elevated": "oklch(12% 0 0)",
+          "--recessed": "oklch(15% 0 0)",
+          "--tint": "oklch(26.9% 0 0)",
+          "--contrast": "oklch(98.5% 0 0)",
+          "--hairline": "oklch(26.9% 0 0)",
+          "--line": "oklch(32% 0 0)",
+          "--brand": "color-mix(in oklch, oklch(0.5772 0.2324 260), black 10%)",
+          "--brand-hover": "oklch(48.8% 0.243 264.376)",
+          "--chart-1": "var(--primary)",
+          "--chart-2": "var(--info)",
+          "--chart-3": "var(--success)",
+          "--chart-4": "var(--warning)",
+          "--chart-5": "var(--destructive)"
+        }
+      },
+      "css": {
+        "#root, #__next, .root": {
+          "isolation": "isolate"
+        },
+        ".scrollbar-hide": {
+          "scrollbar-width": "none",
+          "&::-webkit-scrollbar": {
+            "display": "none"
+          }
+        }
+      }
+    },
+    {
+      "name": "button",
+      "type": "registry:ui",
+      "title": "Button",
+      "description": "Secondary-default button on Base UI Button with Phosphor loading spinner.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/button.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "type": "registry:ui",
+      "title": "Input",
+      "description": "Text input on Base UI Input; composes with Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "type": "registry:ui",
+      "title": "Textarea",
+      "description": "Multi-line text input with Base UI Field wiring and size variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/textarea.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "type": "registry:ui",
+      "title": "Label",
+      "description": "Plain label for controls not wrapped in Field.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/label.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "field",
+      "type": "registry:ui",
+      "title": "Field",
+      "description": "Field wrapper: label, optional tooltip, description, and error on Base UI Field.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/tooltip"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/field.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "type": "registry:ui",
+      "title": "Badge",
+      "description": "Badge with status tint variants (info/success/warning/danger).",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/badge.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "type": "registry:ui",
+      "title": "Card",
+      "description": "Surface hierarchy card (base/elevated/recessed) with hairline ring.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "type": "registry:ui",
+      "title": "Dialog",
+      "description": "LayerDialog-inspired dialog on Base UI Dialog (portal + isolation layering).",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/dialog.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Banner-inspired status alert with auto icon per variant.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/alert.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "type": "registry:ui",
+      "title": "Separator",
+      "description": "Hairline separator on Base UI Separator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/separator.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "type": "registry:ui",
+      "title": "Skeleton",
+      "description": "Loading placeholder block.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/skeleton.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "type": "registry:ui",
+      "title": "Checkbox",
+      "description": "Checkbox on Base UI with Field-friendly hidden input; indeterminate state.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/checkbox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "radio-group",
+      "type": "registry:ui",
+      "title": "Radio Group",
+      "description": "Radio group on Base UI (RadioGroup + item).",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/radio-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "type": "registry:ui",
+      "title": "Switch",
+      "description": "Switch on Base UI; pairs with Field controlFirst.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/switch.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Progress bar on Base UI with status color variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/progress.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "type": "registry:ui",
+      "title": "Tooltip",
+      "description": "Tooltip on Base UI with inverted-surface popup.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/tooltip.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "avatar",
+      "type": "registry:ui",
+      "title": "Avatar",
+      "description": "Avatar (image + fallback) on Base UI.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/avatar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "accordion",
+      "type": "registry:ui",
+      "title": "Accordion",
+      "description": "Accordion on Base UI with height animation.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/accordion.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "type": "registry:ui",
+      "title": "Tabs",
+      "description": "Tabs on Base UI with recessed segmented and underline variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/tabs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layer-card",
+      "type": "registry:ui",
+      "title": "Layer Card",
+      "description": "Layered card: elevated secondary header strip over a ringed base sheet.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/layer-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "layer-dialog",
+      "type": "registry:ui",
+      "title": "Layer Dialog",
+      "description": "Strict-composition dialog: sticky title frame, scrolling body, automatic Actions footer, and Alert mode.",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button",
+        "@kumi/scroll-area"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/layer-dialog.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "empty",
+      "type": "registry:ui",
+      "title": "Empty",
+      "description": "Empty state composition: icon, title, description, action.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/empty.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sensitive-input",
+      "type": "registry:ui",
+      "title": "Sensitive Input",
+      "description": "Password input with show/hide toggle (Input + Button composition).",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/input",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/sensitive-input.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "inline-copy-text",
+      "type": "registry:ui",
+      "title": "Inline Copy Text",
+      "description": "Copyable inline text with copy feedback.",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/inline-copy-text.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "popover",
+      "type": "registry:ui",
+      "title": "Popover",
+      "description": "Popover on Base UI (portal + positioning).",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/popover.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "type": "registry:ui",
+      "title": "Dropdown Menu",
+      "description": "Dropdown menu on Base UI Menu with checkbox items.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/dropdown-menu.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "select",
+      "type": "registry:ui",
+      "title": "Select",
+      "description": "Select on Base UI; trigger styled like Input for Field.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/select.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "slider",
+      "type": "registry:ui",
+      "title": "Slider",
+      "description": "Slider on Base UI (horizontal/vertical, range).",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/slider.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react"
+      ]
+    },
+    {
+      "name": "collapsible",
+      "type": "registry:ui",
+      "title": "Collapsible",
+      "description": "Collapsible on Base UI with height animation.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/collapsible.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ]
+    },
+    {
+      "name": "meter",
+      "type": "registry:ui",
+      "title": "Meter",
+      "description": "Meter gauge on Base UI with status color variants.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/meter.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@base-ui/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "input-group",
+      "type": "registry:ui",
+      "title": "Input Group",
+      "description": "Input with leading/trailing addons in one shared ring.",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/input"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/input-group.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "type": "registry:ui",
+      "title": "Button Group",
+      "description": "Joined buttons sharing edges.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/button-group.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "link",
+      "type": "registry:ui",
+      "title": "Link",
+      "description": "Styled anchor with optional external icon.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/link.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "loader",
+      "type": "registry:ui",
+      "title": "Loader",
+      "description": "Standalone spinning loader.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/loader.tsx",
+          "type": "registry:ui"
+        }
+      ],
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ]
+    },
+    {
+      "name": "kbd",
+      "type": "registry:ui",
+      "title": "Kbd",
+      "description": "Keyboard key cap.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/kbd.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "scroll-area",
+      "type": "registry:ui",
+      "title": "Scroll Area",
+      "description": "Base UI ScrollArea with fading overlay scrollbar thumb.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/scroll-area.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toolbar",
+      "type": "registry:ui",
+      "title": "Toolbar",
+      "description": "Base UI Toolbar with roving focus across grouped controls.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/toolbar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "text",
+      "type": "registry:ui",
+      "title": "Text",
+      "description": "Typed typography primitive with semantic element defaults.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "grid",
+      "type": "registry:ui",
+      "title": "Grid",
+      "description": "Responsive CSS grid layout presets and GridItem span helper.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/grid.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "breadcrumbs",
+      "type": "registry:ui",
+      "title": "Breadcrumbs",
+      "description": "Semantic breadcrumb navigation with Phosphor separators.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/breadcrumbs.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Composable pagination controls on Button with page-range helper.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/pagination.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "clipboard-text",
+      "type": "registry:ui",
+      "title": "Clipboard Text",
+      "description": "Block monospace copy surface with optional header and copy feedback.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/clipboard-text.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "page-header",
+      "type": "registry:block",
+      "title": "Page Header",
+      "description": "Page header block with breadcrumbs, title, description, actions, and bottom divider.",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/page-header.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "toast",
+      "type": "registry:ui",
+      "title": "Toast",
+      "description": "Base UI Toast provider, viewport, queueing, and status-variant notifications.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/toast.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Base UI Combobox with filtering, keyboard navigation, clear button, and chips.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/combobox.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table",
+      "type": "registry:ui",
+      "title": "Table",
+      "description": "Compact Table with hairline borders, elevated header, and density variants.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "tag-input",
+      "type": "registry:ui",
+      "title": "Tag Input",
+      "description": "Token editing input supporting Enter/comma entry, paste splitting, and Backspace removal.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/tag-input.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "delete-resource",
+      "type": "registry:block",
+      "title": "Delete Resource",
+      "description": "Typed-confirmation destructive dialog block composing LayerDialog.Alert, Alert, Field, InlineCopyText, and Input.",
+      "registryDependencies": [
+        "@kumi/layer-dialog",
+        "@kumi/alert",
+        "@kumi/field",
+        "@kumi/inline-copy-text",
+        "@kumi/input"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/delete-resource.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "autocomplete",
+      "type": "registry:ui",
+      "title": "Autocomplete",
+      "description": "Base UI Autocomplete free-form input with filtered suggestion dropdown, groups, and size variants.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/autocomplete.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "command-palette",
+      "type": "registry:ui",
+      "title": "Command Palette",
+      "description": "Modal spotlight search and command palette built on Base UI Dialog and inline Autocomplete with ⌘K/Ctrl+K shortcut.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/kbd"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/command-palette.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date Picker",
+      "description": "Pure TypeScript Calendar grid and Popover DatePicker supporting single and range selection, disabled dates, and month/year navigation.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button",
+        "@kumi/popover"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/date-picker.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "type": "registry:ui",
+      "title": "Sidebar",
+      "description": "Composable desktop aside and mobile overlay sidebar with collapsible icon-rail mode and keyboard shortcut.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/sidebar.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resource-list",
+      "type": "registry:block",
+      "title": "Resource List",
+      "description": "Composable resource listing page block with header, toolbar, primary content area, sticky aside, and pagination footer.",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/separator"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/resource-list.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "table-of-contents",
+      "type": "registry:ui",
+      "title": "Table of Contents",
+      "description": "Presentational section-navigation rail with optional groups and SSR-safe useTableOfContentsActiveId scrollspy hook.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/table-of-contents.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "flow",
+      "type": "registry:ui",
+      "title": "Flow",
+      "description": "Directed workflow/architecture diagram with automatic SVG connectors, parallel branches, nested lists, anchors, disabled dimming, and drag-to-pan.",
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/flow.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "chart",
+      "type": "registry:ui",
+      "title": "Chart",
+      "description": "shadcn-compatible Recharts wrapper (ChartContainer, ChartTooltip, ChartLegend) styled with Kumi CSS-variable color tokens.",
+      "dependencies": [
+        "recharts"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/chart.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "code-highlighted",
+      "type": "registry:ui",
+      "title": "Code Highlighted",
+      "description": "WASM-free Shiki syntax highlighter (shiki/core + JS regex engine) with dual light/dark themes, line numbers, line highlights, and copy button.",
+      "dependencies": [
+        "shiki",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/code-highlighted.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "artifacts",
+      "type": "registry:block",
+      "title": "Artifacts",
+      "description": "Generic Git/repository browser block with repo list, file tree + fuzzy finder, Shiki previews, commit log, unified/split diff viewer, Compare tab, and clone/fork/delete actions.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/avatar",
+        "@kumi/badge",
+        "@kumi/breadcrumbs",
+        "@kumi/button",
+        "@kumi/clipboard-text",
+        "@kumi/code-highlighted",
+        "@kumi/delete-resource",
+        "@kumi/diff-viewer",
+        "@kumi/empty",
+        "@kumi/file-tree",
+        "@kumi/inline-copy-text",
+        "@kumi/input-group",
+        "@kumi/kbd",
+        "@kumi/layer-card",
+        "@kumi/popover",
+        "@kumi/scroll-area",
+        "@kumi/select",
+        "@kumi/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/artifacts.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sheet",
+      "type": "registry:ui",
+      "title": "Sheet",
+      "description": "Slide-over side inspector drawer on Base UI Dialog with right/left/top/bottom placement, size presets, sticky header/footer, and scrollable body.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/sheet.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "type": "registry:ui",
+      "title": "Context Menu",
+      "description": "Pointer-anchored context menu on Base UI ContextMenu with shortcuts, checkbox/radio items, danger actions, and nested submenus.",
+      "dependencies": [
+        "@base-ui/react",
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/context-menu.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "banner",
+      "type": "registry:ui",
+      "title": "Banner",
+      "description": "Full-width contextual inline message bar with semantic tint variants, compact size, and accent-aware Banner.Action controls.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/button"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/banner.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stat-card",
+      "type": "registry:ui",
+      "title": "Stat Card",
+      "description": "Compact KPI and metric card with tabular numerals, semantic trend deltas (including inverse metrics), and zero-dependency SVG sparklines.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "@kumi/utils"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/stat-card.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data Table",
+      "description": "TanStack Table v9 dashboard data table block with search, sorting, multi-select faceted filters, column visibility, row selection + bulk actions, and pagination.",
+      "dependencies": [
+        "@phosphor-icons/react",
+        "@tanstack/react-table"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/checkbox",
+        "@kumi/dropdown-menu",
+        "@kumi/empty",
+        "@kumi/input-group",
+        "@kumi/table"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/data-table.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "diff-viewer",
+      "type": "registry:ui",
+      "title": "Diff Viewer",
+      "description": "Standalone unified and side-by-side split code diff viewer with collapsible file cards, status badges, line numbers, and hunk headers.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/empty",
+        "@kumi/layer-card"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/diff-viewer.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "file-tree",
+      "type": "registry:ui",
+      "title": "File Tree",
+      "description": "Accessible WAI-ARIA hierarchical file and directory explorer with search filtering, controlled expansion, and roving-tabindex keyboard navigation.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/file-tree.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "console-shell",
+      "type": "registry:block",
+      "title": "Console Shell",
+      "description": "Responsive developer console application shell composing a collapsible icon-rail Sidebar, top utility bar, ⌘K CommandPalette, and a router-agnostic children workspace.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/command-palette",
+        "@kumi/kbd",
+        "@kumi/sidebar"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/console-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "docs-shell",
+      "type": "registry:block",
+      "title": "Docs Shell",
+      "description": "Router-agnostic documentation application shell composing collapsible Sidebar groups, sticky Breadcrumbs header, ⌘K CommandPalette, scoped light/dark theme toggle, children canvas, TableOfContents rail, and Prev/Next slots.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/breadcrumbs",
+        "@kumi/button",
+        "@kumi/collapsible",
+        "@kumi/command-palette",
+        "@kumi/kbd",
+        "@kumi/separator",
+        "@kumi/sidebar",
+        "@kumi/table-of-contents"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/docs-shell.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "settings-page",
+      "type": "registry:block",
+      "title": "Settings Page",
+      "description": "Composable settings workspace shell combining PageHeader, optional SettingsTabs/SettingsTabPanel navigation, LayerCard-backed SettingsSection cards, and responsive SettingsRow controls.",
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/layer-card",
+        "@kumi/page-header",
+        "@kumi/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/settings-page.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "resource-inspector",
+      "type": "registry:block",
+      "title": "Resource Inspector",
+      "description": "Master-detail resource inspector composing ResourceList, search filter, slide-over Sheet drawer, Overview/Config/Diff Tabs, CodeHighlighted, and DiffViewer.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/badge",
+        "@kumi/button",
+        "@kumi/code-highlighted",
+        "@kumi/diff-viewer",
+        "@kumi/empty",
+        "@kumi/inline-copy-text",
+        "@kumi/input-group",
+        "@kumi/resource-list",
+        "@kumi/sheet",
+        "@kumi/table",
+        "@kumi/tabs"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/resource-inspector.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "form-patterns",
+      "type": "registry:block",
+      "title": "Form Patterns",
+      "description": "Multi-section schema-validated form template composing LayerCard, Field, Input, Textarea, Select, Switch, TagInput, SensitiveInput, error summary Banner, and dirty-state save bar.",
+      "dependencies": [
+        "@phosphor-icons/react"
+      ],
+      "registryDependencies": [
+        "@kumi/utils",
+        "@kumi/banner",
+        "@kumi/button",
+        "@kumi/field",
+        "@kumi/input",
+        "@kumi/layer-card",
+        "@kumi/select",
+        "@kumi/sensitive-input",
+        "@kumi/switch",
+        "@kumi/tag-input",
+        "@kumi/textarea"
+      ],
+      "files": [
+        {
+          "path": "registry/kumi/ui/form-patterns.tsx",
+          "type": "registry:ui"
+        }
+      ]
+    }
+  ]
+}

@@ -46,6 +46,7 @@
       "dependencies": [],
       "registryDependencies": [
         "input-group",
+        "https://hirael.com/r/normalize-digits.json",
         "slider",
         "https://hirael.com/r/use-controllable-state.json"
       ],
@@ -134,6 +135,7 @@
       ],
       "registryDependencies": [
         "input-group",
+        "https://hirael.com/r/normalize-digits.json",
         "https://hirael.com/r/use-controllable-state.json"
       ],
       "files": [
@@ -350,6 +352,7 @@
       "dependencies": [],
       "registryDependencies": [
         "input-group",
+        "https://hirael.com/r/normalize-digits.json",
         "https://hirael.com/r/use-controllable-state.json"
       ],
       "files": [
@@ -381,6 +384,7 @@
         "command",
         "https://hirael.com/r/country-select.json",
         "input-group",
+        "https://hirael.com/r/normalize-digits.json",
         "popover"
       ],
       "files": [
@@ -1623,7 +1627,7 @@
       "name": "month-picker",
       "type": "registry:component",
       "title": "Month Picker",
-      "description": "4×3 month grid with year stepper, keyboard nav, min/max bounds, single or range mode.",
+      "description": "4×3 month grid with a year stepper and a list to jump to any year. Keyboard nav, min/max bounds, an optional clear button, single or range mode.",
       "categories": [
         "pickers"
       ],
@@ -1652,7 +1656,7 @@
       "name": "time-picker",
       "type": "registry:component",
       "title": "Time Picker",
-      "description": "Hour, minute and optional second scroll columns with 12/24h modes, step intervals and keyboard nav.",
+      "description": "A list of times you pick from in one click, with a field to type one as 930, 9:30 or 2pm. Works on a 12 or 24-hour clock, with optional seconds, blocked times and a clear button.",
       "categories": [
         "pickers"
       ],
@@ -1661,8 +1665,8 @@
       ],
       "registryDependencies": [
         "button",
+        "input",
         "popover",
-        "tabs",
         "https://hirael.com/r/use-controllable-state.json"
       ],
       "files": [
@@ -3556,16 +3560,18 @@
       "name": "date-picker",
       "type": "registry:component",
       "title": "Date Picker",
-      "description": "Single-date picker: a trigger that formats the date, opening shadcn Calendar in a popover. Takes react-day-picker matchers for bounds and disabled days.",
+      "description": "Single-date picker: pick a day from shadcn Calendar or type it, as 6/14, Jun 14 or 2026-06-14. Takes react-day-picker matchers for bounds and disabled days, and can show a clear button.",
       "categories": [
         "pickers"
       ],
       "dependencies": [
-        "lucide-react"
+        "lucide-react",
+        "react-day-picker"
       ],
       "registryDependencies": [
         "button",
         "calendar",
+        "input",
         "popover",
         "https://hirael.com/r/use-controllable-state.json"
       ],
@@ -3586,7 +3592,7 @@
       "name": "date-range-picker",
       "type": "registry:component",
       "title": "Date Range Picker",
-      "description": "Range picker on shadcn Calendar: preset column, one or two months, and react-day-picker matchers for bounds and disabled days.",
+      "description": "Range picker on shadcn Calendar: type the first and last day or click them, with presets, one or two months, and react-day-picker matchers for bounds and disabled days.",
       "categories": [
         "pickers"
       ],
@@ -3597,6 +3603,7 @@
       "registryDependencies": [
         "button",
         "calendar",
+        "https://hirael.com/r/date-picker.json",
         "popover",
         "https://hirael.com/r/use-controllable-state.json"
       ],
@@ -6519,6 +6526,7 @@
         "button",
         "checkbox",
         "native-select",
+        "https://hirael.com/r/normalize-digits.json",
         "https://hirael.com/r/use-controllable-state.json"
       ],
       "files": [
@@ -8661,7 +8669,8 @@
       ],
       "registryDependencies": [
         "https://hirael.com/r/compose-refs.json",
-        "input"
+        "input",
+        "https://hirael.com/r/normalize-digits.json"
       ],
       "files": [
         {
@@ -10791,7 +10800,7 @@
       "name": "date-time-picker",
       "type": "registry:component",
       "title": "Date Time Picker",
-      "description": "One field for a day and a time: a calendar beside hour and minute columns, with an AM/PM column on a 12-hour clock. Picking a day keeps the time, minutes snap to a step, and the value is a single Date.",
+      "description": "One field for a day and a time: a calendar beside a list of times. Pick a time in one click or type it, as 930, 9:30 or 2pm. Works on a 12 or 24-hour clock, can block times such as past ones, and the value is a single Date.",
       "categories": [
         "pickers"
       ],
@@ -10802,6 +10811,7 @@
         "button",
         "calendar",
         "popover",
+        "https://hirael.com/r/time-picker.json",
         "https://hirael.com/r/use-controllable-state.json"
       ],
       "files": [
@@ -11292,6 +11302,24 @@
           "docs": "https://hirael.com/components/navigation/pull-to-refresh"
         }
       }
+    },
+    {
+      "name": "normalize-digits",
+      "type": "registry:lib",
+      "title": "normalizeDigits",
+      "description": "Writes Arabic and Persian digits as 0-9, so number fields can be filled from any keyboard.",
+      "categories": [
+        "primitives"
+      ],
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/hirael/lib/normalize-digits.ts",
+          "type": "registry:lib",
+          "target": "lib/normalize-digits.ts"
+        }
+      ]
     },
     {
       "name": "reveal-observer",
