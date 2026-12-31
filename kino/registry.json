@@ -473,6 +473,24 @@
       ]
     },
     {
+      "name": "landing",
+      "type": "registry:lib",
+      "title": "Landing",
+      "description": "Where a page of an app shell lands when a person moves to it: at its top with focus on its title, on the control a hash names, on the link to the page just left, on the same step after Previous or Next, or, going back, at the scroll and the focus it was left with. A page that changes one pane keeps both. For a page area that scrolls by itself, whose place no router keeps.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/focus-lost.json",
+        "https://kinoui.com/r/scroll.json"
+      ],
+      "files": [
+        {
+          "path": "registry/lib/landing.ts",
+          "type": "registry:lib",
+          "target": "@lib/landing.ts"
+        }
+      ]
+    },
+    {
       "name": "placeholder",
       "type": "registry:lib",
       "title": "Placeholder",
@@ -4633,7 +4651,7 @@
       "name": "page-transition",
       "type": "registry:component",
       "title": "Page transition",
-      "description": "Pages that crossfade in place as a person moves between them, with no blank between, a picture that travels to its place on the next page, and loaded content that crossfades with its placeholder. Built on React’s ViewTransition, so it moves in any navigation React runs as a transition, such as a Next.js or React Router link, and the browser runs it off the main thread.",
+      "description": "Pages that crossfade in place as a person moves between them, with no blank between, a picture that travels to its place on the next page, and loaded content that crossfades with its placeholder. Built on React’s ViewTransition, so it moves in any navigation React runs as a transition, such as a Next.js or React Router link, or that a router starts itself, as TanStack Router does, and the browser runs it off the main thread.",
       "registryDependencies": [
         "https://kinoui.com/r/theme.json"
       ],
@@ -4647,7 +4665,8 @@
       "css": {
         "@layer base": {
           "::view-transition": {
-            "pointer-events": "none"
+            "pointer-events": "none",
+            "right": "auto"
           },
           "::view-transition-old(root), ::view-transition-new(root)": {
             "animation-duration": "var(--motion-layout-duration)",
@@ -4680,6 +4699,13 @@
           },
           ":root[data-motion='reduce']::view-transition-group(.page-transition-page), :root[data-motion='reduce']::view-transition-group(.page-transition-morph)": {
             "animation-duration": "0s"
+          },
+          ":root:active-view-transition-type(page-transition)": {
+            "view-transition-name": "none"
+          },
+          ":root:active-view-transition-type(page-transition) [data-page-transition-routed]": {
+            "view-transition-name": "var(--page-transition-name)",
+            "view-transition-class": "page-transition-page"
           }
         }
       }
@@ -4758,10 +4784,11 @@
       "name": "sortable-list",
       "type": "registry:component",
       "title": "Sortable list",
-      "description": "A list put in a new order by dragging an item from anywhere on it, except a control inside it, by touch with a long press, and by keyboard from its handle, and a group of lists whose items move between them. Its neighbours glide aside as it passes, each move is announced, and it works as a column or as a wrapping grid.",
+      "description": "A list put in a new order by dragging an item from anywhere on it, except a control inside it, or by its handle alone, by touch with a long press, and by keyboard from its handle, and a group of lists whose items move between them. Its neighbours glide aside as it passes, each move is announced, and it works as a column or as a wrapping grid.",
       "dependencies": [
         "@ui-sdk/core",
-        "@ui-sdk/react"
+        "@ui-sdk/react",
+        "class-variance-authority"
       ],
       "registryDependencies": [
         "https://kinoui.com/r/button.json",
@@ -16444,6 +16471,24 @@
           "path": ".registry-examples/sortable-list-2.tsx",
           "type": "registry:component",
           "target": "@components/sortable-list-2.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sortable-list-9",
+      "type": "registry:example",
+      "title": "Sortable list: Cards of two widths",
+      "description": "dragFrom='handle' moves a card by its grip alone, so its chart reads under the pointer and its words can be selected. variant='bare' leaves the surface to the card inside.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/kpi.json",
+        "https://kinoui.com/r/sortable-list.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/sortable-list-9.tsx",
+          "type": "registry:component",
+          "target": "@components/sortable-list-9.tsx"
         }
       ]
     },
