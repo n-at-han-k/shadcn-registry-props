@@ -1640,11 +1640,12 @@
       "name": "error-pages",
       "type": "registry:block",
       "title": "Error Pages",
-      "description": "404 with search and popular links, 500 with retry, a status link and a copyable error ID, and Maintenance with a live ETA and a notify-me form. Each takes an illustration.",
+      "description": "404 with search and popular links, 500 with retry, a status link and a copyable error ID, and Maintenance with a live ETA and a notify-me form. Each takes an illustration; the 404 also takes a wide scene, such as the tunnel whose zero you pull open to walk home.",
       "registryDependencies": [
         "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
         "https://someuiux.ventrarocket.vn/r/button.json",
-        "https://someuiux.ventrarocket.vn/r/input.json"
+        "https://someuiux.ventrarocket.vn/r/input.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
       ],
       "files": [
         {
@@ -1656,6 +1657,16 @@
           "path": "registry/some-uiux/ui/some-uiux/blocks/error/error-utils.ts",
           "type": "registry:component",
           "target": "components/ui/some-uiux/blocks/error/error-utils.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/error/not-found-tunnel.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/error/not-found-tunnel.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/error/tunnel-scene.ts",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/error/tunnel-scene.ts"
         }
       ]
     },
@@ -2284,10 +2295,11 @@
       "name": "setup-wizard",
       "type": "registry:block",
       "title": "Setup wizard",
-      "description": "A multi-step setup on the Stepper: per-step validation, Back, Next and Skip, a review step, a final success state, focus to the step heading and optional URL sync. Works in a page or a dialog.",
+      "description": "A multi-step setup on the Stepper, or inline, where a finished step folds into one line that keeps its answer: per-step validation, Back, Next and Skip, a review step, a final success state, focus to the step heading and optional URL sync. Works in a page or a dialog.",
       "registryDependencies": [
         "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
         "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
         "https://someuiux.ventrarocket.vn/r/stepper.json"
       ],
       "files": [
@@ -4325,8 +4337,9 @@
       "name": "token-stream",
       "type": "registry:ui",
       "title": "Token stream",
-      "description": "Text arriving token by token with a caret, like a model's reply; or follow a real stream.",
+      "description": "Text arriving token by token, like a model's reply; or follow a real stream. The newest words are warm and cool as the next ones land, and the caret glides along.",
       "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/motion.json",
         "https://someuiux.ventrarocket.vn/r/text-animation-core.json"
       ],
       "files": [
@@ -4787,7 +4800,7 @@
       "name": "secret-field",
       "type": "registry:ui",
       "title": "Secret Field",
-      "description": "A read-only API key or token, masked to its prefix and last 4 characters. Reveal by press and hold or a toggle, copy without revealing, and the mask comes back on its own after a timeout, a copy, a blur or a hidden tab.",
+      "description": "A read-only API key or token, masked to its prefix and last 4 characters. It opens between its two ends by press and hold or a toggle, copies without revealing, and the mask comes back on its own after a timeout, a copy, a blur or a hidden tab.",
       "registryDependencies": [
         "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
         "https://someuiux.ventrarocket.vn/r/some-uiux-field.json",
@@ -4929,7 +4942,7 @@
     {
       "name": "booking-card",
       "title": "Booking Card",
-      "description": "Book a meeting in one card: a month calendar beside the day's free times, a duration, a repeat rule and the time zone, then a confirm step with a summary and a note, and a booked state. Slots come from your function, so the card never fetches. Narrow-first: under 560px the times become a three-column grid. Built on calendar and time-slots.",
+      "description": "Book a meeting in one card: a month calendar beside the day's free times, a duration, a repeat rule and the time zone, then a confirm step with a summary and a note, and a booked state. Or guided: one choice at a time, the month folding to its week and the time moving up to become the booking. Slots come from your function, so the card never fetches. Built on calendar and time-slots.",
       "registryDependencies": [
         "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
         "https://someuiux.ventrarocket.vn/r/button.json",
@@ -4950,6 +4963,16 @@
           "path": "registry/some-uiux/ui/some-uiux/blocks/schedule/schedule-utils.ts",
           "type": "registry:component",
           "target": "components/ui/some-uiux/blocks/schedule/schedule-utils.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/schedule/booking-card-guided.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/schedule/booking-card-guided.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/schedule/booking-card-parts.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/schedule/booking-card-parts.tsx"
         }
       ],
       "type": "registry:block",
@@ -8920,7 +8943,7 @@
       "name": "uploader",
       "type": "registry:ui",
       "title": "Uploader",
-      "description": "A managed multi-file drop: a drop area that counts the files held over it, then a row per file with a type badge, progress and time left, done, failed with Retry, or rejected with the reason, and a footer with the count and Clear.",
+      "description": "A managed multi-file drop: files held over the card open a seat each, fly into it when let go and become rows with a type badge, progress and time left, done, failed with Retry, or rejected with the reason, and a footer with the count and Clear.",
       "registryDependencies": [
         "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
         "https://someuiux.ventrarocket.vn/r/button.json",
@@ -30472,6 +30495,1060 @@
         ],
         "dependency": "@fontsource-variable/space-grotesk"
       }
+    },
+    {
+      "name": "ui-sounds",
+      "type": "registry:ui",
+      "title": "UI Sounds",
+      "description": "Nine short sounds for an interface, made in code with no audio files: tap, on, off, open, close, tick, success, error and notify. Off until the app or the person turns them on. A provider, a play function, a data attribute that gives buttons and switches their sound as they are, and a small control with volume.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/slider.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ui-sounds/ui-sounds.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ui-sounds/ui-sounds.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ui-sounds/ui-sounds-engine.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ui-sounds/ui-sounds-engine.ts"
+        }
+      ]
+    },
+    {
+      "name": "type-to-delete",
+      "type": "registry:ui",
+      "title": "Type to Delete",
+      "description": "Confirm a deletion by typing the name of the thing. Every right letter drops out of the name and lands on the field; a wrong one shakes the letter it should have been, and deleting brings letters back up. Works with paste, input methods, accents and emoji, waits for the server, and can offer an undo.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/input.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/type-to-delete/type-to-delete.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/type-to-delete/type-to-delete.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/type-to-delete/type-to-delete-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/type-to-delete/type-to-delete-utils.ts"
+        }
+      ],
+      "css": {
+        "@keyframes su-type-to-delete-shake": {
+          "20%": {
+            "transform": "translateX(-5px)"
+          },
+          "45%": {
+            "transform": "translateX(4px)"
+          },
+          "70%": {
+            "transform": "translateX(-3px)"
+          },
+          "100%": {
+            "transform": "translateX(0)"
+          }
+        }
+      }
+    },
+    {
+      "name": "shared-line-stats",
+      "type": "registry:ui",
+      "title": "Shared Line Stats",
+      "description": "Two to four figures that take turns with one line. Point at a figure or pick it and the line bends into its chart, starting under that figure; the scale beside it changes too. Move along the line and every figure rolls to that day.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/chart.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/shared-line-stats/shared-line-stats.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/shared-line-stats/shared-line-stats.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/shared-line-stats/shared-line-stats-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/shared-line-stats/shared-line-stats-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "align-search",
+      "type": "registry:ui",
+      "title": "Align Search",
+      "description": "A search field with its results under it, where every result slides sideways until the letters you typed stand in one column, right under where you typed them. You read down the column instead of hunting for the match in each line. Arrow keys, Enter, accents, remote results and adding what is not there yet.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/some-uiux-field.json",
+        "https://someuiux.ventrarocket.vn/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/align-search/align-search.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/align-search/align-search.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/align-search/align-search-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/align-search/align-search-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "mood-slider",
+      "type": "registry:ui",
+      "title": "Mood Slider",
+      "description": "How was it, answered with one face instead of five. Pull its smile up or down, or slide along the track, until it looks the way you feel; the word for it changes along the way. A real range input underneath, nothing chosen until you choose.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/mood-slider/mood-slider.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/mood-slider/mood-slider.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/mood-slider/mood-face.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/mood-slider/mood-face.ts"
+        }
+      ]
+    },
+    {
+      "name": "tool-leash",
+      "type": "registry:block",
+      "title": "Tool Leash",
+      "description": "The tools an AI agent may use, each hanging from it on a cord. Press a tool and its cord is cut: it drops out of the agent's reach and stays on the shelf until you press it again or undo. Every tool is a switch; on a narrow screen the same thing is a list.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/spinner.json",
+        "https://someuiux.ventrarocket.vn/r/switch.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/tool-leash/tool-leash.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/tool-leash/tool-leash.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/tool-leash/tool-leash-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/tool-leash/tool-leash-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "receipt-printer",
+      "type": "registry:ui",
+      "title": "Receipt Printer",
+      "description": "A pay button that prints the receipt. Paper waits in the slot along its top edge; once the payment is through, the receipt feeds up line by line over the order it replaces. Pull it to tear it off along the teeth, or press the button under it, then copy, print or download it. Totals are added up here and announced at once.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/receipt-printer/receipt-printer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/receipt-printer/receipt-printer.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/receipt-printer/receipt-text.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/receipt-printer/receipt-text.ts"
+        }
+      ]
+    },
+    {
+      "name": "fogged-pane",
+      "type": "registry:ui",
+      "title": "Fogged Pane",
+      "description": "A cold window over a picture or a card. Move over it to wipe it with a fingertip; drops gather under the stroke and run down, and it slowly mists over again. It can come with something drawn in the mist, and a plain button wipes the whole pane. Decoration only: what is under it is never hidden from assistive tech.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/fogged-pane/fogged-pane.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/fogged-pane/fogged-pane.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/fogged-pane/fog.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/fogged-pane/fog.ts"
+        }
+      ]
+    },
+    {
+      "name": "ribbon-button",
+      "type": "registry:ui",
+      "title": "Ribbon Button",
+      "description": "The button of a last step, tied up with a bow. Pull either end and the loops slip through the knot until it opens and the work runs; or press it, or use Enter, and it unties itself. If the work fails the bow ties itself again and the reason stands under it.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/spinner.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ribbon-button/ribbon-button.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ribbon-button/ribbon-button.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ribbon-button/bow.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ribbon-button/bow.ts"
+        }
+      ]
+    },
+    {
+      "name": "drafting-ruler",
+      "type": "registry:ui",
+      "title": "Drafting Ruler",
+      "description": "A frosted ruler that lies over any picture, plan or canvas. Slide it, turn it by its hole, and draw a line along either edge while the length counts along; every line keeps its length on it. Position, angle and lines can also be typed, any scale and unit works, and lines are plain data with undo.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/number-field.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/drafting-ruler/drafting-ruler.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/drafting-ruler/drafting-ruler.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/drafting-ruler/ruler-geometry.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/drafting-ruler/ruler-geometry.ts"
+        }
+      ]
+    },
+    {
+      "name": "template-sea-bath",
+      "type": "registry:block",
+      "title": "Sea Bath",
+      "description": "The site of a sauna on a harbour wall that sells its sessions by the tide. Every session is a column of water with the number of steps it covers; choose one and the headline and the stair beside it flood or drain to that height. It keeps first-timers out of deep water, prints the receipt out of the pay button, and lets a booking move with the tide or be given up by the terms. The tide, the light and the sums are worked out, not drawn.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/add-to-calendar.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/calendar.json",
+        "https://someuiux.ventrarocket.vn/r/card-input.json",
+        "https://someuiux.ventrarocket.vn/r/checkbox.json",
+        "https://someuiux.ventrarocket.vn/r/email-input.json",
+        "https://someuiux.ventrarocket.vn/r/fogged-pane.json",
+        "https://someuiux.ventrarocket.vn/r/form-field.json",
+        "https://someuiux.ventrarocket.vn/r/input.json",
+        "https://someuiux.ventrarocket.vn/r/mood-slider.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/number-field.json",
+        "https://someuiux.ventrarocket.vn/r/receipt-printer.json",
+        "https://someuiux.ventrarocket.vn/r/sentence-confirm.json",
+        "https://someuiux.ventrarocket.vn/r/shared-line-stats.json",
+        "https://someuiux.ventrarocket.vn/r/textarea.json",
+        "https://someuiux.ventrarocket.vn/r/waterline-headline.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/sea-bath.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/sea-bath.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/booking.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/booking.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/log-book.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/log-book.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/sea-bath-data.ts",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/sea-bath-data.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/sea-bath-utils.ts",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/sea-bath-utils.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/steps-art.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/steps-art.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/tide-columns.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/tide-columns.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/templates/sea-bath/use-focus-after.ts",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/templates/sea-bath/use-focus-after.ts"
+        }
+      ]
+    },
+    {
+      "name": "lanyard-badge",
+      "type": "registry:ui",
+      "title": "Lanyard Badge",
+      "description": "A badge on a woven strap that hangs, swings and turns over. Drag it and the strap goes slack or taut; flick it and it spins; a tap, Enter or Space shows the back. Your own content goes on both sides, or use the ready-made pass.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/lanyard-badge/lanyard-badge.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/lanyard-badge/lanyard-badge.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/lanyard-badge/lanyard-rig.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/lanyard-badge/lanyard-rig.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/lanyard-badge/badge-pass.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/lanyard-badge/badge-pass.tsx"
+        }
+      ]
+    },
+    {
+      "name": "zipper-reveal",
+      "type": "registry:ui",
+      "title": "Zipper Reveal",
+      "description": "Two halves of real cloth zipped over your content. Pull the slider down and the teeth part one by one while the cloth folds back; at the bottom the halves slide away. A plain button opens and closes it, and until it is open the content cannot be reached or read out.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/zipper-reveal/zipper-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/zipper-reveal/zipper-reveal.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/zipper-reveal/zipper-engine.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/zipper-reveal/zipper-engine.ts"
+        },
+        {
+          "path": "registry/some-uiux/lib/some-uiux/cloth.ts",
+          "type": "registry:lib",
+          "target": "lib/some-uiux/cloth.ts"
+        }
+      ]
+    },
+    {
+      "name": "veil-reveal",
+      "type": "registry:ui",
+      "title": "Veil Reveal",
+      "description": "A loose satin cloth lies over your content, creased and with a hem. It comes up under the pointer, folds as you drag it, and flies off when you pull or tap it; it can be laid back. A plain button does the same, and until the veil is off the content cannot be reached or read out.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/veil-reveal/veil-reveal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/veil-reveal/veil-reveal.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/veil-reveal/veil-engine.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/veil-reveal/veil-engine.ts"
+        },
+        {
+          "path": "registry/some-uiux/lib/some-uiux/cloth.ts",
+          "type": "registry:lib",
+          "target": "lib/some-uiux/cloth.ts"
+        }
+      ]
+    },
+    {
+      "name": "depth-photo",
+      "type": "registry:ui",
+      "title": "Depth Photo",
+      "description": "One ordinary photo that has depth: near things slide past far ones as the pointer moves, as a finger drags, or as the page scrolls. Give it the photo and its depth map. Your own headline can sit between the foreground and the background. Without WebGL2 it is the plain photo.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/depth-photo/depth-photo.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/depth-photo/depth-photo.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/depth-photo/depth-photo-gl.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/depth-photo/depth-photo-gl.ts"
+        }
+      ]
+    },
+    {
+      "name": "headline-core",
+      "type": "registry:ui",
+      "title": "Headline core",
+      "description": "Shared helper for the shader headlines: reads a real heading word by word as the browser laid it out and paints it in its own colours.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/headline-core/headline-canvas.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/headline-core/headline-canvas.ts"
+        }
+      ]
+    },
+    {
+      "name": "waterline-headline",
+      "type": "registry:ui",
+      "title": "Waterline Headline",
+      "description": "A headline standing in water. The surface crosses the letters: above it they are plain, below it they bend, take on the water's colour and are mirrored. It tilts and ripples as the pointer passes, and scrolling can flood or drain it. The headline is real text in any language, and the paragraph below it stays plain and readable.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json",
+        "https://someuiux.ventrarocket.vn/r/headline-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/waterline-headline/waterline-headline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/waterline-headline/waterline-headline.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/waterline-headline/waterline-shader.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/waterline-headline/waterline-shader.ts"
+        }
+      ]
+    },
+    {
+      "name": "selection-glow",
+      "type": "registry:ui",
+      "title": "Selection Glow",
+      "description": "Text that answers when it is selected: the lines under the selection catch fire, freeze over or catch the light, each as it is reached. It wraps your content and follows the browser's own selection, by mouse, touch or keyboard, over any number of lines and in both reading directions. The selected words stay readable, and with nothing selected it does nothing, unless you name a passage to light.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/selection-glow/selection-glow.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/selection-glow/selection-glow.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/selection-glow/selection-lines.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/selection-glow/selection-lines.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/selection-glow/selection-shader.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/selection-glow/selection-shader.ts"
+        }
+      ]
+    },
+    {
+      "name": "signal-headline",
+      "type": "registry:ui",
+      "title": "Signal Headline",
+      "description": "A headline that comes in like a weak signal: coarse dither blocks that split into finer ones, letter by letter, until the real type stands there. The pointer scrambles it again where it passes, and it heals. The headline is real text in any language, and once it is clear nothing runs.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json",
+        "https://someuiux.ventrarocket.vn/r/headline-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/signal-headline/signal-headline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/signal-headline/signal-headline.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/signal-headline/signal-shader.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/signal-headline/signal-shader.ts"
+        }
+      ],
+      "css": {
+        "@keyframes su-signal-hold": {
+          "from": {
+            "opacity": "0"
+          }
+        }
+      }
+    },
+    {
+      "name": "growth-field",
+      "type": "registry:block",
+      "title": "Growth Field",
+      "description": "A background that grows: a coral-like pattern takes root at the edges of the box, spreads for a few seconds, stops short of your words and rests. The pointer plants more along its path. A real reaction simulated on the GPU, and nothing runs once it is still.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/backgrounds-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/backgrounds/growth-field.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/backgrounds/growth-field.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/backgrounds/growth-field-sim.ts",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/backgrounds/growth-field-sim.ts"
+        }
+      ]
+    },
+    {
+      "name": "surface-transition",
+      "type": "registry:ui",
+      "title": "Surface Transition",
+      "description": "Swaps what a card shows through a material: an electronic-paper refresh in square cells of ink and paper, a fire that burns the old view away from the place that was pressed, or a picture tube that falls into a bright line and opens the new view out of it. Both views are live, going back midway plays the change back, and it is a crossfade under reduced motion or without WebGL2.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/surface-transition/surface-transition.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/surface-transition/surface-transition.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/surface-transition/surface-front.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/surface-transition/surface-front.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/surface-transition/surface-shaders.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/surface-transition/surface-shaders.ts"
+        }
+      ]
+    },
+    {
+      "name": "step-back",
+      "type": "registry:ui",
+      "title": "Step Back",
+      "description": "A window onto one screen of an app that steps back until every screen is in view, hung on a wall in rows, each as long as it really is, then walks up to the one you press. The screens are live and keep their state and scroll position; arrow keys, Enter and Escape work, and a change of mind on the way turns the camera round.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/step-back/step-back.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/step-back/step-back.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/step-back/step-back-layout.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/step-back/step-back-layout.ts"
+        }
+      ]
+    },
+    {
+      "name": "page-portal",
+      "type": "registry:ui",
+      "title": "Page Portal",
+      "description": "A card with a live opening in it that the visitor flies through to the next page: the camera leans into the opening, crosses a night sky, clouds, deep water or an endless hall while the page changes, and comes out onto it. Works with any router; a slow or failed page says so and offers a way back, going back flies out of the same card, and focus lands on the new page's heading. Reduced motion changes the page at once.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/page-portal/page-portal.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/page-portal/page-portal.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/page-portal/portal-camera.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/page-portal/portal-camera.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/page-portal/portal-worlds.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/page-portal/portal-worlds.ts"
+        }
+      ],
+      "css": {
+        "@keyframes su-page-portal-note": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(8px)"
+          }
+        }
+      }
+    },
+    {
+      "name": "notch-frame",
+      "type": "registry:ui",
+      "title": "Notch Frame",
+      "description": "A card whose outline flows around the things on its edge: logo, menu, button or status. Fill, hairline, shadow and photo follow one path. Notches slide with their item, merge when close, round corners, and spring shut when it leaves. Items can be dragged or moved by keyboard to any edge; mirrors in right-to-left pages.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/notch-frame/notch-frame.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/notch-frame/notch-frame.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/notch-frame/notch-path.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/notch-frame/notch-path.ts"
+        }
+      ]
+    },
+    {
+      "name": "scoop-card",
+      "type": "registry:ui",
+      "title": "Scoop Card",
+      "description": "A card with a round object resting in a scoop of its edge: a product photo, a coin, a face. Lift it, or take it away, and the edge clings, springs closed and settles; put it back and the edge gives way. Any side, any depth; fill, hairline and shadow follow one path; mirrors in right-to-left pages.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/scoop-card/scoop-card.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/scoop-card/scoop-card.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/scoop-card/scoop-path.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/scoop-card/scoop-path.ts"
+        }
+      ]
+    },
+    {
+      "name": "sticky-ease",
+      "type": "registry:ui",
+      "title": "Sticky Ease",
+      "description": "position: sticky that slows into its stop and eases out of it. Layout, anchors and scrolling stay the browser's own; a small offset tied to the scroll position rounds off the stop, played by scroll-driven animations where they exist. Top or bottom, page or scrolling box; plain sticky on touch and with reduced motion.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/sticky-ease/sticky-ease.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/sticky-ease/sticky-ease.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/sticky-ease/sticky-curve.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/sticky-ease/sticky-curve.ts"
+        }
+      ]
+    },
+    {
+      "name": "fit-headline",
+      "type": "registry:ui",
+      "title": "Fit Headline",
+      "description": "A headline that fills its box from edge to edge at any width, on one line or several. Sized by CSS once the words are measured, so the letters follow a resize without lag. Takes another line before the letters get too small, aligns the ink to the edges, refits when a web font arrives, and springs to its new height when the text changes.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/fit-headline/fit-headline.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/fit-headline/fit-headline.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/fit-headline/fit-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/fit-headline/fit-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "marble-tabs",
+      "type": "registry:ui",
+      "title": "Marble Tabs",
+      "description": "Tabs in large type where a small glass marble fills the letter o of the open one. Choose another word and the marble leaves its hole, bounces across the letters in between and settles in the new o, while the page below takes on its colour strip by strip. Labels without an o end in the marble instead.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/tabs.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/marble-tabs/marble-tabs.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/marble-tabs/marble-tabs.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/marble-tabs/marble-tabs-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/marble-tabs/marble-tabs-utils.ts"
+        }
+      ],
+      "css": {
+        "@keyframes su-marble-tabs-in": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(8px)"
+          }
+        }
+      }
+    },
+    {
+      "name": "stretch-number",
+      "type": "registry:ui",
+      "title": "Stretch Number",
+      "description": "A number input you pull by the number itself. The digits get wider as the value grows and bend from one into the next; beyond the limit they strain, glow and spring back. Currencies, units, percentages and decimals by locale, arrow keys, and a text field for typing.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/stretch-number/stretch-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/stretch-number/stretch-number.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/stretch-number/stretch-number-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/stretch-number/stretch-number-utils.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/stretch-number/stretch-digits.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/stretch-number/stretch-digits.ts"
+        }
+      ]
+    },
+    {
+      "name": "sentence-confirm",
+      "type": "registry:ui",
+      "title": "Sentence Confirm",
+      "description": "A confirmation that asks in one large sentence. Hold the button and the sentence is erased letter by letter; let go and it is written back. A short press does the erasing for you, and a second press stops it. Pointing at the other button rewrites the verb to what that button does. As a dialog or in place, with saving and failure.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/dialog.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/sentence-confirm/sentence-confirm.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/sentence-confirm/sentence-confirm.tsx"
+        }
+      ],
+      "css": {
+        "@keyframes su-sentence-blink": {
+          "0%, 45%, 100%": {
+            "opacity": "1"
+          },
+          "60%, 85%": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes su-sentence-shiver": {
+          "0%, 100%": {
+            "transform": "translate(0, 0)"
+          },
+          "25%": {
+            "transform": "translate(0.8px, -1px)"
+          },
+          "50%": {
+            "transform": "translate(-0.9px, 0.6px)"
+          },
+          "75%": {
+            "transform": "translate(0.5px, 1px)"
+          }
+        }
+      }
+    },
+    {
+      "name": "threaded-sentence",
+      "type": "registry:ui",
+      "title": "Threaded Sentence",
+      "description": "A headline whose underlines continue as coloured cords into a picture below it. Every marked word has its own cord, which slips through the gaps in the text and becomes one part of the drawing. Point at a word or tap it to set its part in motion, or point at a part to light up its word. Text and drawing are plain data.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/threaded-sentence/threaded-sentence.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/threaded-sentence/threaded-sentence.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/threaded-sentence/threaded-utils.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/threaded-sentence/threaded-utils.ts"
+        }
+      ]
+    },
+    {
+      "name": "sundial-number",
+      "type": "registry:ui",
+      "title": "Sundial Number",
+      "description": "A number with a dial under it, and its shadow spells another number: the forecast. Drag the shadow round the dial, or press the arrow keys, to read it stop by stop; a doubtful value has a blurred shadow, and an empty one turns the card dark. Any number format, and every forecast value as text.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/sundial-number/sundial-number.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/sundial-number/sundial-number.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/sundial-number/sundial-shadow.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/sundial-number/sundial-shadow.ts"
+        }
+      ]
+    },
+    {
+      "name": "water-search",
+      "type": "registry:ui",
+      "title": "Water Search",
+      "description": "A search field on a pool of words. Typing stirs the water: matches come up in clear drops, the best one the largest, and the other words go down out of focus. Underneath it is a combobox with a result list: arrow keys, Enter, Escape, accents, async results and a no-results state.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json"
+      ],
+      "css": {
+        "@keyframes su-water-label": {
+          "from": {
+            "opacity": "0"
+          }
+        },
+        "@keyframes su-water-list": {
+          "from": {
+            "opacity": "0",
+            "transform": "translateY(24px)"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/water-search/water-search.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/water-search/water-search.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/water-search/water-drops.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/water-search/water-drops.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/water-search/water-shader.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/water-search/water-shader.ts"
+        }
+      ]
+    },
+    {
+      "name": "glass-ball-gallery",
+      "type": "registry:ui",
+      "title": "Glass Ball Gallery",
+      "description": "A wall of pictures behind a glass ball. Drag, swipe or use the arrow keys to turn it: the pictures curve towards the rim and split into colour there, and one always comes to rest in the middle. Press that one to see it large. Any number of pictures, with a plain grid one button away.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/shader-canvas.json",
+        "https://someuiux.ventrarocket.vn/r/lightbox.json"
+      ],
+      "css": {
+        "@keyframes su-ball-in": {
+          "from": {
+            "opacity": "0"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/glass-ball-gallery/glass-ball-gallery.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/glass-ball-gallery/glass-ball-gallery.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/glass-ball-gallery/glass-ball-wall.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/glass-ball-gallery/glass-ball-wall.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/glass-ball-gallery/glass-ball-shader.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/glass-ball-gallery/glass-ball-shader.ts"
+        }
+      ]
+    },
+    {
+      "name": "day-loop",
+      "type": "registry:ui",
+      "title": "Day Loop",
+      "description": "A day of stops held by one rubber band that runs from home around every stop and back. Pull it over a stop to add it, pull it off to drop it; the fuller the day the thinner the band, and a stop too many makes it snap. A list beside the board shows exact times and adds, removes and moves stops with buttons.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/button.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/day-loop/day-loop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/day-loop/day-loop.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/day-loop/day-loop-band.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/day-loop/day-loop-band.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/day-loop/day-loop-plan.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/day-loop/day-loop-plan.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/day-loop/day-loop-labels.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/day-loop/day-loop-labels.ts"
+        }
+      ]
+    },
+    {
+      "name": "signed-footer",
+      "type": "registry:ui",
+      "title": "Signed Footer",
+      "description": "A site footer signed by hand. The name of the site is written as it scrolls into view, in a script that knows the Latin letters and their accents, and the ink of its flourish leaves the name and runs to underline the link you point at or focus. Link columns, a legal line and a slot of your own; your own strokes work too.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/home-link.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/handwriting.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/signed-footer/signed-footer.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/signed-footer/signed-footer.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/signed-footer/hand.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/signed-footer/hand.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/signed-footer/ink.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/signed-footer/ink.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/blocks/marketing/footer-parts.tsx",
+          "type": "registry:component",
+          "target": "components/ui/some-uiux/blocks/marketing/footer-parts.tsx"
+        }
+      ]
+    },
+    {
+      "name": "ring-planner",
+      "type": "registry:ui",
+      "title": "Ring Planner",
+      "description": "A day planner in a ring binder, the hours on the left page and a list on the right. Turn the day by hand, key or tab and its leaf bends over the rings; it can be caught halfway and sent back. Write, tick and drag entries right on the paper, to another hour, to the list or to another day. One page on a phone.",
+      "registryDependencies": [
+        "https://someuiux.ventrarocket.vn/r/some-uiux-core.json",
+        "https://someuiux.ventrarocket.vn/r/motion.json",
+        "https://someuiux.ventrarocket.vn/r/illustrations-core.json",
+        "https://someuiux.ventrarocket.vn/r/button.json",
+        "https://someuiux.ventrarocket.vn/r/menu.json",
+        "https://someuiux.ventrarocket.vn/r/tear-off-calendar.json"
+      ],
+      "files": [
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ring-planner/ring-planner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ring-planner/ring-planner.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ring-planner/planner-pages.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ring-planner/planner-pages.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ring-planner/planner-leaf.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ring-planner/planner-leaf.tsx"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ring-planner/planner-book.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ring-planner/planner-book.ts"
+        },
+        {
+          "path": "registry/some-uiux/ui/some-uiux/ring-planner/leaves.ts",
+          "type": "registry:ui",
+          "target": "components/ui/some-uiux/ring-planner/leaves.ts"
+        }
+      ]
     },
     {
       "name": "kit-clear-launch",

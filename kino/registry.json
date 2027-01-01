@@ -941,6 +941,7 @@
         "https://kinoui.com/r/field.json",
         "https://kinoui.com/r/action-bar.json",
         "https://kinoui.com/r/announce.json",
+        "https://kinoui.com/r/link-press.json",
         "https://kinoui.com/r/refuse.json",
         "https://kinoui.com/r/resize.json",
         "https://kinoui.com/r/same-value.json"
@@ -2457,6 +2458,21 @@
       ]
     },
     {
+      "name": "text-selection",
+      "type": "registry:lib",
+      "title": "Text selection",
+      "description": "Says which part of a text a person has selected on the page, as characters of the text the page draws, so the Markdown finds it in its source and the Diff in the passage it shows.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/text-selection.ts",
+          "type": "registry:lib",
+          "target": "@lib/text-selection.ts"
+        }
+      ]
+    },
+    {
       "name": "track",
       "type": "registry:lib",
       "title": "Track",
@@ -3098,6 +3114,7 @@
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/roomy.json",
         "https://kinoui.com/r/syntax.json",
+        "https://kinoui.com/r/text-selection.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -3145,7 +3162,7 @@
       "name": "markdown",
       "type": "registry:component",
       "title": "Markdown",
-      "description": "Markdown drawn with Kino’s own parts, that reads well while a reply is still being written: a cut fence is code still arriving, a half table shows its rows, a half link its text. Only the block being written renders again. Marks put a citation at the end of the text it cites, spans draw a range of it with a class, and raw HTML shows as text.",
+      "description": "Markdown drawn with Kino’s own parts, that reads well while a reply is still being written: a cut fence is code still arriving, a half table shows its rows, a half link its text. Only the block being written renders again. Marks put a citation at the end of the text it cites, spans draw a range of it with a class, notes sit under the paragraph they are about, a selection comes back as a range of the source, and raw HTML shows as text.",
       "dependencies": [
         "class-variance-authority"
       ],
@@ -3157,8 +3174,10 @@
         "https://kinoui.com/r/markdown-parse.json",
         "https://kinoui.com/r/mark-lights.json",
         "https://kinoui.com/r/prose.json",
+        "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/safe-href.json",
         "https://kinoui.com/r/syntax.json",
+        "https://kinoui.com/r/text-selection.json",
         "https://kinoui.com/r/theme.json"
       ],
       "files": [
@@ -3476,12 +3495,28 @@
       ]
     },
     {
+      "name": "link-press",
+      "type": "registry:lib",
+      "title": "Link press",
+      "description": "Whether a press opens its link here or elsewhere: a new tab or window, or a download.",
+      "dependencies": [],
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "registry/lib/link-press.ts",
+          "type": "registry:lib",
+          "target": "@lib/link-press.ts"
+        }
+      ]
+    },
+    {
       "name": "link-target",
       "type": "registry:lib",
       "title": "Link target",
       "description": "A link to one item of a block, such as #cancel, that shows it first when it is out of sight (a closed answer, another topic, a release a filter hides), then brings it into view and moves focus to it.",
       "dependencies": [],
       "registryDependencies": [
+        "https://kinoui.com/r/link-press.json",
         "https://kinoui.com/r/scroll.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -6468,6 +6503,7 @@
         "https://kinoui.com/r/cut.json",
         "https://kinoui.com/r/menu.json",
         "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/link-press.json",
         "https://kinoui.com/r/swap.json",
         "https://kinoui.com/r/theme.json"
       ],
@@ -6504,6 +6540,7 @@
         "https://kinoui.com/r/controllable.json",
         "https://kinoui.com/r/glide.json",
         "https://kinoui.com/r/highlight.json",
+        "https://kinoui.com/r/link-press.json",
         "https://kinoui.com/r/popup.json",
         "https://kinoui.com/r/refs.json",
         "https://kinoui.com/r/resize.json",
@@ -10635,7 +10672,7 @@
       "name": "diff-8",
       "type": "registry:example",
       "title": "Diff: Rendered Markdown",
-      "description": "With format='markdown', a document's changes read as the document does: changed words marked inside their heading, list item or table, a removed paragraph struck where it was, and a changed code block as a Code diff. A change to formatting alone, such as a word made bold, isn't marked. It is read only.",
+      "description": "With format='markdown', a document's changes read as the document does: changed words marked inside their heading, list item or table, a removed paragraph struck where it was, and a changed code block as a Code diff. A change to formatting alone, such as a word made bold, isn't marked. It is read only, unless decide is 'whole'.",
       "dependencies": [],
       "registryDependencies": [
         "https://kinoui.com/r/diff.json"
@@ -12913,6 +12950,27 @@
           "path": ".registry-examples/markdown-3.tsx",
           "type": "registry:component",
           "target": "@components/markdown-3.tsx"
+        }
+      ]
+    },
+    {
+      "name": "markdown-4",
+      "type": "registry:example",
+      "title": "Markdown: Notes",
+      "description": "Select words to leave a note under their paragraph: onSelectRange gives their place in the source, and notes puts your content after the block that holds it.",
+      "dependencies": [],
+      "registryDependencies": [
+        "https://kinoui.com/r/button.json",
+        "https://kinoui.com/r/card.json",
+        "https://kinoui.com/r/input.json",
+        "https://kinoui.com/r/markdown.json",
+        "https://kinoui.com/r/markdown-parse.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/markdown-4.tsx",
+          "type": "registry:component",
+          "target": "@components/markdown-4.tsx"
         }
       ]
     },
@@ -16758,6 +16816,29 @@
           "path": ".registry-examples/sidebar-3.tsx",
           "type": "registry:component",
           "target": "@components/sidebar-3.tsx"
+        }
+      ]
+    },
+    {
+      "name": "sidebar-4",
+      "type": "registry:example",
+      "title": "Sidebar: List under the rows",
+      "description": "A SidebarList takes the height the rows leave and scrolls by itself, so the rows and the person stay in view. The icon rail hides it.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "registryDependencies": [
+        "https://kinoui.com/r/avatar.json",
+        "https://kinoui.com/r/menu.json",
+        "https://kinoui.com/r/separator.json",
+        "https://kinoui.com/r/sidebar.json",
+        "https://kinoui.com/r/user-menu.json"
+      ],
+      "files": [
+        {
+          "path": ".registry-examples/sidebar-4.tsx",
+          "type": "registry:component",
+          "target": "@components/sidebar-4.tsx"
         }
       ]
     },
