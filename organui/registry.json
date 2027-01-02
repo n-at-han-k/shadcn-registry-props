@@ -2085,6 +2085,200 @@
       "docs": "Dashboard 02: https://organui.com/blocks#dashboard-02. The patient and readings are fictional; connect your own records, such as with the fhir helper, before clinical use."
     },
     {
+      "name": "heart-clinic",
+      "type": "registry:block",
+      "title": "Heart clinic",
+      "description": "A cardiology clinic's landing page built around the first visit, with a live ECG trace and a 3D heart. Heart model licensed CC BY 4.0.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "@organui/ecg-trace",
+        "@organui/heart",
+        "@organui/organ-viewer"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/heart-clinic/page.tsx",
+          "type": "registry:page",
+          "target": "app/heart-clinic/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/heart-clinic/components/heart-clinic.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "landing"],
+      "docs": "Heart clinic: https://organui.com/templates#heart-clinic. The clinic is fictional and the ECG synthetic; add your own, and keep the organ viewer's model credit visible."
+    },
+    {
+      "name": "ward-board",
+      "type": "registry:block",
+      "title": "Ward board",
+      "description": "A ward's patients in order of who needs attention first, with NEWS2 scores and one patient's details beside the list, on fictional data.",
+      "dependencies": ["cn@^0.5.0"],
+      "registryDependencies": [
+        "button",
+        "@organui/ecg-trace",
+        "@organui/news2-chart"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/ward-board/page.tsx",
+          "type": "registry:page",
+          "target": "app/ward/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/ward-board/components/ward-board.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "dashboard"],
+      "docs": "Ward board: https://organui.com/templates#ward-board. The patients are fictional; connect your own records, and have the scoring checked before clinical use."
+    },
+    {
+      "name": "anatomy-lesson",
+      "type": "registry:block",
+      "title": "Anatomy lesson",
+      "description": "A lesson on how blood moves through the heart, where the words in the text point at the 3D model. Heart model licensed CC BY 4.0.",
+      "dependencies": ["cn@^0.5.0"],
+      "registryDependencies": ["@organui/heart", "@organui/organ-viewer"],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/anatomy-lesson/page.tsx",
+          "type": "registry:page",
+          "target": "app/lesson/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/anatomy-lesson/components/anatomy-lesson.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "education"],
+      "docs": "Anatomy lesson: https://organui.com/templates#anatomy-lesson. Have a clinician review the wording before patients read it, and keep the organ viewer's model credit visible."
+    },
+    {
+      "name": "symptom-check-in",
+      "type": "registry:block",
+      "title": "Symptom check-in",
+      "description": "A patient marks where it hurts on a body map, answers one question at a time and gets a summary to show their clinician.",
+      "dependencies": ["cn@^0.5.0"],
+      "registryDependencies": ["button", "@organui/body-map"],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/symptom-check-in/page.tsx",
+          "type": "registry:page",
+          "target": "app/check-in/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/symptom-check-in/components/symptom-check-in.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "patient"],
+      "docs": "Symptom check-in: https://organui.com/templates#symptom-check-in. It gives no diagnosis; have a clinician review the questions and the emergency advice before patients use it."
+    },
+    {
+      "name": "lung-study",
+      "type": "registry:block",
+      "title": "Lung study",
+      "description": "A page that recruits volunteers for a breathing study, with a 3D view of the lungs and three questions that decide who can join. Lung model licensed CC BY-SA 2.1 JP.",
+      "registryDependencies": [
+        "button",
+        "input",
+        "label",
+        "@organui/lungs",
+        "@organui/organ-viewer"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/lung-study/page.tsx",
+          "type": "registry:page",
+          "target": "app/study/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/lung-study/components/lung-study.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "landing"],
+      "docs": "Lung study: https://organui.com/templates#lung-study. The study is fictional; add your own, have your ethics committee approve the wording, and keep the organ viewer's model credit visible."
+    },
+    {
+      "name": "operating-rooms",
+      "type": "registry:block",
+      "title": "Operating rooms",
+      "description": "A day's operations on one timeline, where a delay moves everything after it, with the organ being operated on in 3D, on fictional data. Models licensed CC BY 4.0 and CC BY-SA 2.1 JP.",
+      "dependencies": ["cn@^0.5.0"],
+      "registryDependencies": [
+        "@organui/gallbladder",
+        "@organui/heart",
+        "@organui/intestines",
+        "@organui/kidneys",
+        "@organui/organ-viewer",
+        "@organui/thyroid"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/operating-rooms/page.tsx",
+          "type": "registry:page",
+          "target": "app/operating-rooms/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/operating-rooms/components/operating-rooms.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "dashboard"],
+      "docs": "Operating rooms: https://organui.com/templates#operating-rooms. The operations are fictional; connect your own schedule, and keep the organ viewer's model credit visible."
+    },
+    {
+      "name": "anatomy-quiz",
+      "type": "registry:block",
+      "title": "Anatomy quiz",
+      "description": "A quiz on the parts of the brain: one lit up on the 3D model, four names to choose from, and a score to go over at the end. Brain model licensed CC BY 4.0.",
+      "dependencies": ["cn@^0.5.0"],
+      "registryDependencies": [
+        "button",
+        "@organui/brain",
+        "@organui/organ-viewer"
+      ],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/anatomy-quiz/page.tsx",
+          "type": "registry:page",
+          "target": "app/quiz/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/anatomy-quiz/components/anatomy-quiz.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "education"],
+      "docs": "Anatomy quiz: https://organui.com/templates#anatomy-quiz. Have someone who teaches anatomy review the wording, and keep the organ viewer's model credit visible."
+    },
+    {
+      "name": "medicines-today",
+      "type": "registry:block",
+      "title": "Medicines today",
+      "description": "A patient answers for one medicine at a time: the dose that has passed first, then the next one, beside the rest of the day.",
+      "dependencies": ["cn@^0.5.0"],
+      "registryDependencies": ["button", "@organui/medication-schedule"],
+      "files": [
+        {
+          "path": "registry/base-nova/blocks/medicines-today/page.tsx",
+          "type": "registry:page",
+          "target": "app/medicines/page.tsx"
+        },
+        {
+          "path": "registry/base-nova/blocks/medicines-today/components/medicines-today.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": ["template", "patient"],
+      "docs": "Medicines today: https://organui.com/templates#medicines-today. The prescriptions are fictional; connect your own, and have a pharmacist review the wording before patients use it."
+    },
+    {
       "name": "chart-area-ed-arrivals",
       "type": "registry:block",
       "title": "ED arrivals area chart",

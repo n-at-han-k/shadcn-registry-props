@@ -2375,7 +2375,9 @@
       "dependencies": [],
       "registryDependencies": [
         "https://ecommerceui.com/r/base/commerce-lib.json",
-        "https://ecommerceui.com/r/base/commerce-theme.json"
+        "https://ecommerceui.com/r/base/commerce-root.json",
+        "https://ecommerceui.com/r/base/commerce-theme.json",
+        "https://ecommerceui.com/r/base/tier-selector.json"
       ],
       "files": [
         {
@@ -2392,6 +2394,11 @@
           "path": "packages/kit/src/sections/cta/sticky-mobile-cta-01/meta.json",
           "type": "registry:lib",
           "target": "@components/ecommerceui/sections/cta/sticky-mobile-cta-01/meta.json"
+        },
+        {
+          "path": "packages/kit/src/sections/cta/sticky-mobile-cta-01/use-sticky-offer.ts",
+          "type": "registry:lib",
+          "target": "@components/ecommerceui/sections/cta/sticky-mobile-cta-01/use-sticky-offer.ts"
         }
       ],
       "meta": {
@@ -3085,7 +3092,6 @@
       "dependencies": [],
       "registryDependencies": [
         "https://ecommerceui.com/r/base/commerce-lib.json",
-        "https://ecommerceui.com/r/base/commerce-root.json",
         "https://ecommerceui.com/r/base/commerce-theme.json",
         "https://ecommerceui.com/r/base/offer-hero-01.json",
         "https://ecommerceui.com/r/base/promo-bar-01.json",
@@ -3316,7 +3322,6 @@
         "https://ecommerceui.com/r/base/benefit-checklist-01.json",
         "https://ecommerceui.com/r/base/clinical-stats-01.json",
         "https://ecommerceui.com/r/base/commerce-lib.json",
-        "https://ecommerceui.com/r/base/commerce-root.json",
         "https://ecommerceui.com/r/base/commerce-theme.json",
         "https://ecommerceui.com/r/base/dr-faq-01.json",
         "https://ecommerceui.com/r/base/ingredient-grid-01.json",
@@ -3599,6 +3604,11 @@
           "target": "@components/ecommerceui/primitives/_lib/progress.ts"
         },
         {
+          "path": "packages/kit/src/primitives/_lib/quote.ts",
+          "type": "registry:lib",
+          "target": "@components/ecommerceui/primitives/_lib/quote.ts"
+        },
+        {
           "path": "packages/kit/src/primitives/_lib/scope.tsx",
           "type": "registry:lib",
           "target": "@components/ecommerceui/primitives/_lib/scope.tsx"
@@ -3745,6 +3755,11 @@
           "path": "packages/kit/src/html/behavior/media.ts",
           "type": "registry:lib",
           "target": "@components/ecommerceui/html/behavior/media.ts"
+        },
+        {
+          "path": "packages/kit/src/html/behavior/prepare-stepper.ts",
+          "type": "registry:lib",
+          "target": "@components/ecommerceui/html/behavior/prepare-stepper.ts"
         },
         {
           "path": "packages/kit/src/html/behavior/quiz.ts",
@@ -6828,9 +6843,11 @@
       "name": "checkout-three-page",
       "type": "registry:example",
       "title": "Checkout Three Page",
-      "description": "A three-page checkout: Information (express, contact and delivery), Shipping (the method) and Payment (card and billing), one `CheckoutStep` shown at a time under the breadcrumb. \"Continue\" checks the shown fields, then moves on and writes the step to the URL hash, so Back returns to the last step. Steps 2 and 3 open with the review rows, filled from the form. \"Pay now\" hands the values to `onCheckoutSubmit`; nothing posts.",
+      "description": "A three-page checkout: Information (express, contact and delivery), Shipping (the method) and Payment (card and billing), one `CheckoutStep` shown at a time under the breadcrumb. \"Continue\" checks the shown fields, then moves on and writes the step to the URL hash, so Back returns to the last step. Steps 2 and 3 open with the review rows, filled from the form. \"Pay now\" rechecks the earlier steps. The card slots are read-only and nothing posts.",
       "docs": "Installed. Import it from @/components/ecommerceui/examples/checkout-three-page. No CSS import or wrapper needed.",
-      "dependencies": [],
+      "dependencies": [
+        "lucide-react"
+      ],
       "registryDependencies": [
         "https://ecommerceui.com/r/base/button.json",
         "https://ecommerceui.com/r/base/card-fields.json",
